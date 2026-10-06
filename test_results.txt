@@ -1,0 +1,13 @@
+=== INITIAL CENTRAL CAVERN ===
+Room: 128
+WillyPos: X=16, Y=104
+player_speed: 1.0
+VRAM PCT at (13,2): 0xF1
+
+=== AFTER WALKING RIGHT (P) ===
+WillyPos: X=16, Y=104
+body_state=0, direction=2
+
+=== AFTER PRESSING Q ===
+Room after Q: 128
+WillyPos in new room: X=16, Y=104

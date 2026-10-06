@@ -256,6 +256,7 @@ PerformRoomChangePrev:
 
 PerformRoomChangeApply:
     ld   (current_room), a
+    call Mapper_SelectRoomBank
     ld   e, a
     ld   d, 0
     ld   hl, RoomsListTable

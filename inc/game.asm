@@ -185,7 +185,6 @@ ShowTitleScreen:
 LoadRoomAndRestart:
     ld   sp, STACK_POINTER
 
-    call DetermineCurrentRoomID
     call Mapper_SelectRoomBank
 
     ; Sincronizza room_ptr con RoomsListTable
@@ -539,7 +538,6 @@ CheckPortalTransition:
 TriggerPortalTransition:
     call Air_DepleteCountdown
 
-    call DetermineCurrentRoomID
     ld   a, (current_room)
     inc  a
     cp   NUM_ROOMS
@@ -655,6 +653,10 @@ ResetFullGameState:
     ld   (q_prev), a
     ld   (a_prev), a
     ld   (on_ground), a
+    ld   a, WILLY_WALK_SPEED
+    ld   (player_speed), a
+    ld   a, DEFAULT_AIR_SPEED_PRESET
+    ld   (player_air_speed), a
 
     IF ENABLE_MUSIC != 0
     xor  a

@@ -1,0 +1,9 @@
+=== AT START ===
+PlayerPos: X=16, Y=104
+player_speed at 0xC037: 2
+flags at 0xC008: 0
+current_room at 0xC028: 0
+
+=== DURING RIGHT ARROW ===
+PlayerPos: X=34, Y=104
+flags: 0, direction: 2, body_state: 0

@@ -288,6 +288,16 @@ LoadPositionPlayeinRoom:
     ld   (willy_needs_redraw), a
     ld   (current_input_dir), a
     ld   (conveyor_caught), a
+    ld   (velocity_y), a
+    ld   (jump_pressed), a
+    ld   (jump_frame), a
+    ld   (jump_dir), a
+    ld   (coyote_timer), a
+    ld   (ramp_entry_guard), a
+    ld   a, 1
+    ld   (on_ground), a
+    ld   a, WILLY_WALK_SPEED
+    ld   (player_speed), a
     ld   a, $FF
     ld   (player_drawn_pos), a
     ld   (player_drawn_pos+1), a

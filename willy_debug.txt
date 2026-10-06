@@ -1,0 +1,6 @@
+PlayerPos: X=16, Y=104
+PlayerPosOld: X=16, Y=104
+body_state=0, direction=2, lives=7
+velocity_y=0, on_ground=1
+player_drawn_pos: X=16, Y=104
+willy_safety_timer=0

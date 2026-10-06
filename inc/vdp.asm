@@ -226,6 +226,22 @@ VDP_DrawTile:
 
     ; 2. Converti attributo Spectrum in colore MSX SCREEN 2
     ld   a, (ix+0)
+    ; Se è il tile di sfondo (Tile 0), forza Ink a Bianco Brillante (MSX_WHITE)
+    push hl
+    push de
+    ld   hl, (room_ptr)
+    ld   de, OFFSET_TILES
+    add  hl, de
+    push ix
+    pop  de
+    or   a
+    sbc  hl, de
+    pop  de
+    pop  hl
+    jr   nz, .not_bg_tile
+    and  $F8                   ; Preserva Paper e Bright dello sfondo
+    or   WHITE | 64            ; Ink = Bianco Brillante (ZX 7 + Bright 64 -> MSX_WHITE)
+.not_bg_tile:
     call VDP_SpectrumAttrToMSXColor
     ld   d, a                  ; D = byte colore MSX
 

@@ -1773,6 +1773,8 @@ Phys_LoadRoomSettings:
     ld   (room_gravity_preset), a
     ld   a, DEFAULT_AIR_SPEED_PRESET
     ld   (player_air_speed), a
+    ld   a, WILLY_WALK_SPEED
+    ld   (player_speed), a
 
     ; Carica pausa all'apice salto verticale da OFFSET_APEX_PAUSE (628)
     ld   hl, (room_ptr)
