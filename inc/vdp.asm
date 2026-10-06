@@ -1147,6 +1147,8 @@ Gfx_InitAirBar:
     ld   (air_pixels), a
     xor  a
     ld   (air_timer), a
+    ld   a, DEFAULT_AIR_DEPLETE_RATE
+    ld   (air_deplete_rate), a
 
     ; 1. Disegna "AIR " alle colonne 0..3 di Riga 17 (Bianco su Rosso MSX = $F6)
     ld   hl, air_label_text

@@ -90,7 +90,8 @@ OFFSET_INITIAL_AIR:      EQU 700  ; 1 byte aria iniziale
 OFFSET_GAME_CLOCK:       EQU 701  ; 1 byte orologio
 OFFSET_H_GUARDIANS:      EQU 702  ; 29 byte guardiani orizzontali (4 x 7B + $FF)
 OFFSET_AIR_SPEED:        EQU 731  ; 1 byte ampiezza parabola salto
-OFFSET_UNUSED2:          EQU 732  ; 1 byte di riserva
+OFFSET_AIR_DEPLETE_RATE: EQU 732  ; 1 byte velocità consumo aria (0 = default DEFAULT_AIR_DEPLETE_RATE)
+OFFSET_UNUSED2:          EQU 732  ; alias retrocompatibilità
 OFFSET_V_GUARDIANS:      EQU 733  ; 1 byte terminatore / guardiani verticali
 OFFSET_UNUSED3:          EQU 734  ; 2 byte di riserva
 OFFSET_EXTRA_GRAPHIC:    EQU 736  ; 32 byte grafica extra

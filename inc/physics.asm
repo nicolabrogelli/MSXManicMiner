@@ -1803,6 +1803,17 @@ Phys_LoadRoomSettings:
 .set_air_speed:
     ld   (player_air_speed), a
 
+    ; Carica velocità consumo aria da OFFSET_AIR_DEPLETE_RATE (732)
+    ld   hl, (room_ptr)
+    ld   de, OFFSET_AIR_DEPLETE_RATE
+    add  hl, de
+    ld   a, (hl)
+    or   a
+    jr   nz, .custom_air_rate
+    ld   a, DEFAULT_AIR_DEPLETE_RATE
+.custom_air_rate:
+    ld   (air_deplete_rate), a
+
     pop  de
     pop  hl
     pop  af

@@ -115,5 +115,12 @@ JUMP_BUFFER_FRAMES EQU 5
 VERTICAL_JUMP_APEX_PAUSE EQU 3
     ENDIF
 
-
-
+; --- Velocità di Consumo dell'Aria (Air Depletion Rate) ---
+; Numero di cicli di gioco (frame) necessari per consumare 1 pixel di barra aria.
+; Nel gioco originale ZX Spectrum (routine 35388 / $8A3C):
+;   Il GameClock decrementa di 4 a ogni ciclo (SUB 4).
+;   1 pixel della barra viene rimosso ogni 32 unità di GameClock (32 / 4 = 8 cicli).
+;   Valore standard originale: 8 frame per pixel.
+    IFNDEF DEFAULT_AIR_DEPLETE_RATE
+DEFAULT_AIR_DEPLETE_RATE EQU 8
+    ENDIF
