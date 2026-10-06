@@ -203,7 +203,12 @@ movePlayer_right:
     jr   nc, .hit_wall_right
 
     inc  c
+    push bc
+    ld   a, c
+    add  a, 7
+    ld   c, a
     call CheckWillyWallCollision
+    pop  bc
     jr   c, .hit_wall_revert_right
 
     dec  e
