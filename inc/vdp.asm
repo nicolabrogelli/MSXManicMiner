@@ -765,7 +765,7 @@ Gfx_GetBackgroundByte:
     ld   a, (hl)               ; Stage (0..8)
     pop  hl
     or   a
-    jr   z, .not_crumbling
+    jr   z, .crumble_intact
 
     ; Cella in fase di sgretolamento
     ld   e, a                  ; E = Stage
@@ -775,6 +775,9 @@ Gfx_GetBackgroundByte:
 
     ; Linea visibile traslata
     ld   c, a                  ; C = nuova scanline da leggere
+
+.crumble_intact:
+    ld   a, 2                  ; Tile 2: Crumbling Floor
 
 .not_crumbling:
     ; Se Stanza 19 nelle prime 8 righe e Tile 0 (Background):
