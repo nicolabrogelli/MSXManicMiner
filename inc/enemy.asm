@@ -328,17 +328,15 @@ CheckEnemyWillyOverlap:
 ; -------------------------------------------------------------------
 ; Aggiorna e disegna i nemici in due passate (prima cancella tutti i vecchi, poi disegna tutti i nuovi)
 ; -------------------------------------------------------------------
+; Enemy_EraseRoom
+; PASSATA 1: Cancella la vecchia posizione di tutti i nemici che si sono mossi o aggiornati
+; -------------------------------------------------------------------
 Enemy_EraseRoom:
-Enemy_DrawRoom:
-Enemy_RenderRoom:
     push hl
     push de
     push bc
     push ix
     
-    ; ---------------------------------------------------------------
-    ; PASSATA 1: Cancella la vecchia posizione di tutti i nemici che si sono mossi o aggiornati
-    ; ---------------------------------------------------------------
     ld   ix, ActiveEnemies
     ld   b, 8              ; 8 slot
 .erase_loop:
@@ -367,11 +365,6 @@ Enemy_RenderRoom:
 .do_erase_slot:
     push bc                ; Salva contatore ciclo
     
-    ; Controlla se la VECCHIA posizione del guardiano sovrascrive Willy
-    ld   c, (ix+8)         ; C = Old X
-    ld   b, (ix+9)         ; B = Old Y
-    call CheckEnemyWillyOverlap
-
     ; Cancella il nemico nella VECCHIA posizione
     ld   c, (ix+8)         ; C = Old X
     ld   b, (ix+9)         ; B = Old Y
@@ -386,10 +379,6 @@ Enemy_RenderRoom:
 .do_erase_inactive_slot:
     push bc
     
-    ld   c, (ix+8)         ; C = Old X
-    ld   b, (ix+9)         ; B = Old Y
-    call CheckEnemyWillyOverlap
-
     ; Cancella il nemico nella VECCHIA posizione
     ld   c, (ix+8)         ; C = Old X
     ld   b, (ix+9)         ; B = Old Y
@@ -412,9 +401,22 @@ Enemy_RenderRoom:
     dec  b
     jr   nz, .erase_loop
 
-    ; ---------------------------------------------------------------
-    ; PASSATA 2: Disegna la nuova posizione di tutti i nemici
-    ; ---------------------------------------------------------------
+    pop  ix
+    pop  bc
+    pop  de
+    pop  hl
+    ret
+
+; -------------------------------------------------------------------
+; Enemy_DrawRoom
+; PASSATA 2: Disegna la nuova posizione di tutti i nemici
+; -------------------------------------------------------------------
+Enemy_DrawRoom:
+    push hl
+    push de
+    push bc
+    push ix
+
     ld   ix, ActiveEnemies
     ld   b, 8              ; 8 slot
 .draw_loop:
@@ -445,11 +447,6 @@ Enemy_RenderRoom:
     ; Disegna il nemico nella NUOVA posizione (applica anche gli attributi colore)
     call Enemy_DrawSingleSlot
     
-    ; Controlla se la NUOVA posizione del guardiano si sovrappone a Willy
-    ld   c, (ix+2)         ; C = Current X
-    ld   b, (ix+3)         ; B = Current Y
-    call CheckEnemyWillyOverlap
-
     ; Salva le coordinate effettivamente disegnate
     ld   a, (ix+2)
     ld   (ix+8), a         ; Old X = Current X
@@ -471,6 +468,15 @@ Enemy_RenderRoom:
     pop  bc
     pop  de
     pop  hl
+    ret
+
+; -------------------------------------------------------------------
+; Enemy_RenderRoom
+; Esegue sia la cancellazione che il ridisegno (chiamato ad esempio all'avvio)
+; -------------------------------------------------------------------
+Enemy_RenderRoom:
+    call Enemy_EraseRoom
+    call Enemy_DrawRoom
     ret
 
 ; -------------------------------------------------------------------
@@ -916,27 +922,27 @@ CheckCollision:
     jp   z, .next_enemy
 
     ; ---------------------------------------------------------------
-    ; PRE-FILTRO BOUNDING BOX RAPIDO:
+    ; PRE-FILTRO BOUNDING BOX CON TOLLERANZA (INSET):
     ; ---------------------------------------------------------------
-    ; Calcola DeltaX = WillyX - EnemyX (range valido [-7 .. 15])
+    ; Calcola DeltaX = WillyX - EnemyX (range valido [-(7 - INSET_X) .. (15 - INSET_X)])
     ld   a, (PlayerPos)            ; WillyX
     sub  (ix+2)                    ; A = WillyX - EnemyX
-    cp   16
-    jr   c, .x_in_range             ; 0..15 -> in range
-    cp   249                       ; 249..255 = -7..-1
-    jp   c, .next_enemy            ; 16..248 -> fuori range
+    cp   16 - COLLISION_INSET_X
+    jr   c, .x_in_range             ; 0 .. (15 - INSET_X) -> in range
+    cp   (249 + COLLISION_INSET_X) & $FF ; [-(7 - INSET_X) .. -1] in complemento a 2
+    jp   c, .next_enemy            ; fuori range
 .x_in_range:
-    ld   (collision_delta_x), a    ; Salva DeltaX (-7..15)
+    ld   (collision_delta_x), a    ; Salva DeltaX
 
-    ; Calcola DeltaY = WillyY - EnemyY (range valido [-15 .. 15])
+    ; Calcola DeltaY = WillyY - EnemyY (range valido [-(15 - INSET_Y) .. (15 - INSET_Y)])
     ld   a, (PlayerPos+1)          ; WillyY
     sub  (ix+3)                    ; A = WillyY - EnemyY
-    cp   16
-    jr   c, .y_in_range             ; 0..15 -> in range
-    cp   241                       ; 241..255 = -15..-1
-    jp   c, .next_enemy            ; 16..240 -> fuori range
+    cp   16 - COLLISION_INSET_Y
+    jr   c, .y_in_range             ; 0 .. (15 - INSET_Y) -> in range
+    cp   (241 + COLLISION_INSET_Y) & $FF ; [-(15 - INSET_Y) .. -1] in complemento a 2
+    jp   c, .next_enemy            ; fuori range
 .y_in_range:
-    ld   (collision_delta_y), a    ; Salva DeltaY (-15..15)
+    ld   (collision_delta_y), a    ; Salva DeltaY
 
     ; ---------------------------------------------------------------
     ; DETERMINA FRAME GRAFICO DEL GUARDIANO (32 byte)
@@ -1051,6 +1057,26 @@ CheckCollision:
 .scanline_loop:
     push bc                        ; Salva contatore scanlines
 
+    ; 0. Tolleranza verticale (COLLISION_INSET_Y):
+    ; Se Willy è sopra al nemico (DeltaY < 0), escludi le prime COLLISION_INSET_Y righe della testa
+    ; Se Willy è sotto al nemico (DeltaY >= 0), escludi le ultime COLLISION_INSET_Y righe dei piedi
+    IF COLLISION_INSET_Y > 0
+    ld   a, (collision_delta_y)
+    bit  7, a
+    jr   z, .not_willy_higher_inset
+    ld   a, (row_enemy_cur)
+    cp   COLLISION_INSET_Y
+    jr   c, .next_scanline
+    jr   .inset_y_done
+
+.not_willy_higher_inset:
+    ld   a, (row_enemy_cur)
+    cp   16 - COLLISION_INSET_Y
+    jr   nc, .next_scanline
+
+.inset_y_done:
+    ENDIF
+
     ; 1. Leggi i 2 byte della scanline corrente del guardiano
     ld   a, (row_enemy_cur)
     add  a, a                      ; row * 2
@@ -1134,7 +1160,13 @@ CheckCollision:
     ld   a, (hl)                   ; A = byte testa Willy
 
 .do_pixel_and:
-    ; 4. TEST BIT A BIT: (Pixel_Willy AND Pixel_Guardiano)
+    ; 4. TEST BIT A BIT: (Pixel_Willy AND Pixel_Guardiano) con tolleranza orizzontale
+    IF COLLISION_INSET_X == 1
+    and  %01111110
+    ENDIF
+    IF COLLISION_INSET_X >= 2
+    and  %00111100
+    ENDIF
     and  c
     jr   nz, .pixel_collision_detected ; Se != 0, COLLISIONE PIXEL-PERFECT!
 

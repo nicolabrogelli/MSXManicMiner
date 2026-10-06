@@ -424,10 +424,69 @@ Gfx_PrintPlayer:
     ret
 
 ; -------------------------------------------------------------------
-; Gfx_UpdatePlayer
-; Cancella e ridisegna Willy solo se mosso, animato o sovrascritto
 ; -------------------------------------------------------------------
-Gfx_UpdatePlayer:
+; Gfx_ErasePlayer
+; Cancella Willy dalla vecchia posizione a video (se mosso o cambiato)
+; -------------------------------------------------------------------
+Gfx_ErasePlayer:
+    push bc
+    push de
+    push hl
+
+    ld   a, (player_drawn_pos+1)
+    cp   $FF
+    jr   z, .erase_p_done
+
+    ; Se in fase di invulnerabilità lampeggiante invisibile, cancella sempre
+    ld   a, (willy_safety_timer)
+    or   a
+    jr   z, .check_p_moved
+    ld   a, (counter)
+    and  4
+    jr   z, .do_erase_p
+
+.check_p_moved:
+    ; Controlla se si è mosso o cambiato stato
+    ld   bc, (PlayerPos)
+    ld   de, (player_drawn_pos)
+    ld   a, b
+    cp   d
+    jr   nz, .do_erase_p
+    ld   a, c
+    cp   e
+    jr   nz, .do_erase_p
+
+    ld   a, (direction)
+    ld   hl, player_old_dir
+    cp   (hl)
+    jr   nz, .do_erase_p
+
+    ld   a, (body_state)
+    ld   hl, player_old_body
+    cp   (hl)
+    jr   nz, .do_erase_p
+    jr   .erase_p_done
+
+.do_erase_p:
+    ld   bc, (player_drawn_pos)
+    call Gfx_ErasePixelSprite8x8   ; Cancella testa
+    ld   bc, (player_drawn_pos)
+    ld   a, b
+    add  a, 8
+    ld   b, a
+    call Gfx_ErasePixelSprite8x8   ; Cancella corpo
+
+.erase_p_done:
+    pop  hl
+    pop  de
+    pop  bc
+    ret
+
+; -------------------------------------------------------------------
+; Gfx_DrawPlayer
+; Disegna Willy nella sua nuova posizione
+; -------------------------------------------------------------------
+Gfx_DrawPlayer:
     push bc
     push de
     push hl
@@ -435,66 +494,21 @@ Gfx_UpdatePlayer:
     ; Invulnerabilità lampeggiante
     ld   a, (willy_safety_timer)
     or   a
-    jr   z, .target_visible
+    jr   z, .target_visible_draw
 
     ld   a, (counter)
     and  4
-    jr   nz, .target_visible
+    jr   nz, .target_visible_draw
 
-    ; Invisibile (fase off lampeggio)
-    ld   a, (player_drawn_pos+1)
-    cp   $FF
-    jr   z, .invisible_done
-
-    call .erase_player_at_drawn_pos
+    ; Fase off: invisibile
     ld   a, $FF
     ld   (player_drawn_pos+1), a
-
-.invisible_done:
     pop  hl
     pop  de
     pop  bc
     ret
 
-.target_visible:
-    ld   a, (player_drawn_pos+1)
-    cp   $FF
-    jr   z, .draw_and_update_state
-
-    ; Willy è già a video. Si è mosso?
-    ld   bc, (PlayerPos)
-    ld   de, (player_drawn_pos)
-    ld   a, b
-    cp   d
-    jr   nz, .moved_or_changed
-    ld   a, c
-    cp   e
-    jr   nz, .moved_or_changed
-
-    ld   a, (direction)
-    ld   hl, player_old_dir
-    cp   (hl)
-    jr   nz, .moved_or_changed
-
-    ld   a, (body_state)
-    ld   hl, player_old_body
-    cp   (hl)
-    jr   nz, .moved_or_changed
-
-    ld   a, (willy_needs_redraw)
-    or   a
-    jr   z, .no_change
-
-    ; Ridisegna sopra guardiano
-    call Gfx_PrintPlayer
-    xor  a
-    ld   (willy_needs_redraw), a
-    jr   .no_change
-
-.moved_or_changed:
-    call .erase_player_at_drawn_pos
-
-.draw_and_update_state:
+.target_visible_draw:
     call Gfx_PrintPlayer
 
     ld   bc, (PlayerPos)
@@ -507,18 +521,15 @@ Gfx_UpdatePlayer:
     xor  a
     ld   (willy_needs_redraw), a
 
-.no_change:
     pop  hl
     pop  de
     pop  bc
     ret
 
-.erase_player_at_drawn_pos:
-    ld   bc, (player_drawn_pos)
-    call Gfx_ErasePixelSprite8x8   ; Cancella testa
-    ld   bc, (player_drawn_pos)
-    ld   a, b
-    add  a, 8
-    ld   b, a
-    call Gfx_ErasePixelSprite8x8   ; Cancella corpo
+; -------------------------------------------------------------------
+; Gfx_UpdatePlayer
+; -------------------------------------------------------------------
+Gfx_UpdatePlayer:
+    call Gfx_ErasePlayer
+    call Gfx_DrawPlayer
     ret

@@ -220,6 +220,7 @@ LoadRoomAndRestart:
     call Items_ResetCurrentRoomItems
     call Items_DrawRoom
     call Enemy_LoadRoom
+    call Enemy_RenderRoom
 
     ld   a, (transition_active)
     or   a
@@ -266,39 +267,11 @@ Main_loop:
     ld   (willy_safety_timer), a
 .no_safety_dec:
 
-    ; 1. Rendering nemici
-    call Enemy_RenderRoom
-
-    ; 2. Rendering player
-    call Gfx_UpdatePlayer
-
-    ; 3. Animazione portale
-    call Gfx_AnimatePortal
-
-    ; 4. Consumo aria
-    call Phys_UpdateAir
-    jp   c, willy_dies
-
-    ; 5. Audio
-    IF ENABLE_EFFECTS != 0
-    call Audio_UpdateJumpSound
-    call Audio_UpdateCollectSound
-    ENDIF
-
-    IF ENABLE_MUSIC != 0
-    call Audio_UpdateMusic
-    ENDIF
-
-    ; 6. Vite
-    IF ENABLE_ANIMATE_LIVES != 0
-    call Gfx_PrintWillyLives
-    ENDIF
-
-    ; 7. Salva posizioni vecchie
+    ; 1. Salva posizioni vecchie del giocatore
     ld   bc, (PlayerPos)
     ld   (PlayerPosOld), bc
 
-    ; 8. Input e Movimento
+    ; 2. FASE DI INPUT E MOVIMENTO (calcola le nuove posizioni per il frame corrente)
     call Input_CheckCtrl
     call MovePlayer
     call Phys_ApplyGravity
@@ -311,6 +284,34 @@ Main_loop:
     call Items_Animate
     call Kong_CheckSwitches
 
+    ; 3. FASE DI CANCELLAZIONE (cancella tutte le vecchie posizioni a video prima di disegnare)
+    call Gfx_ErasePlayer
+    call Enemy_EraseRoom
+
+    ; 4. FASE DI DISEGNO (disegna i nemici, poi Willy sopra alle nuove posizioni)
+    call Enemy_DrawRoom
+    call Gfx_DrawPlayer
+    call Gfx_AnimatePortal
+
+    ; 6. Consumo aria
+    call Phys_UpdateAir
+    jp   c, willy_dies
+
+    ; 7. Audio
+    IF ENABLE_EFFECTS != 0
+    call Audio_UpdateJumpSound
+    call Audio_UpdateCollectSound
+    ENDIF
+
+    IF ENABLE_MUSIC != 0
+    call Audio_UpdateMusic
+    ENDIF
+
+    ; 8. Vite
+    IF ENABLE_ANIMATE_LIVES != 0
+    call Gfx_PrintWillyLives
+    ENDIF
+
     ; 9. Controllo portale
     call CheckPortalTransition
     jp   c, TriggerPortalTransition
@@ -321,7 +322,7 @@ Main_loop:
     jr   c, willy_dies
     ENDIF
 
-    ; 11. Collisione Guardiani
+    ; 11. Collisione Guardiani (sulle posizioni effettivamente a schermo)
     call CheckCollision
     jr   c, .guardian_collision_found
     jp   Main_loop
@@ -357,9 +358,16 @@ willy_dies:
 
 .normal_respawn:
     call Items_ResetCurrentRoomItems
+
+    ; Breve pausa d'impatto a schermo (~0.24s a 50Hz) per visualizzare il contatto
+    ld   b, 12
+.death_impact_pause:
+    halt
+    djnz .death_impact_pause
+
     call VDP_ClearScreenBlack
 
-    ld   b, 25
+    ld   b, 15
 .death_pause:
     halt
     djnz .death_pause
