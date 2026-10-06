@@ -1,0 +1,1614 @@
+;===========================================================================
+; vdp.asm - TMS9918A VDP Driver for Manic Miner MSX1
+; SCREEN 2 (Graphics Mode 2) Bitmapped Rendering
+;===========================================================================
+
+;---------------------------------------------------------------------------
+; VDP_SetScreen2
+; Inizializza il VDP in SCREEN 2 (256x192)
+; Configura la Name Table per un mapping bitmapped lineare 1:1
+;---------------------------------------------------------------------------
+VDP_SetScreen2:
+    di
+    ld   a, 2
+    call CHGMOD                ; Imposta SCREEN 2 tramite BIOS
+
+    ; R#4 (PGT) e R#3 (PCT) abilitano tutti e 3 i banchi (Graphics 2)
+    ld   b, $03
+    ld   c, 4
+    call WRTVDP                ; R#4 = $03 (3 banchi da 256 char per PGT)
+
+    ld   b, $FF
+    ld   c, 3
+    call WRTVDP                ; R#3 = $FF (3 banchi da 256 char per PCT)
+
+    ; Nascondi gli sprite hardware (impostando Y=208 al primo sprite)
+    ld   hl, VRAM_SAT
+    ld   a, 208
+    call WRTVRM
+
+    ; Configura la Name Table ($1800-$1AFF, 768 byte) in modo lineare 1:1:
+    ; Banco 0 (Righe 0..7):   caratteri 0..255
+    ; Banco 1 (Righe 8..15):  caratteri 0..255
+    ; Banco 2 (Righe 16..23): caratteri 0..255
+    ld   hl, VRAM_PNT
+    call VDP_SetWriteAddress
+    ld   c, VDP_DATA
+    ld   d, 3                  ; 3 banchi verticali
+.bank_loop:
+    xor  a                     ; Primo carattere = 0
+.char_loop:
+    out  (c), a
+    inc  a
+    jr   nz, .char_loop
+    dec  d
+    jr   nz, .bank_loop
+
+    ; Pulisci schermo a nero
+    call VDP_ClearScreenBlack
+
+    ei
+    ret
+
+;---------------------------------------------------------------------------
+; VDP_SetWriteAddress
+; Imposta l'indirizzo di scrittura VRAM nel VDP in modo atomico
+; Input: HL = indirizzo VRAM (0x0000..0x3FFF)
+;---------------------------------------------------------------------------
+VDP_SetWriteAddress:
+    ld   a, l
+    di
+    out  (VDP_CMD), a
+    ld   a, h
+    or   $40                   ; Bit 6 = 1 per scrittura
+    out  (VDP_CMD), a
+    ei
+    ret
+
+;---------------------------------------------------------------------------
+; VDP_SetReadAddress
+; Imposta l'indirizzo di lettura VRAM nel VDP in modo atomico
+; Input: HL = indirizzo VRAM
+;---------------------------------------------------------------------------
+VDP_SetReadAddress:
+    ld   a, l
+    di
+    out  (VDP_CMD), a
+    ld   a, h
+    and  $3F                   ; Bit 6 = 0 per lettura
+    out  (VDP_CMD), a
+    ei
+    ret
+
+;---------------------------------------------------------------------------
+; VDP_ClearScreenBlack
+; Pulisce completamente lo schermo SCREEN 2 a nero
+;---------------------------------------------------------------------------
+VDP_ClearScreenBlack:
+    push af
+    push bc
+    push de
+    push hl
+    ; 1. Pulisci PGT (6144 byte da $0000)
+    ld   hl, VRAM_PGT
+    ld   bc, $1800
+    xor  a
+    call FILVRM
+
+    ; 2. Pulisci PCT (6144 byte da $2000) con colore nero su nero ($11)
+    ld   hl, VRAM_PCT
+    ld   bc, $1800
+    ld   a, $11
+    call FILVRM
+
+    pop  hl
+    pop  de
+    pop  bc
+    pop  af
+    ret
+
+;---------------------------------------------------------------------------
+; VDP_SetBorderColor
+; Imposta il colore del bordo hardware (VDP Registro 7)
+; Input: A = colore Spectrum (0..7)
+;---------------------------------------------------------------------------
+VDP_SetBorderColor:
+    and  7
+    ld   e, a
+    ld   d, 0
+    ld   hl, SpectrumToMSXColorTable + 8
+    add  hl, de
+    ld   a, (hl)               ; A = colore MSX (0..15)
+    ld   (room_border_color), a
+    ld   (BDRCLR), a
+    ld   b, a
+    ld   c, 7
+    call WRTVDP
+    ret
+
+;---------------------------------------------------------------------------
+; VDP_SpectrumAttrToMSXColor
+; Converte attributo Spectrum (Flash, Bright, Paper, Ink) in colore SCREEN 2 MSX
+; Input:  A = attributo Spectrum
+; Output: A = colore SCREEN 2 MSX (Ink MSX nel nibble alto, Paper MSX nel nibble basso)
+;---------------------------------------------------------------------------
+VDP_SpectrumAttrToMSXColor:
+    push bc
+    push de
+    push hl
+    
+    ld   c, a                  ; C = attributo Spectrum originale
+    bit  6, c
+    ld   b, 0
+    jr   z, .no_bright
+    ld   b, 8
+.no_bright:
+
+    ; 1. Ink: C & 7
+    ld   a, c
+    and  7
+    add  a, b
+    ld   e, a
+    ld   d, 0
+    ld   hl, SpectrumToMSXColorTable
+    add  hl, de
+    ld   a, (hl)               ; A = Ink MSX (0..15)
+    rlca
+    rlca
+    rlca
+    rlca
+    push af                    ; Salva Ink nei bit 7..4
+
+    ; 2. Paper: (C >> 3) & 7
+    ld   a, c
+    rrca
+    rrca
+    rrca
+    and  7
+    add  a, b
+    ld   e, a
+    ld   hl, SpectrumToMSXColorTable
+    add  hl, de
+    ld   a, (hl)               ; A = Paper MSX (0..15)
+    and  $0F
+    pop  de
+    or   d                     ; Combina Ink e Paper
+    
+    pop  hl
+    pop  de
+    pop  bc
+    ret
+
+SpectrumToMSXColorTable:
+    ; Normal (Bright 0)
+    db MSX_BLACK          ; 0: Black
+    db MSX_DARK_BLUE      ; 1: Blue
+    db MSX_DARK_RED       ; 2: Red
+    db MSX_MAGENTA        ; 3: Magenta
+    db MSX_DARK_GREEN     ; 4: Green
+    db MSX_CYAN           ; 5: Cyan
+    db MSX_DARK_YELLOW    ; 6: Yellow
+    db MSX_GRAY           ; 7: White (grigio standard)
+
+    ; Bright (Bright 1)
+    db MSX_BLACK          ; 0: Black
+    db MSX_LIGHT_BLUE     ; 1: Blue
+    db MSX_MEDIUM_RED     ; 2: Red
+    db MSX_MAGENTA        ; 3: Magenta
+    db MSX_MEDIUM_GREEN   ; 4: Green
+    db MSX_CYAN           ; 5: Cyan
+    db MSX_LIGHT_YELLOW   ; 6: Yellow
+    db MSX_WHITE          ; 7: White (bianco brillante)
+
+;---------------------------------------------------------------------------
+; VDP_DrawTile
+; Disegna un tile 8x8 in una specifica cella
+; Input:
+;   B = Row (0..23)
+;   C = Col (0..31)
+;   IX = Puntatore dati Tile (9 byte: 1 byte attributo + 8 byte bitmap)
+;---------------------------------------------------------------------------
+VDP_DrawTile:
+    push bc
+    push de
+    push hl
+    push ix
+
+    ; 1. Indirizzo PGT: H = B, L = C * 8
+    ld   a, c
+    rlca
+    rlca
+    rlca
+    and  $F8
+    ld   l, a
+    ld   h, b
+    call VDP_SetWriteAddress
+
+    ; 2. Converti attributo Spectrum in colore MSX SCREEN 2
+    ld   a, (ix+0)
+    call VDP_SpectrumAttrToMSXColor
+    ld   d, a                  ; D = byte colore MSX
+
+    ; Salva nella cache colori RAM se nell'area di gioco (B < 16)
+    ld   a, b
+    cp   16
+    jr   nc, .skip_cache_color
+    push hl
+    push de
+    ld   l, b
+    ld   h, 0
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl                ; Row * 32
+    ld   e, c
+    ld   d, 0
+    add  hl, de                ; Row * 32 + Col
+    ld   de, room_cell_colors
+    add  hl, de
+    pop  de
+    ld   (hl), d               ; Salva colore MSX
+    pop  hl
+.skip_cache_color:
+
+    ; 3. Invia gli 8 byte di bitmap a VRAM PGT (porta $98)
+    push hl
+    inc  ix                    ; Salta l'attributo, vai al bitmap
+    ld   c, VDP_DATA
+    ld   b, 8
+.pat_loop:
+    ld   a, (ix+0)
+    out  (c), a
+    inc  ix
+    djnz .pat_loop
+    pop  hl
+
+    ; 4. Indirizzo PCT: set 5, h (aggiunge $2000)
+    set  5, h
+    call VDP_SetWriteAddress
+
+    ; 5. Invia gli 8 byte di colore a VRAM PCT (porta $98)
+    ld   c, VDP_DATA
+    ld   b, 8
+.col_loop:
+    out  (c), d
+    djnz .col_loop
+
+    pop  ix
+    pop  hl
+    pop  de
+    pop  bc
+    ret
+
+;---------------------------------------------------------------------------
+; VDP_DrawRoom
+; Decodifica ed effettua il rendering completo dell'area di gioco (righe 0..15)
+;---------------------------------------------------------------------------
+VDP_DrawRoom:
+    push hl
+    push de
+    push bc
+    push ix
+
+    ; 1. Se Stanza 19 (The Final Barrier), copia il paesaggio nelle prime 8 righe
+    ld   a, (current_room)
+    cp   19
+    jr   nz, .unpack_and_draw
+
+    ; Copia 2048 byte di bitmap a VRAM PGT ($0000..$07FF)
+    ld   hl, LandscapeGraphicData
+    ld   de, VRAM_PGT
+    ld   bc, $0800
+    call LDIRVM
+
+    ; Copia 256 byte di attributi colore convertiti a VRAM PCT ($2000..$27FF)
+    ld   hl, TheFinalBarrierLayout
+    ld   de, VRAM_PCT
+    ld   b, 0                  ; B = Row (0..7)
+.fb_row_loop:
+    ld   c, 0                  ; C = Col (0..31)
+.fb_col_loop:
+    ld   a, (hl)
+    call VDP_SpectrumAttrToMSXColor
+    ld   d, a                  ; D = colore MSX
+    push hl
+    push de
+    push bc
+
+    ; Indirizzo PCT per (Row B, Col C): H = B + $20, L = C * 8
+    ld   a, c
+    rlca : rlca : rlca
+    and  $F8
+    ld   l, a
+    ld   h, b
+    set  5, h
+    call VDP_SetWriteAddress
+
+    ; Scrivi 8 byte di colore
+    ld   c, VDP_DATA
+    ld   b, 8
+.fb_col_write:
+    out  (c), d
+    djnz .fb_col_write
+
+    pop  bc
+    pop  de
+    pop  hl
+    inc  hl
+    inc  c
+    ld   a, c
+    cp   32
+    jr   c, .fb_col_loop
+    inc  b
+    ld   a, b
+    cp   8
+    jr   c, .fb_row_loop
+
+.unpack_and_draw:
+    call UnpackRoomLayout
+
+    ld   hl, unpacked_layout
+    ld   b, 0                  ; B = Row (0..15)
+.row_loop:
+    ld   c, 0                  ; C = Col (0..31)
+.col_loop:
+    ld   a, (hl)               ; A = tile index (0..7)
+    inc  hl
+
+    ; Se Stanza 19 nelle prime 8 righe, salta Tile 0 (Background)
+    ld   d, a
+    ld   a, (current_room)
+    cp   19
+    jr   nz, .draw_current_tile
+    ld   a, b
+    cp   8
+    jr   nc, .draw_current_tile
+    ld   a, d
+    or   a
+    jr   z, .skip_tile_draw
+
+.draw_current_tile:
+    ld   a, d                  ; A = tile index (0..7)
+    push hl
+    ld   l, a
+    ld   h, 0
+    ld   e, a
+    ld   d, 0
+    add  hl, hl                ; *2
+    add  hl, hl                ; *4
+    add  hl, hl                ; *8
+    add  hl, de                ; *9
+    ld   de, OFFSET_TILES
+    add  hl, de
+    ld   de, (room_ptr)
+    add  hl, de
+    push hl
+    pop  ix                    ; IX = puntatore al tile (9 byte)
+
+    call VDP_DrawTile
+    pop  hl
+
+.skip_tile_draw:
+    inc  c
+    ld   a, c
+    cp   32
+    jr   c, .col_loop
+    inc  b
+    ld   a, b
+    cp   16
+    jr   c, .row_loop
+
+    ; Disegna il portale della stanza
+    call Gfx_AnimatePortal
+
+    pop  ix
+    pop  bc
+    pop  de
+    pop  hl
+    ret
+
+;---------------------------------------------------------------------------
+; UnpackRoomLayout
+; Decodifica i 512 byte attributo della stanza in unpacked_layout (0..7)
+;---------------------------------------------------------------------------
+UnpackRoomLayout:
+    push hl
+    push de
+    push bc
+    push ix
+
+    ld   ix, (room_ptr)
+    ld   de, OFFSET_TILES
+    add  ix, de                ; IX = room_ptr + OFFSET_TILES (544)
+
+    ld   hl, (room_ptr)        ; HL = inizio layout (512 byte)
+    ld   de, unpacked_layout   ; DE = buffer RAM (512 byte)
+    ld   bc, 512
+
+.byte_loop:
+    ld   a, (hl)               ; Leggi byte attributo
+    inc  hl
+
+    ; Confronta con le 8 definizioni di tile:
+    cp   (ix + 0*9)
+    jr   z, .is_bg
+    cp   (ix + 3*9)
+    jr   z, .is_wall
+    cp   (ix + 1*9)
+    jr   z, .is_floor
+    cp   (ix + 2*9)
+    jr   z, .is_crumbling
+    cp   (ix + 4*9)
+    jr   z, .is_conveyor
+    cp   (ix + 5*9)
+    jr   z, .is_nasty1
+    cp   (ix + 6*9)
+    jr   z, .is_nasty2
+    cp   (ix + 7*9)
+    jr   z, .is_extra
+
+.is_bg:
+    xor  a
+    jr   .store_cell
+.is_floor:
+    ld   a, 1
+    jr   .store_cell
+.is_crumbling:
+    ld   a, 2
+    jr   .store_cell
+.is_wall:
+    ld   a, 3
+    jr   .store_cell
+.is_conveyor:
+    ld   a, 4
+    jr   .store_cell
+.is_nasty1:
+    ld   a, 5
+    jr   .store_cell
+.is_nasty2:
+    ld   a, 6
+    jr   .store_cell
+.is_extra:
+    ld   a, 7
+
+.store_cell:
+    ld   (de), a
+    inc  de
+    dec  bc
+    ld   a, b
+    or   c
+    jr   nz, .byte_loop
+
+    pop  ix
+    pop  bc
+    pop  de
+    pop  hl
+    ret
+
+;---------------------------------------------------------------------------
+; VDP_PrintChar
+; Stampa un carattere ASCII a schermo usando il CGROM del BIOS MSX
+; Input:
+;   A = Codice ASCII (32..127)
+;   B = Row (0..23)
+;   C = Col (0..31)
+;   D = Colore MSX (Nibble alto Ink, Nibble basso Paper)
+;---------------------------------------------------------------------------
+VDP_PrintChar:
+    push bc
+    push de
+    push hl
+    push de
+    push bc
+
+    ; Recupera il pattern dal BIOS MSX via CGTABL a $0004
+    ld   l, a
+    ld   h, 0
+    add  hl, hl
+    add  hl, hl
+    add  hl, hl
+    ld   de, ($0004)
+    add  hl, de
+    push hl
+
+    ; Indirizzo PGT: H = B, L = C * 8
+    ld   a, c
+    rlca : rlca : rlca
+    and  $F8
+    ld   l, a
+    ld   h, b
+    call VDP_SetWriteAddress
+
+    pop  hl
+    ld   c, VDP_DATA
+    ld   b, 8
+.char_pat_loop:
+    ld   a, (hl)
+    out  (c), a
+    inc  hl
+    djnz .char_pat_loop
+
+    pop  bc
+    pop  de
+
+    ; Indirizzo PCT: H = B + $20, L = C * 8
+    ld   a, c
+    rlca : rlca : rlca
+    and  $F8
+    ld   l, a
+    ld   h, b
+    set  5, h
+    call VDP_SetWriteAddress
+
+    ld   c, VDP_DATA
+    ld   b, 8
+.char_col_loop:
+    out  (c), d
+    djnz .char_col_loop
+
+    pop  hl
+    pop  de
+    pop  bc
+    ret
+
+;---------------------------------------------------------------------------
+; VDP_PrintString
+; Stampa una stringa ASCII di lunghezza prefissata
+; Input:
+;   HL = puntatore alla stringa
+;   B  = Row (0..23)
+;   C  = Col (0..31)
+;   E  = Lunghezza
+;   D  = Colore MSX
+;---------------------------------------------------------------------------
+VDP_PrintString:
+    push bc
+    push de
+    push hl
+.print_str_loop:
+    ld   a, (hl)
+    call VDP_PrintChar
+    inc  hl
+    inc  c
+    dec  e
+    jr   nz, .print_str_loop
+    pop  hl
+    pop  de
+    pop  bc
+    ret
+
+;---------------------------------------------------------------------------
+; VDP_WritePixelByte
+; Scrive un byte nella PGT per il pixel (X in E, Y in D)
+; Input: E = X (0..255), D = Y (0..191), A = valore
+;---------------------------------------------------------------------------
+VDP_WritePixelByte:
+    push af
+    push hl
+
+    ; H = D / 8 (Row 0..23)
+    ld   a, d
+    rrca : rrca : rrca
+    and  $1F
+    ld   h, a
+
+    ; L = (E & $F8) | (D & 7)
+    ld   a, e
+    and  $F8
+    ld   l, a
+    ld   a, d
+    and  7
+    or   l
+    ld   l, a
+
+    ; Imposta indirizzo VRAM PGT in modo atomico
+    ld   a, l
+    di
+    out  (VDP_CMD), a
+    ld   a, h
+    or   $40
+    out  (VDP_CMD), a
+    ei
+
+    pop  hl
+    pop  af
+    out  (VDP_DATA), a
+    ret
+
+;---------------------------------------------------------------------------
+; Gfx_GetBackgroundByte
+; Restituisce il byte di sfondo pulito alle coordinate pixel
+; Input: A = X pixel (0, 8, 16...), D = Y pixel (0..127)
+; Output: A = byte di sfondo
+;---------------------------------------------------------------------------
+Gfx_GetBackgroundByte:
+    push bc
+    push de
+    push hl
+
+    ld   b, a                  ; B = X (pixel)
+    ld   a, d
+    cp   128
+    jp   nc, .quick_zero
+
+    ld   a, (game_over_active)
+    or   a
+    jp   nz, .quick_zero
+
+    ld   a, (room_ptr + 1)
+    or   a
+    jp   z, .quick_zero
+
+    ; Scanline C = D & 7
+    ld   a, d
+    and  7
+    ld   c, a                  ; C = Scanline (0..7)
+
+    ; Calcola CellIndex in HL = (Y / 8) * 32 + (X / 8)
+    ld   a, d
+    and  $F8
+    ld   l, a
+    ld   h, 0
+    add  hl, hl                ; Row * 16
+    add  hl, hl                ; Row * 32
+    ld   a, b                  ; X pixel
+    rrca : rrca : rrca
+    and  $1F                   ; Col (0..31)
+    add  a, l
+    ld   l, a
+    jr   nc, .bg_no_c_col
+    inc  h
+.bg_no_c_col:
+
+    ; 1. Controlla se c'è un Item attivo in questa cella
+    push hl
+    ld   de, items_grid
+    add  hl, de
+    ld   a, (hl)
+    pop  hl
+    or   a
+    jr   z, .chk_portal
+
+    ; È un item attivo!
+    ld   hl, (room_ptr)
+    ld   de, OFFSET_ITEM_GRAPHIC
+    add  hl, de
+    ld   a, c
+    add  a, l
+    ld   l, a
+    jr   nc, .item_no_c
+    inc  h
+.item_no_c:
+    ld   a, (hl)
+    pop  hl
+    pop  de
+    pop  bc
+    ret
+
+.chk_portal:
+    ; 2. Controlla se appartiene al Portale (16x16)
+    ld   a, d
+    rrca : rrca : rrca
+    and  $1F                   ; Row
+    ld   e, a
+    ld   a, (portal_row)
+    sub  e
+    neg
+    cp   2
+    jr   nc, .chk_tiles
+
+    ld   h, a                  ; DeltaRow (0..1)
+    ld   a, b
+    rrca : rrca : rrca
+    and  $1F                   ; Col
+    ld   e, a
+    ld   a, (portal_col)
+    sub  e
+    neg
+    cp   2
+    jr   nc, .chk_tiles
+
+    ld   l, a                  ; DeltaCol (0..1)
+    ; Portale: offset = 1 + (DeltaRow * 16) + (DeltaCol * 8) + Scanline
+    ld   a, h
+    rlca : rlca : rlca : rlca  ; DeltaRow * 16
+    ld   e, a
+    ld   a, l
+    rlca : rlca : rlca         ; DeltaCol * 8
+    add  a, e
+    add  a, c                  ; + Scanline
+    inc  a                     ; + 1 (salta attributo)
+    ld   e, a
+    ld   d, 0
+    ld   hl, (room_ptr)
+    ld   bc, OFFSET_PORTAL
+    add  hl, bc
+    add  hl, de
+    ld   a, (hl)
+    pop  hl
+    pop  de
+    pop  bc
+    ret
+
+.chk_tiles:
+    ; 3. Normale tile da unpacked_layout
+    push hl
+    ld   de, unpacked_layout
+    add  hl, de
+    ld   a, (hl)               ; A = tile index (0..7)
+    pop  hl
+
+    ; Se Crumbling Floor (Tile 2)
+    cp   2
+    jr   nz, .not_crumbling
+
+    push hl
+    ld   de, crumbling_grid
+    add  hl, de
+    ld   a, (hl)               ; Stage (0..8)
+    pop  hl
+    or   a
+    jr   z, .not_crumbling
+
+    ; Cella in fase di sgretolamento
+    ld   e, a                  ; E = Stage
+    ld   a, c                  ; A = Scanline (0..7)
+    sub  e                     ; A = Scanline - Stage
+    jr   c, .quick_zero_clean  ; Cancellata -> 0
+
+    ; Linea visibile traslata
+    ld   c, a                  ; C = nuova scanline da leggere
+
+.not_crumbling:
+    ; Se Stanza 19 nelle prime 8 righe e Tile 0 (Background):
+    ld   e, a                  ; E = tile index
+    ld   a, (current_room)
+    cp   19
+    jr   nz, .read_tile_bmp
+    ld   a, d
+    cp   64                    ; Y < 64 (righe 0..7)
+    jr   nc, .read_tile_bmp
+    ld   a, e
+    or   a
+    jr   nz, .read_tile_bmp
+
+    ; Leggi da LandscapeGraphicData: Row * 256 + Col * 8 + Scanline
+    push hl
+    ld   a, d
+    and  $F8                   ; Row * 8
+    rlca : rlca : rlca : rlca : rlca ; Row * 256
+    ld   h, a
+    ld   l, 0
+    ld   a, b
+    and  $F8                   ; Col * 8
+    or   c                     ; + Scanline
+    ld   e, a
+    ld   d, 0
+    add  hl, de
+    ld   de, LandscapeGraphicData
+    add  hl, de
+    ld   a, (hl)
+    pop  hl
+    pop  hl
+    pop  de
+    pop  bc
+    ret
+
+.read_tile_bmp:
+    ; Tile standard: room_ptr + OFFSET_TILES + E * 9 + 1 + C
+    ld   a, e
+    ld   l, a
+    ld   h, 0
+    ld   d, 0
+    add  hl, hl : add hl, hl : add hl, hl ; *8
+    add  hl, de                           ; *9
+    inc  hl                               ; + 1 (salta attributo)
+    ld   e, c                             ; + Scanline
+    add  hl, de
+    ld   de, OFFSET_TILES
+    add  hl, de
+    ld   de, (room_ptr)
+    add  hl, de
+    ld   a, (hl)
+    pop  hl
+    pop  de
+    pop  bc
+    ret
+
+.quick_zero_clean:
+.quick_zero:
+    pop  hl
+    pop  de
+    pop  bc
+    xor  a
+    ret
+
+;---------------------------------------------------------------------------
+; Gfx_DrawPixelSprite8x8
+; Disegna uno sprite software 8x8 in OR trasparente sullo sfondo
+; Input: C = X pixel, B = Y pixel, IX = puntatore bitmap (8 byte)
+;---------------------------------------------------------------------------
+Gfx_DrawPixelSprite8x8:
+    push bc
+    push de
+    push hl
+    push ix
+
+    ld   a, c
+    and  7
+    ld   (sprite_shift), a
+
+    ld   d, b                  ; D = Y pixel
+    ld   a, c
+    and  $F8
+    ld   e, a                  ; E = X pixel primo blocco
+
+    ld   b, 8                  ; 8 linee
+.draw8_loop:
+    ld   a, (ix+0)
+    ld   h, a
+    ld   l, 0
+
+    ld   a, (sprite_shift)
+    or   a
+    jr   z, .draw8_no_shift
+
+.draw8_shift_loop:
+    srl  h
+    rr   l
+    dec  a
+    jr   nz, .draw8_shift_loop
+
+.draw8_no_shift:
+    push de
+
+    ; Colonna 0 (X = E):
+    ld   a, e
+    call Gfx_GetBackgroundByte
+    or   h
+    call VDP_WritePixelByte
+
+    ; Colonna 1 (X = E + 8):
+    ld   a, (sprite_shift)
+    or   a
+    jr   z, .draw8_done
+
+    ld   a, e
+    add  a, 8
+    ld   e, a
+    call Gfx_GetBackgroundByte
+    or   l
+    call VDP_WritePixelByte
+
+.draw8_done:
+    pop  de
+    inc  d
+    inc  ix
+    djnz .draw8_loop
+
+    pop  ix
+    pop  hl
+    pop  de
+    pop  bc
+    ret
+
+;---------------------------------------------------------------------------
+; Gfx_ErasePixelSprite8x8
+; Cancella uno sprite 8x8 ripristinando il background originale
+; Input: C = X pixel, B = Y pixel
+;---------------------------------------------------------------------------
+Gfx_ErasePixelSprite8x8:
+    push bc
+    push de
+    push hl
+
+    ld   d, b                  ; D = Y pixel
+    ld   a, c
+    and  $F8
+    ld   e, a                  ; E = X primo blocco
+
+    ld   a, c
+    and  7
+    ld   (sprite_shift), a
+
+    ld   b, 8
+.erase8_loop:
+    push bc
+    push de
+
+    ld   a, e
+    call Gfx_GetBackgroundByte
+    call VDP_WritePixelByte
+
+    ld   a, (sprite_shift)
+    or   a
+    jr   z, .erase8_done
+
+    ld   a, e
+    add  a, 8
+    ld   e, a
+    call Gfx_GetBackgroundByte
+    call VDP_WritePixelByte
+
+.erase8_done:
+    pop  de
+    pop  bc
+    inc  d
+    djnz .erase8_loop
+
+    pop  hl
+    pop  de
+    pop  bc
+    ret
+
+;---------------------------------------------------------------------------
+; Gfx_DrawPixelSprite16x16
+; Disegna uno sprite software 16x16 in OR trasparente sullo sfondo
+; Input: C = X pixel, B = Y pixel, IX = puntatore bitmap (32 byte)
+;---------------------------------------------------------------------------
+Gfx_DrawPixelSprite16x16:
+    push bc
+    push de
+    push hl
+    push ix
+
+    ld   a, c
+    and  7
+    ld   (sprite_shift), a
+
+    ld   d, b                  ; D = Y pixel
+    ld   a, c
+    and  $F8
+    ld   e, a                  ; E = X primo blocco
+
+    ld   b, 16                 ; 16 linee
+.draw16_loop:
+    ld   h, (ix+0)
+    ld   l, (ix+1)
+    ld   c, 0
+
+    ld   a, (sprite_shift)
+    or   a
+    jr   z, .draw16_no_shift
+
+.draw16_shift_loop:
+    srl  h
+    rr   l
+    rr   c
+    dec  a
+    jr   nz, .draw16_shift_loop
+
+.draw16_no_shift:
+    push de
+
+    ; Colonna 0:
+    ld   a, e
+    call Gfx_GetBackgroundByte
+    or   h
+    call VDP_WritePixelByte
+
+    ; Colonna 1:
+    ld   a, e
+    add  a, 8
+    ld   e, a
+    call Gfx_GetBackgroundByte
+    or   l
+    call VDP_WritePixelByte
+
+    ; Colonna 2 (se c'è shift):
+    ld   a, (sprite_shift)
+    or   a
+    jr   z, .draw16_done
+
+    ld   a, e
+    add  a, 8
+    ld   e, a
+    call Gfx_GetBackgroundByte
+    or   c
+    call VDP_WritePixelByte
+
+.draw16_done:
+    pop  de
+    inc  d
+    inc  ix
+    inc  ix
+    djnz .draw16_loop
+
+    pop  ix
+    pop  hl
+    pop  de
+    pop  bc
+    ret
+
+;---------------------------------------------------------------------------
+; Gfx_ErasePixelSprite16x16
+; Cancella uno sprite 16x16 ripristinando il background originale
+; Input: C = X pixel, B = Y pixel
+;---------------------------------------------------------------------------
+Gfx_ErasePixelSprite16x16:
+    push bc
+    push de
+    push hl
+
+    ld   d, b                  ; D = Y pixel
+    ld   a, c
+    and  $F8
+    ld   e, a                  ; E = X primo blocco
+
+    ld   a, c
+    and  7
+    ld   (sprite_shift), a
+
+    ld   b, 16
+.erase16_loop:
+    push bc
+    push de
+
+    ; Colonna 0:
+    ld   a, e
+    call Gfx_GetBackgroundByte
+    call VDP_WritePixelByte
+
+    ; Colonna 1:
+    ld   a, e
+    add  a, 8
+    ld   e, a
+    call Gfx_GetBackgroundByte
+    call VDP_WritePixelByte
+
+    ; Colonna 2:
+    ld   a, (sprite_shift)
+    or   a
+    jr   z, .erase16_done
+
+    ld   a, e
+    add  a, 8
+    ld   e, a
+    call Gfx_GetBackgroundByte
+    call VDP_WritePixelByte
+
+.erase16_done:
+    pop  de
+    pop  bc
+    inc  d
+    djnz .erase16_loop
+
+    pop  hl
+    pop  de
+    pop  bc
+    ret
+
+;---------------------------------------------------------------------------
+; Gfx_Clear16x16_Black
+; Pulisce un'area 16x16 a nero (usato in schermate speciali come vittoria)
+; Input: C = X pixel, B = Y pixel
+;---------------------------------------------------------------------------
+Gfx_Clear16x16_Black:
+    push bc
+    push de
+    push hl
+
+    ld   d, b
+    ld   a, c
+    and  $F8
+    ld   e, a
+    ld   b, 16
+.clr_loop:
+    push bc
+    push de
+    xor  a
+    call VDP_WritePixelByte
+    ld   a, e
+    add  a, 8
+    ld   e, a
+    xor  a
+    call VDP_WritePixelByte
+    pop  de
+    pop  bc
+    inc  d
+    djnz .clr_loop
+
+    pop  hl
+    pop  de
+    pop  bc
+    ret
+
+;---------------------------------------------------------------------------
+; Gfx_InitAirBar
+; Inizializza e disegna la barra dell'aria a Riga 17
+;---------------------------------------------------------------------------
+Gfx_InitAirBar:
+    push af
+    push bc
+    push de
+    push hl
+
+    ld   a, 224
+    ld   (air_pixels), a
+    xor  a
+    ld   (air_timer), a
+
+    ; 1. Disegna "AIR " alle colonne 0..3 di Riga 17 (Bianco su Rosso MSX = $F6)
+    ld   hl, air_label_text
+    ld   c, 0
+.label_loop:
+    ld   a, (hl)
+    ld   b, 17
+    ld   d, $F6                ; Bianco brillante su Rosso
+    call VDP_PrintChar
+    inc  hl
+    inc  c
+    ld   a, c
+    cp   4
+    jr   c, .label_loop
+
+    ; 2. Inizializza le 28 colonne piene della barra (Cols 4..31)
+    ld   c, 4
+.bar_init:
+    ; PGT riga 17 colonna C: scanline 0 e 7 a 0, scanlines 1..6 a $FF
+    ld   a, c
+    rlca : rlca : rlca
+    and  $F8
+    ld   l, a
+    ld   h, 17
+    call VDP_SetWriteAddress
+    ld   a, 0
+    out  (VDP_DATA), a
+    ld   a, $FF
+    out  (VDP_DATA), a
+    out  (VDP_DATA), a
+    out  (VDP_DATA), a
+    out  (VDP_DATA), a
+    out  (VDP_DATA), a
+    out  (VDP_DATA), a
+    xor  a
+    out  (VDP_DATA), a
+
+    ; PCT riga 17 colonna C:
+    ; Cols 4..13: Rosso MSX ($F6)
+    ; Cols 14..31: Verde MSX ($F3)
+    ld   a, c
+    rlca : rlca : rlca
+    and  $F8
+    ld   l, a
+    ld   h, 17
+    set  5, h
+    call VDP_SetWriteAddress
+
+    ld   a, c
+    cp   14
+    ld   a, $F6                ; Bianco su Rosso
+    jr   c, .write_col
+    ld   a, $F3                ; Bianco su Verde
+.write_col:
+    ld   d, a
+    ld   b, 8
+.col_wr:
+    out  (VDP_DATA), a
+    djnz .col_wr
+
+    inc  c
+    ld   a, c
+    cp   32
+    jr   c, .bar_init
+
+    pop  hl
+    pop  de
+    pop  bc
+    pop  af
+    ret
+
+;---------------------------------------------------------------------------
+; Gfx_UpdateAirBar
+; Aggiorna la barra dell'aria in base ad air_pixels (0..224)
+;---------------------------------------------------------------------------
+Gfx_UpdateAirBar:
+    push af
+    push bc
+    push de
+    push hl
+
+    ld   a, (air_pixels)
+    ld   b, a                  ; B = air_pixels rimanenti (0..224)
+
+    ld   c, 0                  ; C = indice colonna barra (0..27)
+.col_loop:
+    ld   a, c
+    add  a, a : add a, a : add a, a  ; A = C * 8
+    ld   e, a
+    ld   a, b
+    sub  e
+    jr   c, .cell_empty
+    cp   8
+    jr   nc, .cell_full
+
+    ld   hl, air_bar_masks
+    ld   e, a
+    ld   d, 0
+    add  hl, de
+    ld   a, (hl)
+    jr   .draw_air_cell
+
+.cell_empty:
+    xor  a
+    jr   .draw_air_cell
+
+.cell_full:
+    ld   a, $FF
+
+.draw_air_cell:
+    push bc
+    ld   d, a                  ; D = maschera scanlines 1..6
+
+    ; Indirizzo PGT Riga 17, Col C + 4
+    ld   a, c
+    add  a, 4
+    rlca : rlca : rlca
+    and  $F8
+    ld   l, a
+    ld   h, 17
+    call VDP_SetWriteAddress
+
+    xor  a
+    out  (VDP_DATA), a         ; scanline 0 = 0
+    ld   a, d
+    out  (VDP_DATA), a         ; scanline 1..6 = D
+    out  (VDP_DATA), a
+    out  (VDP_DATA), a
+    out  (VDP_DATA), a
+    out  (VDP_DATA), a
+    out  (VDP_DATA), a
+    xor  a
+    out  (VDP_DATA), a         ; scanline 7 = 0
+
+    pop  bc
+    inc  c
+    ld   a, c
+    cp   28
+    jr   c, .col_loop
+
+    pop  hl
+    pop  de
+    pop  bc
+    pop  af
+    ret
+
+air_label_text:
+    db "AIR "
+
+air_bar_masks:
+    db %00000000
+    db %10000000
+    db %11000000
+    db %11100000
+    db %11110000
+    db %11111000
+    db %11111100
+    db %11111110
+    db %11111111
+
+;---------------------------------------------------------------------------
+; Gfx_DrawCrumblingTile
+; Disegna una tile Crumbling Floor a (Row B, Col C) nello stadio E (0..8)
+;---------------------------------------------------------------------------
+Gfx_DrawCrumblingTile:
+    push bc
+    push de
+    push hl
+    push ix
+
+    ; Indirizzo PGT: H = B, L = C * 8
+    ld   a, c
+    rlca : rlca : rlca
+    and  $F8
+    ld   l, a
+    ld   h, b
+    call VDP_SetWriteAddress
+
+    ; IX = room_ptr + OFFSET_CRUMBLING + 1 (bitmap 8 byte)
+    ld   hl, (room_ptr)
+    ld   bc, OFFSET_CRUMBLING + 1
+    add  hl, bc
+    push hl
+    pop  ix
+
+    ld   d, 0                  ; line = 0..7
+.crumb_loop:
+    ld   a, d
+    sub  e                     ; line - stage
+    jr   c, .erase_crumb_line
+
+    push de
+    push ix
+    ld   e, a
+    ld   d, 0
+    add  ix, de
+    ld   a, (ix+0)
+    pop  ix
+    pop  de
+    out  (VDP_DATA), a
+    jr   .next_crumb_line
+
+.erase_crumb_line:
+    xor  a
+    out  (VDP_DATA), a
+
+.next_crumb_line:
+    inc  d
+    ld   a, d
+    cp   8
+    jr   c, .crumb_loop
+
+    pop  ix
+    pop  hl
+    pop  de
+    pop  bc
+    ret
+
+;---------------------------------------------------------------------------
+; Gfx_AnimatePortal
+; Aggiorna il colore del portale (16x16, 2x2 celle) in VRAM PCT
+;---------------------------------------------------------------------------
+Gfx_AnimatePortal:
+    push hl
+    push de
+    push bc
+
+    ; Calcola coordinate portale da OFFSET_PORTAL + 33 (AttrAddr)
+    ld   hl, (room_ptr)
+    ld   de, OFFSET_PORTAL + 33
+    add  hl, de
+    ld   c, (hl)
+    inc  hl
+    ld   b, (hl)               ; BC = AttrAddr
+    ld   h, b
+    ld   l, c
+    ld   bc, -23552
+    add  hl, bc                ; HL = AttrOffset
+
+    ld   a, l
+    and  31
+    ld   (portal_col), a
+    ld   c, a                  ; C = portal_col
+
+    srl  h : rr l : srl h : rr l : srl h : rr l : srl h : rr l : srl h : rr l
+    ld   a, l
+    ld   (portal_row), a
+    ld   b, a                  ; B = portal_row
+
+    ; Determina colore MSX del portale
+    ld   a, (game_objective_completed)
+    or   a
+    jr   z, .static_portal
+
+    ; Portale attivo: cicla i colori
+    ld   a, (counter)
+    srl  a
+    srl  a
+    and  7
+    add  a, 8                  ; Bright colors
+    ld   e, a
+    ld   d, 0
+    ld   hl, SpectrumToMSXColorTable
+    add  hl, de
+    ld   a, (hl)
+    rlca : rlca : rlca : rlca
+    or   MSX_BLACK             ; Ink ciclico su Paper Nero
+    ld   d, a
+    jr   .apply_portal_col
+
+.static_portal:
+    ; Colore statico originale della stanza (byte 0 di OFFSET_PORTAL)
+    ld   hl, (room_ptr)
+    ld   de, OFFSET_PORTAL
+    add  hl, de
+    ld   a, (hl)
+    call VDP_SpectrumAttrToMSXColor
+    ld   d, a
+
+.apply_portal_col:
+    ; Scrivi il colore nelle 4 celle del portale (2x2):
+    ; (Row B, Col C), (Row B, Col C+1), (Row B+1, Col C), (Row B+1, Col C+1)
+    call .write_portal_cell_col
+    inc  c
+    call .write_portal_cell_col
+    dec  c
+    inc  b
+    call .write_portal_cell_col
+    inc  c
+    call .write_portal_cell_col
+
+    pop  bc
+    pop  de
+    pop  hl
+    ret
+
+.write_portal_cell_col:
+    push bc
+    ld   a, c
+    rlca : rlca : rlca
+    and  $F8
+    ld   l, a
+    ld   h, b
+    set  5, h                  ; PCT
+    call VDP_SetWriteAddress
+    ld   a, d
+    ld   b, 8
+.pcol_w:
+    out  (VDP_DATA), a
+    djnz .pcol_w
+    pop  bc
+    ret
+
+;---------------------------------------------------------------------------
+; Gfx_DrawConveyorsAndRamps
+; Inizializza i dati del nastro trasportatore (Conveyor) della stanza
+;---------------------------------------------------------------------------
+Gfx_DrawConveyorsAndRamps:
+    push hl
+    push de
+    push bc
+
+    ld   hl, (room_ptr)
+    ld   de, OFFSET_CONVEYOR_DATA
+    add  hl, de
+
+    ld   a, (hl)               ; Direction (0=Left, 1=Right)
+    ld   (conveyor_dir), a
+    inc  hl
+    ld   e, (hl)
+    inc  hl
+    ld   d, (hl)               ; DE = Location
+    inc  hl
+    ld   a, (hl)               ; Length
+    ld   (conveyor_len), a
+
+    ; Col = DE & 31
+    ld   a, e
+    and  31
+    ld   (conveyor_col), a
+
+    ; Row = (D & 8) | ((E >> 5) & 7)
+    ld   a, e
+    and  %11100000
+    rrca : rrca : rrca : rrca : rrca
+    ld   b, a
+    ld   a, d
+    and  %00001000
+    or   b
+    ld   (conveyor_row), a
+
+    pop  bc
+    pop  de
+    pop  hl
+    ret
+
+; Stubs di compatibilità
+Gfx_SetEnemyColorAttributes:
+Gfx_RestoreEnemyColorAttributes:
+    ret
+
+;---------------------------------------------------------------------------
+; Gfx_DrawWillyLifeIcon
+; Disegna una vita di Willy alle coordinate HUD (Row 21 per testa, Row 22 per corpo)
+; Input: C = Colonna (0..31), A = colore MSX
+;---------------------------------------------------------------------------
+Gfx_DrawWillyLifeIcon:
+    push af
+    push bc
+    push de
+    push hl
+
+    ld   d, a                  ; D = Colore MSX
+    push de
+
+    ; 1. Testa a Row 21, Col C (HEAD_GRAPH_RIGHT)
+    ld   b, 21
+    ld   a, c
+    rlca : rlca : rlca
+    and  $F8
+    ld   l, a
+    ld   h, b
+    call VDP_SetWriteAddress
+
+    ld   hl, Willy + (0 * 8)
+    ld   b, 8
+.life_head_pat:
+    ld   a, (hl)
+    out  (VDP_DATA), a
+    inc  hl
+    djnz .life_head_pat
+
+    pop  de
+    push de
+    ; PCT Testa
+    ld   a, c
+    rlca : rlca : rlca
+    and  $F8
+    ld   l, a
+    ld   h, 21
+    set  5, h
+    call VDP_SetWriteAddress
+    ld   a, d
+    ld   b, 8
+.life_head_col:
+    out  (VDP_DATA), a
+    djnz .life_head_col
+
+    ; 2. Corpo a Row 22, Col C (Body right frame 0)
+    ld   a, c
+    rlca : rlca : rlca
+    and  $F8
+    ld   l, a
+    ld   h, 22
+    call VDP_SetWriteAddress
+
+    ld   hl, Willy + (1 * 8)
+    ld   b, 8
+.life_body_pat:
+    ld   a, (hl)
+    out  (VDP_DATA), a
+    inc  hl
+    djnz .life_body_pat
+
+    pop  de
+    ; PCT Corpo
+    ld   a, c
+    rlca : rlca : rlca
+    and  $F8
+    ld   l, a
+    ld   h, 22
+    set  5, h
+    call VDP_SetWriteAddress
+    ld   a, d
+    ld   b, 8
+.life_body_col:
+    out  (VDP_DATA), a
+    djnz .life_body_col
+
+    pop  hl
+    pop  de
+    pop  bc
+    pop  af
+    ret
+
+;---------------------------------------------------------------------------
+; Gfx_EraseWillyLifeIcon
+; Cancella l'icona della vita (Row 21 e 22, Col C)
+;---------------------------------------------------------------------------
+Gfx_EraseWillyLifeIcon:
+    push bc
+    push de
+    push hl
+
+    ; Row 21
+    ld   a, c
+    rlca : rlca : rlca
+    and  $F8
+    ld   l, a
+    ld   h, 21
+    call VDP_SetWriteAddress
+    xor  a
+    ld   b, 8
+.e_h_p:
+    out  (VDP_DATA), a
+    djnz .e_h_p
+
+    ; Row 22
+    ld   a, c
+    rlca : rlca : rlca
+    and  $F8
+    ld   l, a
+    ld   h, 22
+    call VDP_SetWriteAddress
+    xor  a
+    ld   b, 8
+.e_b_p:
+    out  (VDP_DATA), a
+    djnz .e_b_p
+
+    pop  hl
+    pop  de
+    pop  bc
+    ret

@@ -1,0 +1,66 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "buildMSX",
+      "type": "shell",
+      "command": "C:\\Users\\87003101\\Documents\\Progetti\\asm\\sjasmplus\\sjasmplus.exe",
+      "args": [
+        "--inc=./inc",
+        "--inc=./config",
+        "--fullpath",
+        "--longptr",
+        "--sld=${workspaceFolder}/out/ManicMiner.sld",
+        "--lst=${workspaceFolder}/out/ManicMiner.lst",
+        "--sym=${workspaceFolder}/out/ManicMiner.sym",
+        "${workspaceFolder}/src/main.asm"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": {
+        "owner": "sjasmplus",
+        "fileLocation": [
+          "relative",
+          "${workspaceFolder}"
+        ],
+        "pattern": {
+          "regexp": "^(.*)\\((\\d+)\\):\\s+(warning|error):\\s+(.*)$",
+          "file": 1,
+          "line": 2,
+          "severity": 3,
+          "message": 4
+        }
+      }
+    },
+    {
+      "label": "start openMSX",
+      "type": "shell",
+      "command": "${workspaceFolder}/.vscode/run_openmsx.cmd",
+      "dependsOn": "buildMSX",
+      "problemMatcher": []
+    },
+    {
+      "label": "start Emulicious",
+      "type": "shell",
+      "command": "${workspaceFolder}/.vscode/run_emulicious.cmd",
+      "dependsOn": "buildMSX",
+      "problemMatcher": []
+    },
+    {
+      "label": "buildZXSpectrum",
+      "type": "shell",
+      "command": "C:\\Users\\87003101\\Documents\\Progetti\\asm\\sjasmplus\\sjasmplus.exe",
+      "args": [
+        "-Wno-sna48",
+        "--sld=${workspaceFolder}/manicminer.sld",
+        "--fullpath",
+        "--lst=${workspaceFolder}/manicminer.list",
+        "manicminer.asm"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    }
+  ]
+}
