@@ -1,3 +1,4 @@
+warning[backslash]: File name contains \, use / instead (\ fails on most of the supported platforms): C:\Users\87003101\Documents\Progetti\asm\MSX-MANICMINER/src/main.asm
 # file opened: src/main.asm
    1  0000              ;===========================================================================
    2  0000              ; main.asm - Manic Miner for MSX1
