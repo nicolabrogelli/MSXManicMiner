@@ -1,3 +1,3 @@
 Start X: 16
-After P (Right): 34
+After P (Right): 42
 After O (Left): 16

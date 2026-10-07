@@ -247,17 +247,20 @@ LoadRoomAndRestart:
 
 Main_loop:
 .sync_loop:
-    halt
     ld   hl, (counter)
     ld   de, (last_frame_counter)
     or   a
     sbc  hl, de
     ld   a, l
     cp   GAME_SPEED_DELAY
-    jr   c, .sync_loop
+    jr   nc, .sync_done
+    halt
+    jr   .sync_loop
 
+.sync_done:
     ld   hl, (counter)
     ld   (last_frame_counter), hl
+
 
     ; Invulnerabilità post-morte
     ld   a, (willy_safety_timer)

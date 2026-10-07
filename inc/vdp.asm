@@ -815,25 +815,25 @@ Gfx_GetBackgroundByte:
     ret
 
 .read_tile_bmp:
-    ; Tile standard: room_ptr + OFFSET_TILES + E * 9 + 1 + C
+    ; Tile standard: room_tile_table[E] + C
     ld   a, e
-    ld   l, a
-    ld   h, 0
+    add  a, a                  ; E * 2
+    ld   e, a
     ld   d, 0
-    add  hl, hl : add hl, hl : add hl, hl ; *8
-    add  hl, de                           ; *9
-    inc  hl                               ; + 1 (salta attributo)
-    ld   e, c                             ; + Scanline
+    ld   hl, room_tile_table
     add  hl, de
-    ld   de, OFFSET_TILES
-    add  hl, de
-    ld   de, (room_ptr)
+    ld   a, (hl)
+    inc  hl
+    ld   h, (hl)
+    ld   l, a                  ; HL = bitmap address
+    ld   e, c                  ; Scanline
     add  hl, de
     ld   a, (hl)
     pop  hl
     pop  de
     pop  bc
     ret
+
 
 .quick_zero_clean:
 .quick_zero:
@@ -844,11 +844,434 @@ Gfx_GetBackgroundByte:
     ret
 
 ;---------------------------------------------------------------------------
+;---------------------------------------------------------------------------
+; Gfx_GetCell8Bytes
+; Riempie il buffer puntato da DE (8 byte) con i pixel di sfondo della cella (Row B, Col C)
+; Input: B = Row (0..15), C = Col (0..31), DE = puntatore buffer destinazione (8 byte)
+;---------------------------------------------------------------------------
+Gfx_GetCell8Bytes:
+    push bc
+    push de
+    push hl
+
+    ; Se Row >= 16 o Game Over o room_ptr non valido, riempi a 0
+    ld   a, b
+    cp   16
+    jp   nc, .c8_zero
+
+    ld   a, (game_over_active)
+    or   a
+    jp   nz, .c8_zero
+
+    ld   a, (room_ptr + 1)
+    or   a
+    jp   z, .c8_zero
+
+    ; Calcola CellIndex in HL = B * 32 + C
+    ld   a, b
+    and  15
+    ld   l, a
+    ld   h, 0
+    add  hl, hl                ; *2
+    add  hl, hl                ; *4
+    add  hl, hl                ; *8
+    add  hl, hl                ; *16
+    add  hl, hl                ; *32
+    ld   a, c
+    and  31
+    add  a, l
+    ld   l, a
+    jr   nc, .c8_idx_ok
+    inc  h
+.c8_idx_ok:
+
+    ; 1. Controlla items_grid
+    push hl
+    ld   bc, items_grid
+    add  hl, bc
+    ld   a, (hl)
+    pop  hl
+    or   a
+    jr   z, .c8_chk_portal
+
+    ; È un item attivo! Copia 8 byte da room_ptr + OFFSET_ITEM_GRAPHIC
+    push de
+    ld   hl, (room_ptr)
+    ld   de, OFFSET_ITEM_GRAPHIC
+    add  hl, de
+    pop  de
+    jp   .c8_copy8
+
+.c8_chk_portal:
+    ; 2. Controlla portale 16x16: Row in [portal_row..portal_row+1], Col in [portal_col..portal_col+1]
+    ld   a, (portal_row)
+    cp   b
+    jr   z, .c8_p_row_0
+    inc  a
+    cp   b
+    jr   nz, .c8_chk_tile
+    ld   a, 1                  ; DeltaRow = 1
+    jr   .c8_p_got_row
+.c8_p_row_0:
+    xor  a                     ; DeltaRow = 0
+.c8_p_got_row:
+    push af                    ; Salva DeltaRow nello stack
+
+    ld   a, (portal_col)
+    cp   c
+    jr   z, .c8_p_col_0
+    inc  a
+    cp   c
+    jr   nz, .c8_p_col_fail
+    ld   a, 1                  ; DeltaCol = 1
+    jr   .c8_p_got_col
+.c8_p_col_0:
+    xor  a                     ; DeltaCol = 0
+.c8_p_got_col:
+    pop  hl                    ; L = DeltaRow
+    ; Offset Portale = 1 + DeltaRow * 16 + DeltaCol * 8
+    rlca : rlca : rlca         ; DeltaCol * 8
+    ld   c, a
+    ld   a, l
+    rlca : rlca : rlca : rlca  ; DeltaRow * 16
+    add  a, c
+    inc  a                     ; +1
+    push de
+    ld   e, a
+    ld   d, 0
+    ld   hl, (room_ptr)
+    ld   bc, OFFSET_PORTAL
+    add  hl, bc
+    add  hl, de
+    pop  de
+    jp   .c8_copy8
+
+
+.c8_p_col_fail:
+    pop  af                    ; Rimuovi DeltaRow dallo stack
+
+.c8_chk_tile:
+    ; 3. Normale tile da unpacked_layout
+    push hl
+    ld   bc, unpacked_layout
+    add  hl, bc
+    ld   a, (hl)               ; A = tile index (0..7)
+    pop  hl
+
+    cp   2
+    jr   nz, .c8_not_crumble
+
+    ; Crumbling floor
+    push hl
+    ld   bc, crumbling_grid
+    add  hl, bc
+    ld   a, (hl)               ; Stage (0..8)
+    pop  hl
+    or   a
+    jr   z, .c8_crumble_intact
+
+    ; Cella in sgretolamento: fallback su scanline
+    push bc
+    push de
+    ld   b, 8
+    xor  a
+    ld   (sprite_shift), a     ; usa sprite_shift come contatore linea temporaneo
+.c8_crumble_loop:
+    push bc
+    push de
+    ld   a, c
+    rlca : rlca : rlca        ; Col * 8
+    ld   e, a
+    ld   a, b                  ; Row
+    rlca : rlca : rlca        ; Row * 8
+    ld   hl, sprite_shift
+    add  a, (hl)
+    ld   d, a                  ; D = Y pixel
+    ld   a, e                  ; A = X pixel
+    call Gfx_GetBackgroundByte
+    pop  de
+    pop  bc
+    ld   (de), a
+    inc  de
+    ld   hl, sprite_shift
+    inc  (hl)
+    djnz .c8_crumble_loop
+    pop  de
+    pop  bc
+    jr   .c8_done
+
+.c8_crumble_intact:
+    ld   a, 2
+
+.c8_not_crumble:
+    ; Se Stanza 19 e Row < 8 e Tile 0:
+    push af                    ; Salva tile index
+    ld   a, (current_room)
+    cp   19
+    jr   nz, .c8_std_tile
+    ld   a, b
+    cp   8
+    jr   nc, .c8_std_tile
+    pop  af
+    or   a
+    jr   nz, .c8_std_tile_no_pop
+
+    ; Stanza 19 Landscape: Row * 256 + Col * 8
+    push de
+    ld   h, b
+    ld   l, 0
+    ld   a, c
+    rlca : rlca : rlca
+    and  $F8
+    or   l
+    ld   l, a
+    ld   bc, LandscapeGraphicData
+    add  hl, bc
+    pop  de
+    jp   .c8_copy8
+
+.c8_std_tile:
+    pop  af                    ; A = tile index (0..7)
+.c8_std_tile_no_pop:
+    add  a, a                  ; *2
+    push de
+    ld   e, a
+    ld   d, 0
+    ld   hl, room_tile_table
+    add  hl, de
+    ld   a, (hl)
+    inc  hl
+    ld   h, (hl)
+    ld   l, a                  ; HL = bitmap address
+    pop  de
+
+.c8_copy8:
+    ldi : ldi : ldi : ldi : ldi : ldi : ldi : ldi
+    jr   .c8_done
+
+.c8_zero:
+    xor  a
+    ld   (de), a : inc de
+    ld   (de), a : inc de
+    ld   (de), a : inc de
+    ld   (de), a : inc de
+    ld   (de), a : inc de
+    ld   (de), a : inc de
+    ld   (de), a : inc de
+    ld   (de), a
+
+.c8_done:
+    pop  hl
+    pop  de
+    pop  bc
+    ret
+
+;---------------------------------------------------------------------------
+; Gfx_RestoreCell8x8
+; Ripristina l'intera cella di sfondo 8x8 a video in VRAM PGT
+; Input: B = Row (0..15), C = Col (0..31)
+;---------------------------------------------------------------------------
+Gfx_RestoreCell8x8:
+    push bc
+    push de
+    push hl
+
+    ; 1. Ottieni gli 8 byte di sfondo nel buffer temporaneo
+    ld   de, cell_temp_buffer
+    call Gfx_GetCell8Bytes
+
+    ; 2. Imposta l'indirizzo VRAM PGT: H = B (Row), L = C * 8 (Col * 8)
+    ld   a, c
+    rlca : rlca : rlca
+    and  $F8
+    di
+    out  (VDP_CMD), a
+    ld   a, b
+    or   $40                   ; Bit 6 = 1 per scrittura VRAM
+    out  (VDP_CMD), a
+    ei
+
+    ; 3. Scrivi gli 8 byte a VRAM PGT (porta $98) con timing sicuro TMS9918A
+    ld   hl, cell_temp_buffer
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a
+
+    pop  hl
+    pop  de
+    pop  bc
+    ret
+
+;---------------------------------------------------------------------------
 ; Gfx_DrawPixelSprite8x8
 ; Disegna uno sprite software 8x8 in OR trasparente sullo sfondo
 ; Input: C = X pixel, B = Y pixel, IX = puntatore bitmap (8 byte)
 ;---------------------------------------------------------------------------
 Gfx_DrawPixelSprite8x8:
+    ld   a, b
+    and  7
+    jp   nz, .draw8_unaligned  ; Se Y non è multiplo di 8, usa il codice generico
+
+    ; --- PATH VELOCE ALLINEATO (Y multiplo di 8) ---
+    push bc
+    push de
+    push hl
+    push ix
+
+    ld   a, b
+    rrca : rrca : rrca
+    and  15
+    ld   b, a                  ; B = Row (0..15)
+
+    ld   a, c
+    and  7
+    ld   (sprite_shift), a     ; sprite_shift = C & 7
+
+    ld   a, c
+    rrca : rrca : rrca
+    and  31
+    ld   c, a                  ; C = Col (0..31)
+
+    ; Carica sfondo colonna sinistra in draw_temp_buf0
+    push bc
+    ld   de, draw_temp_buf0
+    call Gfx_GetCell8Bytes
+    pop  bc
+
+    ld   a, (sprite_shift)
+    or   a
+    jr   nz, .draw8_fast_shift
+
+    ; --- SHIFT == 0: Colonna singola ---
+    ld   hl, draw_temp_buf0
+    push bc
+    ld   b, 8
+.draw8_or_noshift:
+    ld   a, (ix+0)
+    or   (hl)
+    ld   (hl), a
+    inc  hl
+    inc  ix
+    djnz .draw8_or_noshift
+    pop  bc
+
+    ; Scrivi draw_temp_buf0 a VRAM (Row B, Col C)
+    ld   a, c
+    rlca : rlca : rlca
+    and  $F8
+    di
+    out  (VDP_CMD), a
+    ld   a, b
+    or   $40
+    out  (VDP_CMD), a
+    ei
+
+    ld   hl, draw_temp_buf0
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a
+    jp   .draw8_fast_done
+
+.draw8_fast_shift:
+    ; --- SHIFT > 0: Due colonne (Col C e Col C + 1) ---
+    push bc
+    inc  c
+    ld   de, draw_temp_buf1
+    call Gfx_GetCell8Bytes     ; draw_temp_buf1 ha lo sfondo di Col C + 1
+    pop  bc
+
+    push bc
+    ld   hl, draw_temp_buf0
+    ld   de, draw_temp_buf1
+    ld   b, 8
+.draw8_sh_loop:
+    push bc
+    ld   a, (ix+0)
+    ld   b, a                  ; B = sprite byte
+    ld   c, 0                  ; C = 0
+    ld   a, (sprite_shift)
+.draw8_sh_bits:
+    srl  b
+    rr   c
+    dec  a
+    jr   nz, .draw8_sh_bits
+
+    ld   a, (hl)
+    or   b
+    ld   (hl), a
+
+    ld   a, (de)
+    or   c
+    ld   (de), a
+
+    inc  hl
+    inc  de
+    inc  ix
+    pop  bc
+    djnz .draw8_sh_loop
+    pop  bc
+
+    ; 1. Scrivi colonna sinistra a VRAM (Row B, Col C)
+    ld   a, c
+    rlca : rlca : rlca
+    and  $F8
+    di
+    out  (VDP_CMD), a
+    ld   a, b
+    or   $40
+    out  (VDP_CMD), a
+    ei
+
+    ld   hl, draw_temp_buf0
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a
+
+    ; 2. Scrivi colonna destra a VRAM (Row B, Col C + 1)
+    inc  c
+    ld   a, c
+    rlca : rlca : rlca
+    and  $F8
+    di
+    out  (VDP_CMD), a
+    ld   a, b
+    or   $40
+    out  (VDP_CMD), a
+    ei
+
+    ld   hl, draw_temp_buf1
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a : inc hl : nop : nop : nop
+    ld   a, (hl) : out (VDP_DATA), a
+
+.draw8_fast_done:
+    pop  ix
+    pop  hl
+    pop  de
+    pop  bc
+    ret
+
+.draw8_unaligned:
     push bc
     push de
     push hl
@@ -918,6 +1341,49 @@ Gfx_DrawPixelSprite8x8:
 ; Input: C = X pixel, B = Y pixel
 ;---------------------------------------------------------------------------
 Gfx_ErasePixelSprite8x8:
+    ld   a, b
+    and  7
+    jr   nz, .erase8_unaligned ; Se Y non è multiplo di 8, usa il codice classico
+
+    ; --- PATH VELOCE ALLINEATO (Y multiplo di 8) ---
+    push bc
+    push de
+    push hl
+
+    ld   a, b
+    rrca : rrca : rrca
+    and  15
+    ld   b, a                  ; B = Row (0..15)
+
+    ld   a, c
+    and  7
+    ld   (sprite_shift), a     ; sprite_shift = C & 7
+
+    ld   a, c
+    rrca : rrca : rrca
+    and  31
+    ld   c, a                  ; C = Col (0..31)
+
+    ; Ripristina colonna sinistra (Row B, Col C)
+    push bc
+    call Gfx_RestoreCell8x8
+    pop  bc
+
+    ; Se shift != 0, ripristina colonna destra (Row B, Col C + 1)
+    ld   a, (sprite_shift)
+    or   a
+    jr   z, .erase8_fast_done
+
+    inc  c
+    call Gfx_RestoreCell8x8
+
+.erase8_fast_done:
+    pop  hl
+    pop  de
+    pop  bc
+    ret
+
+.erase8_unaligned:
     push bc
     push de
     push hl
@@ -960,6 +1426,7 @@ Gfx_ErasePixelSprite8x8:
     pop  de
     pop  bc
     ret
+
 
 ;---------------------------------------------------------------------------
 ; Gfx_DrawPixelSprite16x16

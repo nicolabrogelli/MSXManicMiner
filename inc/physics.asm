@@ -1814,10 +1814,46 @@ Phys_LoadRoomSettings:
 .custom_air_rate:
     ld   (air_deplete_rate), a
 
+    ; Inizializza tabella puntatori bitmap per gli 8 tile della stanza
+    call InitRoomTileTable
+
     pop  de
     pop  hl
     pop  af
     ret
+
+; -------------------------------------------------------------------
+; InitRoomTileTable
+; Inizializza room_tile_table (8 puntatori a 16-bit ai bitmap dei tile 0..7)
+; -------------------------------------------------------------------
+InitRoomTileTable:
+    push hl
+    push de
+    push bc
+    ld   hl, (room_ptr)
+    ld   de, OFFSET_TILES + 1
+    add  hl, de                ; HL = inizio bitmap Tile 0
+    ld   de, room_tile_table
+    ld   b, 8
+.tt_loop:
+    ld   a, l
+    ld   (de), a
+    inc  de
+    ld   a, h
+    ld   (de), a
+    inc  de
+    ld   a, 9
+    add  a, l
+    ld   l, a
+    jr   nc, .tt_no_c
+    inc  h
+.tt_no_c:
+    djnz .tt_loop
+    pop  bc
+    pop  de
+    pop  hl
+    ret
+
 
 ; -------------------------------------------------------------------
 ; Verifica se c'è una cella Nasty (tipo 3) alle coordinate pixel (X, Y)

@@ -133,10 +133,15 @@ room_cell_colors:       EQU items_grid + 512      ; 512 byte
 crumbling_grid:         EQU room_cell_colors + 512 ; 512 byte
 item_collected_room:    EQU crumbling_grid + 512  ; 8 byte (flag per item 0..7 della stanza)
 status_line_buffer:     EQU item_collected_room + 8 ; 32 byte (buffer riga punteggio/vite)
+room_tile_table:        EQU status_line_buffer + 32 ; 16 byte (8 word: puntatori bitmap tile 0..7)
+cell_temp_buffer:       EQU room_tile_table + 16    ; 8 byte (buffer per cella sfondo 8x8)
+draw_temp_buf0:         EQU cell_temp_buffer + 8    ; 8 byte (buffer colonna sinistra disegno fast)
+draw_temp_buf1:         EQU draw_temp_buf0 + 8      ; 8 byte (buffer colonna destra disegno fast)
 
 ; Calcolo dimensione totale variabili da azzerare all'avvio
-RAM_VARS_END:           EQU status_line_buffer + 32
+RAM_VARS_END:           EQU draw_temp_buf1 + 8
 RAM_VARS_SIZE:          EQU RAM_VARS_END - $C000
 
 ; Stack Pointer sicuro al di sotto dell'area di lavoro BIOS ($F380)
 STACK_POINTER:          EQU $F300
+
