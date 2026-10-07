@@ -1,68 +1,33 @@
 {
-    "rootFolder": "${workspaceFolder}",
-      "version": "0.2.0",
-      "configurations": [
-        {
-          "type": "dezog",
-          "rootFolder": "${workspaceFolder}",
-          "request": "launch",
-          "name": "Internal Emulator",
-          "remoteType": "zsim",
-          "zsim": {
-                "preset": "spectrum",
-                "memoryModel": "ZX48K",
-          },
-          "startAutomatically": true,
-          "preLaunchTask": "buildZXSpectrum",
-          "load":"${workspaceFolder}/manicminer.sna",
-          "sjasmplus": [
-          {
-            "path": "${workspaceFolder}/manicminer.sld"
-          }],
-        },
-        {
-          "type": "dezog",
-          "request": "launch",
-          "name": "ZEsarUX",
-          "remoteType": "zrcp",
-          "sjasmplus": [
-              {
-                  "path": "${workspaceFolder}/manicminer.sld"
-              }
-          ],
-          "history": {
-              "reverseDebugInstructionCount": 1000000,
-              "spotCount": 10,
-          },
-          "startAutomatically": true,
-          "commandsAfterLaunch": [
-          ],
-          "rootFolder": "${workspaceFolder}",
-          "load": "${workspaceFolder}/manicminer.sna",
-          "smallValuesMaximum": 513,
-          "tmpDir": ".tmp"
-      },        
-      {
-        "type": "dezog",
-        "request": "launch",
-        "name": "CSpect",
-        "remoteType": "cspect",
-        "sjasmplus": [
-            {
-                "path": "${workspaceFolder}/manicminer.sld"
-            }
-        ],
-        "history": {
-            "reverseDebugInstructionCount": 1000000,
-            "spotCount": 10
-        },
-        "startAutomatically": false,
-        "commandsAfterLaunch": [
-        ],
-        "rootFolder": "${workspaceFolder}",
-        "load": "${workspaceFolder}/manicminer.sna",
-        "smallValuesMaximum": 513,
-        "tmpDir": ".tmp"
-    }     
-      ]
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Manic Miner (openMSX)",
+      "type": "node",
+      "request": "launch",
+      "preLaunchTask": "start openMSX",
+      "args": [],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Manic Miner (Emulicious Debugger)",
+      "type": "emulicious-debugger",
+      "request": "launch",
+      "program": "${workspaceFolder}/out/ManicMiner.rom",
+      "preLaunchTask": "buildMSX",
+      "emuliciousPath": "C:\\Users\\87003101\\msxgl-workspace\\Emulicious-with-Java64\\Emulicious.exe",
+      "port": 58870,
+      "system": "msx",
+      "stopOnEntry": false,
+      "additionalSrcFolders": "${workspaceFolder}/src;${workspaceFolder}/inc"
+    },
+    {
+      "name": "Manic Miner (Emulicious standalone)",
+      "type": "node",
+      "request": "launch",
+      "preLaunchTask": "start Emulicious",
+      "args": [],
+      "cwd": "${workspaceFolder}"
     }
+  ]
+}

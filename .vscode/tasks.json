@@ -47,20 +47,6 @@
       "command": "${workspaceFolder}/.vscode/run_emulicious.cmd",
       "dependsOn": "buildMSX",
       "problemMatcher": []
-    },
-    {
-      "label": "buildZXSpectrum",
-      "type": "shell",
-      "command": "C:\\Users\\87003101\\Documents\\Progetti\\asm\\sjasmplus\\sjasmplus.exe",
-      "args": [
-        "-Wno-sna48",
-        "--sld=${workspaceFolder}/manicminer.sld",
-        "--fullpath",
-        "--lst=${workspaceFolder}/manicminer.list",
-        "manicminer.asm"
-      ],
-      "group": "build",
-      "problemMatcher": []
     }
   ]
 }
