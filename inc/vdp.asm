@@ -1614,8 +1614,6 @@ Gfx_InitAirBar:
     ld   (air_pixels), a
     xor  a
     ld   (air_timer), a
-    ld   a, DEFAULT_AIR_DEPLETE_RATE
-    ld   (air_deplete_rate), a
 
     ; 1. Disegna "AIR " alle colonne 0..3 di Riga 17 (Bianco su Rosso MSX = $F6)
     ld   hl, air_label_text
@@ -1635,23 +1633,8 @@ Gfx_InitAirBar:
     ld   c, 4
 .bar_init:
     ; PGT riga 17 colonna C: scanline 0 e 7 a 0, scanlines 1..6 a $FF
-    ld   a, c
-    rlca : rlca : rlca
-    and  $F8
-    ld   l, a
-    ld   h, 17
-    call VDP_SetWriteAddress
-    ld   a, 0
-    out  (VDP_DATA), a
-    ld   a, $FF
-    out  (VDP_DATA), a
-    out  (VDP_DATA), a
-    out  (VDP_DATA), a
-    out  (VDP_DATA), a
-    out  (VDP_DATA), a
-    out  (VDP_DATA), a
-    xor  a
-    out  (VDP_DATA), a
+    ld   d, $FF
+    call VDP_WriteAirColPattern
 
     ; PCT riga 17 colonna C:
     ; Cols 4..13: Rosso MSX ($F6)
@@ -1661,8 +1644,14 @@ Gfx_InitAirBar:
     and  $F8
     ld   l, a
     ld   h, 17
-    set  5, h
-    call VDP_SetWriteAddress
+    set  5, h                  ; H = Row 17 in PCT ($31)
+
+    di
+    ld   a, l
+    out  (VDP_CMD), a
+    ld   a, h
+    or   $40
+    out  (VDP_CMD), a
 
     ld   a, c
     cp   14
@@ -1670,11 +1659,12 @@ Gfx_InitAirBar:
     jr   c, .write_col
     ld   a, $F3                ; Bianco su Verde
 .write_col:
-    ld   d, a
     ld   b, 8
 .col_wr:
     out  (VDP_DATA), a
+    nop : nop : nop : nop : nop
     djnz .col_wr
+    ei
 
     inc  c
     ld   a, c
@@ -1688,8 +1678,59 @@ Gfx_InitAirBar:
     ret
 
 ;---------------------------------------------------------------------------
+; VDP_WriteAirColPattern
+; Scrive un pattern (D per scanline 1..6, 0 per scanline 0 e 7) nella colonna video C
+; Input: C = colonna video (4..31), D = maschera scanlines 1..6
+;---------------------------------------------------------------------------
+VDP_WriteAirColPattern:
+    push bc
+    push de
+    push hl
+
+    ; Indirizzo VRAM PGT: Row 17 ($11), Col C ($1100 + C * 8)
+    ld   a, c
+    rlca : rlca : rlca
+    and  $F8
+    ld   l, a
+    ld   h, 17                 ; Row 17 PGT ($1100)
+
+    di
+    ld   a, l
+    out  (VDP_CMD), a
+    ld   a, h
+    or   $40                   ; Bit 6 = 1 per scrittura VRAM
+    out  (VDP_CMD), a
+
+    ; Scrivi 8 byte con timing sicuro hardware (>= 29 T-states tra out)
+    xor  a
+    out  (VDP_DATA), a         ; scanline 0 = 0
+    nop : nop : nop : nop : nop
+    ld   a, d
+    out  (VDP_DATA), a         ; scanline 1 = D
+    nop : nop : nop : nop : nop
+    out  (VDP_DATA), a         ; scanline 2 = D
+    nop : nop : nop : nop : nop
+    out  (VDP_DATA), a         ; scanline 3 = D
+    nop : nop : nop : nop : nop
+    out  (VDP_DATA), a         ; scanline 4 = D
+    nop : nop : nop : nop : nop
+    out  (VDP_DATA), a         ; scanline 5 = D
+    nop : nop : nop : nop : nop
+    out  (VDP_DATA), a         ; scanline 6 = D
+    nop : nop : nop : nop : nop
+    xor  a
+    out  (VDP_DATA), a         ; scanline 7 = 0
+    ei
+
+    pop  hl
+    pop  de
+    pop  bc
+    ret
+
+;---------------------------------------------------------------------------
 ; Gfx_UpdateAirBar
 ; Aggiorna la barra dell'aria in base ad air_pixels (0..224)
+; Aggiorna solo la colonna attiva al bordo, eliminando tearing e glitch VDP.
 ;---------------------------------------------------------------------------
 Gfx_UpdateAirBar:
     push af
@@ -1698,64 +1739,38 @@ Gfx_UpdateAirBar:
     push hl
 
     ld   a, (air_pixels)
-    ld   b, a                  ; B = air_pixels rimanenti (0..224)
+    cp   224
+    jr   nc, .update_done      ; Se air_pixels >= 224, la barra è piena al 100%
 
-    ld   c, 0                  ; C = indice colonna barra (0..27)
-.col_loop:
-    ld   a, c
-    add  a, a : add a, a : add a, a  ; A = C * 8
-    ld   e, a
-    ld   a, b
-    sub  e
-    jr   c, .cell_empty
-    cp   8
-    jr   nc, .cell_full
+    ; Calcola colonna barra (0..27) = air_pixels / 8
+    ld   c, a
+    srl  c : srl  c : srl  c   ; C = air_pixels >> 3 (0..27)
 
-    ld   hl, air_bar_masks
+    ; Calcola maschera bit (0..7) = air_pixels & 7
+    and  7
     ld   e, a
     ld   d, 0
+    ld   hl, air_bar_masks
     add  hl, de
-    ld   a, (hl)
-    jr   .draw_air_cell
+    ld   d, (hl)               ; D = maschera scanlines 1..6
 
-.cell_empty:
-    xor  a
-    jr   .draw_air_cell
-
-.cell_full:
-    ld   a, $FF
-
-.draw_air_cell:
-    push bc
-    ld   d, a                  ; D = maschera scanlines 1..6
-
-    ; Indirizzo PGT Riga 17, Col C + 4
+    ; Disegna colonna attiva (Colonna video a schermo = C + 4)
     ld   a, c
     add  a, 4
-    rlca : rlca : rlca
-    and  $F8
-    ld   l, a
-    ld   h, 17
-    call VDP_SetWriteAddress
+    ld   c, a                  ; C = colonna video (4..31)
+    call VDP_WriteAirColPattern
 
-    xor  a
-    out  (VDP_DATA), a         ; scanline 0 = 0
-    ld   a, d
-    out  (VDP_DATA), a         ; scanline 1..6 = D
-    out  (VDP_DATA), a
-    out  (VDP_DATA), a
-    out  (VDP_DATA), a
-    out  (VDP_DATA), a
-    out  (VDP_DATA), a
-    xor  a
-    out  (VDP_DATA), a         ; scanline 7 = 0
-
-    pop  bc
-    inc  c
+    ; Se non siamo all'estrema destra della barra, assicurati che la colonna
+    ; successiva a destra (C + 1) sia pulita/svuotata (D = 0)
     ld   a, c
-    cp   28
-    jr   c, .col_loop
+    cp   31
+    jr   nc, .update_done
 
+    inc  c
+    ld   d, 0
+    call VDP_WriteAirColPattern
+
+.update_done:
     pop  hl
     pop  de
     pop  bc
