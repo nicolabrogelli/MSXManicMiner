@@ -287,12 +287,14 @@ Main_loop:
     call Items_Animate
     call Kong_CheckSwitches
 
-    ; 3. FASE DI CANCELLAZIONE (cancella tutte le vecchie posizioni a video prima di disegnare)
-    call Gfx_ErasePlayer
+    ; 3. FASE DI AGGIORNAMENTO GRAFICA A VIDEO
+    ; Cancella e disegna prima i guardiani
     call Enemy_EraseRoom
-
-    ; 4. FASE DI DISEGNO (disegna i nemici, poi Willy sopra alle nuove posizioni)
     call Enemy_DrawRoom
+
+    ; Cancella e disegna Willy in sequenza immediata (evita che Willy rimanga
+    ; assente da VRAM durante l'aggiornamento dei nemici, eliminando il flickering)
+    call Gfx_ErasePlayer
     call Gfx_DrawPlayer
     call Gfx_AnimatePortal
 
