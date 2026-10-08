@@ -404,25 +404,459 @@ willy_dies:
 
 ;---------------------------------------------------------------------------
 ; TriggerGameOver
-; Schermata di Game Over
+; Schermata di Game Over fedele alla versione originale ZX Spectrum:
+; - Mantiene intatto l'HUD nella parte inferiore (righe 16..23)
+; - Pulisce l'area di gioco (righe 0..15)
+; - Disegna Willy in piedi sul piedistallo (Plinth) al centro dello schermo
+; - Il Piede gigante (Monty Python boot) scende dall'alto a 50Hz lasciando
+;   il gambale continuo (trouser leg) disegnato dietro di sé
+; - Tono sonoro PSG a frequenza crescente durante la discesa
+; - Flash ritmico a 4 colori del Paper dello sfondo
+; - Impatto sonoro (crunch noise) quando il piede schiaccia Willy sul piedistallo
+; - Stampa "GAME" a sinistra e "OVER" a destra del gambale a riga 6
+; - Animazione ad arcobaleno scintillante (glistening) sul testo "GAME OVER"
+; - Ritorno al Title Screen
 ;---------------------------------------------------------------------------
 TriggerGameOver:
     call Score_CheckAndUpdateHighScore
-    call VDP_ClearScreenBlack
 
-    ld   hl, game_over_str
-    ld   b, 10
-    ld   c, 2
-    ld   e, 28
-    ld   d, $91                ; Rosso brillante
+    ; 1. Silenzia Canale B (musica) e Canale C (effetti) del PSG
+    ld   a, 9
+    ld   e, 0
+    call WRTPSG
+    ld   a, 10
+    ld   e, 0
+    call WRTPSG
+
+    ; Imposta Mixer PSG: Canale A abilitato a tono, disabilita rumore ($B8 = %10111000)
+    ld   a, 7
+    ld   e, %10111000
+    call WRTPSG
+
+    ; Attiva flag di game over
+    ld   a, 1
+    ld   (game_over_active), a
+
+    ; Bordo a nero
+    xor  a
+    call VDP_SetBorderColor
+
+    ; 2. Pulisci solo l'area di gioco superiore (righe 0..15, $1000 = 4096 byte)
+    ;    preservando l'HUD delle stanze e il punteggio nelle righe 16..23
+    ld   hl, VRAM_PGT
+    ld   bc, $1000
+    xor  a
+    call FILVRM
+
+    ld   hl, VRAM_PCT
+    ld   bc, $1000
+    ld   a, $F1                ; Bianco su sfondo Nero
+    call FILVRM
+
+    ; 3. Disegna il Piedistallo (Plinth) alle righe 14 e 15 (colonne 15 e 16)
+    call GameOver_DrawPlinth
+
+    ; 4. Disegna Willy sul piedistallo (Row 12 e 13, X=124, Y=96)
+    ld   bc, $607C             ; B = Y = 96, C = X = 124
+    ld   ix, Willy + (0 * 8)   ; Testa
+    call Gfx_DrawPixelSprite8x8
+    ld   bc, $687C             ; B = Y = 104, C = X = 124
+    ld   ix, Willy + (1 * 8)   ; Corpo (frame 0)
+    call Gfx_DrawPixelSprite8x8
+
+    ; Pausa breve iniziale (~0.4s) prima della discesa del Piede
+    ld   b, 20
+.go_init_pause:
+    halt
+    djnz .go_init_pause
+
+    ; 5. Discesa del Piede (50 passi, da Y=0 a Y=98 a passi di 2 pixel)
+    ld   c, 0                  ; C = step (0..49)
+.boot_descent_loop:
+    push bc
+
+    ; Calcola Y = C * 2
+    ld   a, c
+    add  a, a
+    ld   b, a                  ; B = curr_y (0..98)
+
+    ; Aggiorna variabile di distanza per compatibilità
+    ld   a, c
+    add  a, a : add a, a       ; step * 4
+    ld   (game_over_distance), a
+
+    ; Disegna lo sprite del Piede a quota B (senza cancellare sopra)
+    call GameOver_DrawBoot
+
+    ; Suono PSG: tono a pitch crescente sul Canale A
+    ; Periodo = 1000 - step * 16 (da 1000 giù a ~216)
+    ld   a, c
+    ld   l, a
+    ld   h, 0
+    add  hl, hl : add hl, hl : add hl, hl : add hl, hl ; HL = step * 16
+    ex   de, hl
+    ld   hl, 1000
+    or   a
+    sbc  hl, de                ; HL = 1000 - step * 16
+    ld   a, 0
+    ld   e, l
+    call WRTPSG
+    ld   a, 1
+    ld   e, h
+    call WRTPSG
+    ld   a, 8
+    ld   e, 13                 ; Volume Canale A
+    call WRTPSG
+
+    ; Flash ciclico dei colori dello sfondo (righe 0..15)
+    ld   a, c
+    and  3
+    ld   e, a
+    ld   d, 0
+    ld   hl, GameOver_PaperColors
+    add  hl, de
+    ld   a, (hl)               ; Colore MSX ($F1, $F4, $F8, $FD)
+    ld   hl, VRAM_PCT
+    ld   bc, $1000
+    call FILVRM
+
+    ; Attendi VBlank a 50Hz
+    halt
+
+    pop  bc
+    inc  c
+    ld   a, c
+    cp   50                    ; 50 passi completati?
+    jr   c, .boot_descent_loop
+
+    ; 6. Impatto dello schiacciamento (Crunch / Squash sound con flash)
+    call GameOver_PlaySquashSound
+
+    ; Pausa post-schiacciamento (~0.3s)
+    ld   b, 15
+.post_squash_pause:
+    halt
+    djnz .post_squash_pause
+
+    ; 7. Stampa "GAME" a sinistra e "OVER" a destra del gambale a riga 6
+    ld   hl, game_over_game_str
+    ld   b, 6
+    ld   c, 10
+    ld   e, 4
+    ld   d, $F1
     call VDP_PrintString
 
-    ld   b, 100
-.go_pause:
+    ld   hl, game_over_over_str
+    ld   b, 6
+    ld   c, 18
+    ld   e, 4
+    ld   d, $F1
+    call VDP_PrintString
+
+    ; 8. Effetto luccichio arcobaleno (glistening) sulle lettere di "GAME OVER"
+    ld   e, 120                ; 120 frame (~2.4s)
+    ld   d, 0                  ; Contatore animazione colori
+.glisten_frame:
+    push de
+
+    ; Per ciascuna delle 8 lettere (k = 0..7)
+    ld   b, 0                  ; B = indice lettera
+.letter_col_loop:
+    push bc
+    push de
+
+    ; Leggi colonna per la lettera B
+    ld   e, b
+    ld   d, 0
+    ld   hl, GameOver_TextCols
+    add  hl, de
+    ld   c, (hl)               ; C = Colonna
+
+    ; Indice colore = (D_counter + B_letter) & 7
+    pop  de                    ; Ripristina D = counter
+    push de
+    ld   a, d
+    add  a, b
+    and  7
+    ld   l, a
+    ld   h, 0
+    ld   de, GameOver_RainbowColors
+    add  hl, de
+    ld   d, (hl)               ; D = Colore MSX
+
+    call GameOver_SetCellColorR6
+
+    pop  de
+    pop  bc
+    inc  b
+    ld   a, b
+    cp   8
+    jr   c, .letter_col_loop
+
     halt
-    djnz .go_pause
+
+    ; Possibilità di uscire premendo ENTER (Row 7, Bit 7) o SPAZIO (Row 8, Bit 0)
+    ld   a, 7
+    call SNSMAT
+    bit  7, a
+    jr   z, .glisten_skip
+    ld   a, 8
+    call SNSMAT
+    bit  0, a
+    jr   z, .glisten_skip
+
+    pop  de
+    inc  d
+    dec  e
+    jr   nz, .glisten_frame
+    jr   .glisten_done
+
+.glisten_skip:
+    pop  de
+.glisten_done:
+
+    ; 9. Silenzia PSG e reset stato audio
+    call Audio_Init
+
+    ; 10. Disattiva flag Game Over
+    xor  a
+    ld   (game_over_active), a
+
+    ; 11. Attendi rilascio tasti prima di tornare al titolo
+.wait_go_keys_release:
+    halt
+    ld   a, 7
+    call SNSMAT
+    bit  7, a
+    jr   z, .wait_go_keys_release
+    ld   a, 8
+    call SNSMAT
+    bit  0, a
+    jr   z, .wait_go_keys_release
 
     jp   ShowTitleScreen
+
+; --- Routine di supporto per Game Over ---
+
+; Scrive 8 byte di colore nella riga 6 per la colonna C
+GameOver_SetCellColorR6:
+    push bc
+    push de
+    push hl
+    ld   a, c
+    rlca : rlca : rlca         ; * 8: a = (c & 31) << 3
+    and  $F8
+    ld   l, a
+    ld   h, $26                ; PCT riga 6 base = $2600
+    call VDP_SetWriteAddress
+    ld   c, VDP_DATA
+    ld   b, 8
+.gcc_loop:
+    out  (c), d
+    djnz .gcc_loop
+    pop  hl
+    pop  de
+    pop  bc
+    ret
+
+; Disegna il Piedistallo (Plinth 16x16) su VRAM PGT alle righe 14 e 15 (colonne 15 e 16)
+GameOver_DrawPlinth:
+    push hl
+    push de
+    push bc
+
+    ld   hl, $0E78             ; Row 14, Col 15 PGT
+    call VDP_SetWriteAddress
+    ld   hl, Plinth_R14_C15
+    call .w8_bytes
+
+    ld   hl, $0E80             ; Row 14, Col 16 PGT
+    call VDP_SetWriteAddress
+    ld   hl, Plinth_R14_C16
+    call .w8_bytes
+
+    ld   hl, $0F78             ; Row 15, Col 15 PGT
+    call VDP_SetWriteAddress
+    ld   hl, Plinth_R15_C15
+    call .w8_bytes
+
+    ld   hl, $0F80             ; Row 15, Col 16 PGT
+    call VDP_SetWriteAddress
+    ld   hl, Plinth_R15_C16
+    call .w8_bytes
+
+    pop  bc
+    pop  de
+    pop  hl
+    ret
+
+.w8_bytes:
+    ld   c, VDP_DATA
+    ld   b, 8
+.w8_lp:
+    ld   a, (hl)
+    out  (c), a
+    inc  hl
+    djnz .w8_lp
+    ret
+
+; Disegna le 16 scanline del Piede a partire da scanline B = curr_y
+GameOver_DrawBoot:
+    push bc
+    push de
+    push hl
+    push ix
+
+    ld   ix, Boot_Graphic
+    ld   c, 16                 ; 16 scanline dello sprite Piede
+.boot_scan_loop:
+    ld   a, b                  ; A = scanline_y
+    ld   d, (ix+0)             ; D = byte colonna 15
+    ld   e, (ix+1)             ; E = byte colonna 16
+    call GameOver_DrawBootLine
+    inc  ix
+    inc  ix
+    inc  b                     ; scanline_y++
+    dec  c
+    jr   nz, .boot_scan_loop
+
+    pop  ix
+    pop  hl
+    pop  de
+    pop  bc
+    ret
+
+; Scrive i due byte di una riga del Piede a scanline A (D su Col 15, E su Col 16)
+GameOver_DrawBootLine:
+    push af
+    push bc
+    push de
+    push hl
+
+    ld   b, a                  ; B = scanline_y
+    rrca : rrca : rrca
+    and  $0F                   ; Row (0..15)
+    ld   h, a
+
+    ld   a, b
+    and  7                     ; Scanline nella cella (0..7)
+    add  a, 120                ; 15 * 8 = 120
+    ld   l, a                  ; HL = Row * 256 + 120 + Scanline
+    call VDP_SetWriteAddress
+    ld   a, d
+    out  (VDP_DATA), a         ; Col 15
+
+    ld   a, l
+    add  a, 8                  ; 16 * 8 + Scanline = 128 + Scanline
+    ld   l, a
+    call VDP_SetWriteAddress
+    ld   a, e
+    out  (VDP_DATA), a         ; Col 16
+
+    pop  hl
+    pop  de
+    pop  bc
+    pop  af
+    ret
+
+; Effetto sonoro d'impatto schiacciamento (Noise PSG su Canale A + Flash video)
+GameOver_PlaySquashSound:
+    ; Mixer: Abilita rumore su Canale A, disabilita tono (%10110110)
+    ld   a, 7
+    ld   e, %10110110
+    call WRTPSG
+
+    ; Periodo rumore: 22 (suono di impatto profondo)
+    ld   a, 6
+    ld   e, 22
+    call WRTPSG
+
+    ; Volume Canale A = 15 (massimo)
+    ld   a, 8
+    ld   e, 15
+    call WRTPSG
+
+    ; Flash a video per impatto visivo (Rosso/Bianco)
+    ld   hl, VRAM_PCT
+    ld   bc, $1000
+    ld   a, $9F
+    call FILVRM
+
+    ; Mantieni impatto per 8 frame
+    ld   b, 8
+.squash_hold:
+    halt
+    djnz .squash_hold
+
+    ; Ripristina sfondo nero ($F1)
+    ld   hl, VRAM_PCT
+    ld   bc, $1000
+    ld   a, $F1
+    call FILVRM
+
+    ; Decadimento volume rumore
+    ld   b, 12
+.decay_loop:
+    push bc
+    ld   a, 8
+    ld   e, b
+    call WRTPSG
+    halt
+    pop  bc
+    djnz .decay_loop
+
+    ; Muta Canale A e ripristina mixer
+    ld   a, 8
+    ld   e, 0
+    call WRTPSG
+    ld   a, 7
+    ld   e, %10111000
+    call WRTPSG
+    ret
+
+; --- Tabelle Dati Grafici e Colori Game Over ---
+
+game_over_game_str:
+    db "GAME"
+
+game_over_over_str:
+    db "OVER"
+
+GameOver_TextCols:
+    db 10, 11, 12, 13, 18, 19, 20, 21
+
+GameOver_RainbowColors:
+    db $B1  ; Giallo brillante
+    db $71  ; Ciano brillante
+    db $31  ; Verde brillante
+    db $D1  ; Magenta brillante
+    db $91  ; Rosso brillante
+    db $51  ; Blu chiaro
+    db $F1  ; Bianco
+    db $A1  ; Giallo scuro
+
+GameOver_PaperColors:
+    db $F1  ; Bianco su Nero
+    db $F4  ; Bianco su Blu scuro
+    db $F8  ; Bianco su Rosso medio
+    db $FD  ; Bianco su Magenta
+
+; Dati grafici del Piedistallo (Plinth, 16x16, decompresso per le 4 celle)
+Plinth_R14_C15:
+    db $FF, $72, $8A, $AA, $4A, $12, $22, $2A
+Plinth_R14_C16:
+    db $FF, $4E, $51, $55, $52, $48, $44, $54
+Plinth_R15_C15:
+    db $2A, $2A, $2A, $2A, $2A, $2A, $2A, $2A
+Plinth_R15_C16:
+    db $54, $54, $54, $54, $54, $54, $54, $54
+
+; Dati grafici del Piede gigante (Monty Python boot, 16x16, 32 byte - da routine originale 47840)
+Boot_Graphic:
+    db $2A, $C0, $35, $40, $3F, $C0, $09, $00
+    db $09, $00, $1F, $80, $10, $80, $10, $80
+    db $11, $80, $22, $40, $20, $B8, $59, $24
+    db $44, $42, $44, $02, $44, $02, $FF, $FF
 
 ;---------------------------------------------------------------------------
 ; TriggerVictory
