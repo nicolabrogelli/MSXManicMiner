@@ -132,11 +132,11 @@ ENABLE_VICTORY_SCREEN EQU 1
 
 ; --- Velocità globale del Game Loop (Frame Delay) ---
 ; Numero di interrupt hardware a 50Hz (HALT) per ciascun ciclo di gioco:
-; 2 = Velocità normale originale (25 FPS, 50Hz / 2)
-; 3 = Velocità rallentata (~16.6 FPS, 50Hz / 3 - utile per test o facilitare il gioco)
-; 4 = Velocità molto lenta (12.5 FPS, 50Hz / 4)
+; 2 = Velocità veloce (25 FPS, 50Hz / 2)
+; 3 = Velocità normale (~16.6 FPS, 50Hz / 3 - utile per test o facilitare il gioco)
+; 4 = Velocità lenta (12.5 FPS, 50Hz / 4)
     IFNDEF GAME_SPEED_DELAY
-GAME_SPEED_DELAY EQU 2
+GAME_SPEED_DELAY EQU 3
     ENDIF
 
 ; --- Velocità di camminata di Willy a terra (Pixel per frame) ---
