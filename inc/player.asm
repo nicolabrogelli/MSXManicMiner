@@ -99,21 +99,12 @@ movePlayer_left:
     ld   a, 1
     ld   (direction), a
 
-    ld   a, (on_ground)
-    or   a
-    jr   z, .anim_air_left
-
     ld   a, (body_state)
     inc  a
     cp   3
     jr   c, .anim_ok_left
     xor  a
 .anim_ok_left:
-    ld   (body_state), a
-    jr   .do_move_left
-
-.anim_air_left:
-    xor  a
     ld   (body_state), a
 
 .do_move_left:
@@ -163,21 +154,12 @@ movePlayer_right:
     ld   a, 2
     ld   (direction), a
 
-    ld   a, (on_ground)
-    or   a
-    jr   z, .anim_air_right
-
     ld   a, (body_state)
     inc  a
     cp   3
     jr   c, .anim_ok_right
     xor  a
 .anim_ok_right:
-    ld   (body_state), a
-    jr   .do_move_right
-
-.anim_air_right:
-    xor  a
     ld   (body_state), a
 
 .do_move_right:
