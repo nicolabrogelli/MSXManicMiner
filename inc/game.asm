@@ -7,10 +7,10 @@ title_str_2:        db " THE MSX MINING ADVENTURE  "
 title_str_sep:      db "----------------------------"
 title_str_goal:     db "COLLECT ALL KEYS IN CAVERNS "
 title_str_start:    db "> > PRESS ENTER TO START < <"
-title_str_ctrl_hdr: db "CONTROLS:                   "
-title_str_ctrl_1:   db "ARROWS / O, P: MOVE         "
-title_str_ctrl_2:   db "SPACE / Z: JUMP             "
-title_str_credit:   db "(C) 1983 BUG-BYTE / M. SMITH"
+title_str_ctrl_hdr: db "         CONTROLS:          "
+title_str_ctrl_1:   db " ARROWS: MOVE   SPACE: JUMP "
+title_str_ctrl_2:   db "      ENTER: START GAME     "
+title_str_credit:   db " 2026 8BIT SOFTWARE PROJECT "
 
 game_over_str:      db "       G A M E   O V E R    "
 play_again_str:     db "      CONTINUE? (Y/N)       "
@@ -118,7 +118,7 @@ ShowTitleScreen:
     call VDP_PrintString
 
     ld   hl, title_str_credit
-    ld   b, 20
+    ld   b, 21
     ld   c, 2
     ld   e, 28
     ld   d, $71

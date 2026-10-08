@@ -1,4 +1,5 @@
-# file opened: main.asm
+warning[backslash]: File name contains \, use / instead (\ fails on most of the supported platforms): C:\Users\87003101\Documents\Progetti\asm\MSX-MANICMINER/src/main.asm
+# file opened: src/main.asm
    1  0000              ;===========================================================================
    2  0000              ; main.asm - Manic Miner for MSX1
    3  0000              ; Entry Point and Cartridge Header (ASCII-16 64KB MegaROM Cartridge)
@@ -23,7 +24,7 @@
   20  4010
   21  4010                  ; --- System & Architecture Modules ---
   22  4010                  include "../config/settings.asm"
-# file opened: settings.asm
+# file opened: config/settings.asm
    1+ 4010              ;===========================================================================
    2+ 4010              ; settings.asm
    3+ 4010              ;
@@ -185,9 +186,9 @@
  159+ 4010
  160+ 4010
  161+ 4010
-# file closed: settings.asm
+# file closed: config/settings.asm
   23  4010                  include "../config/physics_config.asm"
-# file opened: physics_config.asm
+# file opened: config/physics_config.asm
    1+ 4010              ;===========================================================================
    2+ 4010              ; physics_config.asm
    3+ 4010              ;
@@ -315,9 +316,9 @@
  125+ 4010              DEFAULT_AIR_DEPLETE_RATE EQU 8
  126+ 4010                  ENDIF
  127+ 4010
-# file closed: physics_config.asm
+# file closed: config/physics_config.asm
   24  4010                  include "constants.asm"
-# file opened: constants.asm
+# file opened: inc/constants.asm
    1+ 4010              ;===========================================================================
    2+ 4010              ; constants.asm - Constants for Manic Miner MSX1
    3+ 4010              ;===========================================================================
@@ -462,9 +463,9 @@
  142+ 4010              ONDA:           EQU 40
  143+ 4010              PALAZZO:        EQU 41
  144+ 4010
-# file closed: constants.asm
+# file closed: inc/constants.asm
   25  4010                  include "macro.asm"
-# file opened: macro.asm
+# file opened: inc/macro.asm
    1+ 4010              ;===========================================================================
    2+ 4010              ; macro.asm - Useful macros for MSX Manic Miner
    3+ 4010              ;===========================================================================
@@ -477,9 +478,9 @@
   10+ 4010 ~                    db (room_sublabel - RoomsListTable) / 2
   11+ 4010                  ENDM
   12+ 4010
-# file closed: macro.asm
+# file closed: inc/macro.asm
   26  4010                  include "bios.asm"
-# file opened: bios.asm
+# file opened: inc/bios.asm
    1+ 4010              ;===========================================================================
    2+ 4010              ; bios.asm - MSX BIOS Routines and System Variables
    3+ 4010              ;===========================================================================
@@ -528,9 +529,9 @@
   46+ 4010              JIFFY:          EQU $FC9E       ; 2-byte software timer counter (incremented every VBlank)
   47+ 4010              HTIMI:          EQU $FD9F       ; 5-byte hook for timer interrupt (VBlank ISR)
   48+ 4010
-# file closed: bios.asm
+# file closed: inc/bios.asm
   27  4010                  include "mapper.asm"
-# file opened: mapper.asm
+# file opened: inc/mapper.asm
    1+ 4010              ;===========================================================================
    2+ 4010              ; mapper.asm - ASCII-16 MegaROM Mapper Driver for MSX1
    3+ 4010              ; Target: ASCII-16 (16KB banks, Page 1: $4000..$7FFF, Page 2: $8000..$BFFF)
@@ -612,9 +613,9 @@
   79+ 4049 F1               pop  af
   80+ 404A C9               ret
   81+ 404B
-# file closed: mapper.asm
+# file closed: inc/mapper.asm
   28  404B                  include "hooks.asm"
-# file opened: hooks.asm
+# file opened: inc/hooks.asm
    1+ 404B              ;===========================================================================
    2+ 404B              ; hooks.asm - MSX VBlank Interrupt Hook (HTIMI)
    3+ 404B              ;===========================================================================
@@ -691,9 +692,9 @@
   74+ 409C
   75+ 409C C3 6D C0         jp   OldHook               ; Salta al vecchio gestore (BIOS MSX)
   76+ 409F
-# file closed: hooks.asm
+# file closed: inc/hooks.asm
   29  409F                  include "audio.asm"
-# file opened: audio.asm
+# file opened: inc/audio.asm
    1+ 409F              ;===========================================================================
    2+ 409F              ; audio.asm - MSX PSG (AY-3-8910) Sound Driver for Manic Miner
    3+ 409F              ; Channel A: Jump sound effects
@@ -984,9 +985,9 @@
  257+ 423D F1               pop  af
  258+ 423E C9               ret
  259+ 423F
-# file closed: audio.asm
+# file closed: inc/audio.asm
   30  423F                  include "vdp.asm"
-# file opened: vdp.asm
+# file opened: inc/vdp.asm
    1+ 423F              ;===========================================================================
    2+ 423F              ; vdp.asm - TMS9918A VDP Driver for Manic Miner MSX1
    3+ 423F              ; SCREEN 2 (Graphics Mode 2) Bitmapped Rendering
@@ -3861,9 +3862,9 @@
 2636+ 4EB7 C1               pop  bc
 2637+ 4EB8 C9               ret
 2638+ 4EB9
-# file closed: vdp.asm
+# file closed: inc/vdp.asm
   31  4EB9                  include "input.asm"
-# file opened: input.asm
+# file opened: inc/input.asm
    1+ 4EB9              ;===========================================================================
    2+ 4EB9              ; input.asm - MSX Keyboard & Joystick Input Driver for Manic Miner
    3+ 4EB9              ; Supports:
@@ -4150,9 +4151,9 @@
  284+ 5016 C3 C5 6B         jp   LoadRoomAndRestart
  285+ 5019                  ENDIF
  286+ 5019
-# file closed: input.asm
+# file closed: inc/input.asm
   32  5019                  include "hud.asm"
-# file opened: hud.asm
+# file opened: inc/hud.asm
    1+ 5019              ;===========================================================================
    2+ 5019              ; hud.asm - Heads-Up Display, Room Name, Score & Willy Lives for Manic Miner MSX1
    3+ 5019              ;===========================================================================
@@ -4418,9 +4419,9 @@
  247+ 5171 F1               pop  af
  248+ 5172 C9               ret
  249+ 5173
-# file closed: hud.asm
+# file closed: inc/hud.asm
   33  5173                  include "items.asm"
-# file opened: items.asm
+# file opened: inc/items.asm
    1+ 5173              ;===========================================================================
    2+ 5173              ; items.asm - Item management, collision, animation & scoring for MSX1
    3+ 5173              ;===========================================================================
@@ -5189,9 +5190,9 @@
  724+ 54D5 E1               pop  hl
  725+ 54D6 C9               ret
  726+ 54D7
-# file closed: items.asm
+# file closed: inc/items.asm
   34  54D7                  include "physics.asm"
-# file opened: physics.asm
+# file opened: inc/physics.asm
    1+ 54D7              ;===========================================================================
    2+ 54D7              ; physics.asm
    3+ 54D7              ;===========================================================================
@@ -7367,9 +7368,9 @@
 2138+ 5EC9 37               scf                        ; Carry Set = Morte per esaurimento aria
 2139+ 5ECA C9               ret
 2140+ 5ECB
-# file closed: physics.asm
+# file closed: inc/physics.asm
   35  5ECB                  include "player.asm"
-# file opened: player.asm
+# file opened: inc/player.asm
    1+ 5ECB              ;===========================================================================
    2+ 5ECB              ; player.asm - Player (Willy) Movement, Physics Hook & Rendering for MSX1
    3+ 5ECB              ;===========================================================================
@@ -7925,9 +7926,9 @@
  542+ 61C4 CD 89 61         call Gfx_DrawPlayer
  543+ 61C7 C9               ret
  544+ 61C8
-# file closed: player.asm
+# file closed: inc/player.asm
   36  61C8                  include "enemy.asm"
-# file opened: enemy.asm
+# file opened: inc/enemy.asm
    1+ 61C8              ;===========================================================================
    2+ 61C8              ; enemy.asm
    3+ 61C8              ;
@@ -9315,9 +9316,9 @@
 1361+ 6929 E1               pop  hl
 1362+ 692A C9               ret
 1363+ 692B
-# file closed: enemy.asm
+# file closed: inc/enemy.asm
   37  692B                  include "game.asm"
-# file opened: game.asm
+# file opened: inc/game.asm
    1+ 692B              ;===========================================================================
    2+ 692B              ; game.asm - Main Game Loop, Screens, Life/Death, Transitions for MSX1
    3+ 692B              ;===========================================================================
@@ -9355,34 +9356,34 @@
    9+ 69A2 54 4F 20 53
    9+ 69A6 54 41 52 54
    9+ 69AA 20 3C 20 3C
-  10+ 69AE 43 4F 4E 54  title_str_ctrl_hdr: db "CONTROLS:                   "
-  10+ 69B2 52 4F 4C 53
-  10+ 69B6 3A 20 20 20
-  10+ 69BA 20 20 20 20
-  10+ 69BE 20 20 20 20
+  10+ 69AE 20 20 20 20  title_str_ctrl_hdr: db "         CONTROLS:          "
+  10+ 69B2 20 20 20 20
+  10+ 69B6 20 43 4F 4E
+  10+ 69BA 54 52 4F 4C
+  10+ 69BE 53 3A 20 20
   10+ 69C2 20 20 20 20
   10+ 69C6 20 20 20 20
-  11+ 69CA 41 52 52 4F  title_str_ctrl_1:   db "ARROWS / O, P: MOVE         "
-  11+ 69CE 57 53 20 2F
-  11+ 69D2 20 4F 2C 20
-  11+ 69D6 50 3A 20 4D
-  11+ 69DA 4F 56 45 20
-  11+ 69DE 20 20 20 20
-  11+ 69E2 20 20 20 20
-  12+ 69E6 53 50 41 43  title_str_ctrl_2:   db "SPACE / Z: JUMP             "
-  12+ 69EA 45 20 2F 20
-  12+ 69EE 5A 3A 20 4A
-  12+ 69F2 55 4D 50 20
-  12+ 69F6 20 20 20 20
-  12+ 69FA 20 20 20 20
+  11+ 69CA 20 41 52 52  title_str_ctrl_1:   db " ARROWS: MOVE   SPACE: JUMP "
+  11+ 69CE 4F 57 53 3A
+  11+ 69D2 20 4D 4F 56
+  11+ 69D6 45 20 20 20
+  11+ 69DA 53 50 41 43
+  11+ 69DE 45 3A 20 4A
+  11+ 69E2 55 4D 50 20
+  12+ 69E6 20 20 20 20  title_str_ctrl_2:   db "      ENTER: START GAME     "
+  12+ 69EA 20 20 45 4E
+  12+ 69EE 54 45 52 3A
+  12+ 69F2 20 53 54 41
+  12+ 69F6 52 54 20 47
+  12+ 69FA 41 4D 45 20
   12+ 69FE 20 20 20 20
-  13+ 6A02 28 43 29 20  title_str_credit:   db "(C) 1983 BUG-BYTE / M. SMITH"
-  13+ 6A06 31 39 38 33
-  13+ 6A0A 20 42 55 47
-  13+ 6A0E 2D 42 59 54
-  13+ 6A12 45 20 2F 20
-  13+ 6A16 4D 2E 20 53
-  13+ 6A1A 4D 49 54 48
+  13+ 6A02 20 32 30 32  title_str_credit:   db " 2026 8BIT SOFTWARE PROJECT "
+  13+ 6A06 36 20 38 42
+  13+ 6A0A 49 54 20 53
+  13+ 6A0E 4F 46 54 57
+  13+ 6A12 41 52 45 20
+  13+ 6A16 50 52 4F 4A
+  13+ 6A1A 45 43 54 20
   14+ 6A1E
   15+ 6A1E 20 20 20 20  game_over_str:      db "       G A M E   O V E R    "
   15+ 6A22 20 20 20 47
@@ -9520,7 +9521,7 @@
  118+ 6B62 CD 09 45         call VDP_PrintString
  119+ 6B65
  120+ 6B65 21 02 6A         ld   hl, title_str_credit
- 121+ 6B68 06 14            ld   b, 20
+ 121+ 6B68 06 15            ld   b, 21
  122+ 6B6A 0E 02            ld   c, 2
  123+ 6B6C 1E 1C            ld   e, 28
  124+ 6B6E 16 71            ld   d, $71
@@ -10100,11 +10101,11 @@
  689+ 6E80 22 33 C0         ld   (room_ptr), hl
  690+ 6E83 C9               ret
  691+ 6E84
-# file closed: game.asm
+# file closed: inc/game.asm
   38  6E84
   39  6E84                  ; Grafica sprite di Willy in Banco 0 (sempre visibile in Pagina 1)
   40  6E84                  include "../data/datasprite.asm"
-# file opened: datasprite.asm
+# file opened: data/datasprite.asm
    1+ 6E84
    2+ 6E84
    3+ 6E84
@@ -10133,7 +10134,7 @@
   18+ 6EC4                  ; 9° carattere per i bordi verticali
   19+ 6EC4                  ;db %11111111, %10001000, %11111111, %00100010, %11111111, %10001000, %11111111, %00100100
   20+ 6EC4
-# file closed: datasprite.asm
+# file closed: data/datasprite.asm
   41  6EC4
   42  6EC4              Begin:
   43  6EC4 31 00 F3         ld   sp, STACK_POINTER
@@ -10194,7 +10195,7 @@
   98  6F0D
   99  6F0D                  ; --- Tabelle Risorse Stanze ---
  100  6F0D                  include "resources.asm"
-# file opened: resources.asm
+# file opened: inc/resources.asm
    1+ 6F0D              ;===========================================================================
    2+ 6F0D              ; resources.asm - Room Tables and Bank Mapping for MSX Manic Miner
    3+ 6F0D              ;===========================================================================
@@ -10229,7 +10230,7 @@
   30+ 6F41 01 01 01 01
   31+ 6F45 02 02 02 02      db 2, 2, 2, 2                       ; Stanze 16..19 in Banco 2
   32+ 6F49
-# file closed: resources.asm
+# file closed: inc/resources.asm
  101  6F49
  102  6F49              ; --- Riempimento Banco 0 a 16 KB ($4000..$7FFF) ---
  103  6F49 00 00 00...      ds   $8000 - $
@@ -10242,7 +10243,7 @@
  110  8000              Bank1_Start:
  111  8000                  DISP $8000
  112  8000                  include "rooms_bank1.asm"
-# file opened: rooms_bank1.asm
+# file opened: inc/rooms_bank1.asm
    1+ 8000              ;===========================================================================
    2+ 8000              ; rooms_bank1.asm - Manic Miner Rooms 00..15 (ASCII-16 MegaROM Bank 1)
    3+ 8000              ; Address range: $8000..$BFFF (16 KB)
@@ -10250,7 +10251,7 @@
    5+ 8000              ;===========================================================================
    6+ 8000
    7+ 8000                  include "../rooms/CentralCavern.asm"               ; ID 00 ($8000)
-# file opened: CentralCavern.asm
+# file opened: rooms/CentralCavern.asm
    1++8000              ;===========================================================================
    2++8000              ; CentralCavern.asm
    3++8000              ;
@@ -10642,9 +10643,9 @@
  259++83F4 00 70 00 F8
  260++83F8 05 DD 03 8E  	DEFB 5,221,3,142,1,4,0,136
  260++83FC 01 04 00 88
-# file closed: CentralCavern.asm
+# file closed: rooms/CentralCavern.asm
    8+ 8400                  include "../rooms/TheColdRoom.asm"                 ; ID 01 ($8400)
-# file opened: TheColdRoom.asm
+# file opened: rooms/TheColdRoom.asm
    1++8400              ;===========================================================================
    2++8400              ; TheColdRoom.asm
    3++8400              ;
@@ -11041,9 +11042,9 @@
  265++87F4 00 96 00 86
  266++87F8 00 8E 00 7D  	DEFB 0,142,0,125,0,16,0,120
  266++87FC 00 10 00 78
-# file closed: TheColdRoom.asm
+# file closed: rooms/TheColdRoom.asm
    9+ 8800                  include "../rooms/TheMenagerie.asm"                ; ID 02 ($8800)
-# file opened: TheMenagerie.asm
+# file opened: rooms/TheMenagerie.asm
    1++8800              ;===========================================================================
    2++8800              ; TheMenagerie.asm
    3++8800              ;
@@ -11443,9 +11444,9 @@
  269++8BF4 00 FE 00 7C
  270++8BF8 00 10 00 10  	DEFB 0,16,0,16,0,16,0,40
  270++8BFC 00 10 00 28
-# file closed: TheMenagerie.asm
+# file closed: rooms/TheMenagerie.asm
   10+ 8C00                  include "../rooms/AbandonedUraniumWorkings.asm"    ; ID 03 ($8C00)
-# file opened: AbandonedUraniumWorkings.asm
+# file opened: rooms/AbandonedUraniumWorkings.asm
    1++8C00              ;===========================================================================
    2++8C00              ; AbandonedUraniumWorkings.asm
    3++8C00              ;
@@ -11842,9 +11843,9 @@
  265++8FF4 00 E0 01 E0
  266++8FF8 01 F2 03 FA  	DEFB 1,242,3,250,3,127,2,60
  266++8FFC 03 7F 02 3C
-# file closed: AbandonedUraniumWorkings.asm
+# file closed: rooms/AbandonedUraniumWorkings.asm
   11+ 9000                  include "../rooms/EugeneLair.asm"                  ; ID 04 ($9000)
-# file opened: EugeneLair.asm
+# file opened: rooms/EugeneLair.asm
    1++9000              ;===========================================================================
    2++9000              ; EugeneLair.asm
    3++9000              ;
@@ -12241,9 +12242,9 @@
  265++93F4 03 F8 01 F0
  266++93F8 01 EE 00 FF  	DEFB 1,238,0,255,0,251,0,251
  266++93FC 00 FB 00 FB
-# file closed: EugeneLair.asm
+# file closed: rooms/EugeneLair.asm
   12+ 9400                  include "../rooms/ProcessingPlant.asm"             ; ID 05 ($9400)
-# file opened: ProcessingPlant.asm
+# file opened: rooms/ProcessingPlant.asm
    1++9400              ProcessingPlantLayout:
    2++9400 16 00 00 00  	DEFB 22,0,0,0,0,0,0,0	;Attributes
    2++9404 00 00 00 00
@@ -12570,9 +12571,9 @@
  196++97F8 00 50 00 50  	DEFB 0,80,0,80,0,80,0,248
  196++97FC 00 50 00 F8
  197++9800
-# file closed: ProcessingPlant.asm
+# file closed: rooms/ProcessingPlant.asm
   13+ 9800                  include "../rooms/TheVat.asm"                      ; ID 06 ($9800)
-# file opened: TheVat.asm
+# file opened: rooms/TheVat.asm
    1++9800              TheVatLayout:
    2++9800 4D 00 00 00  	DEFB 77,0,0,0,0,0,0,0	;Attributes
    2++9804 00 00 00 00
@@ -12895,9 +12896,9 @@
  191++9BF8 00 22 00 42  	DEFB 0,34,0,66,0,129,0,0
  191++9BFC 00 81 00 00
  192++9C00
-# file closed: TheVat.asm
+# file closed: rooms/TheVat.asm
   14+ 9C00                  include "../rooms/MinerWillymeetstheKongBeast.asm" ; ID 07 ($9C00)
-# file opened: MinerWillymeetstheKongBeast.asm
+# file opened: rooms/MinerWillymeetstheKongBeast.asm
    1++9C00              MinerWillymeetstheKongBeastLayout:
    2++9C00 72 00 05 00  	DEFB 114,0,5,0,0,0,6,0	;Attributes
    2++9C04 00 00 06 00
@@ -13218,9 +13219,9 @@
  188++9FF8 01 12 01 0A  	DEFB 1,18,1,10,0,204,0,48
  188++9FFC 00 CC 00 30
  189++A000
-# file closed: MinerWillymeetstheKongBeast.asm
+# file closed: rooms/MinerWillymeetstheKongBeast.asm
   15+ A000                  include "../rooms/WackyAmoebatrons.asm"            ; ID 08 ($A000)
-# file opened: WackyAmoebatrons.asm
+# file opened: rooms/WackyAmoebatrons.asm
    1++A000              WackyAmoebatronsLayout:
    2++A000 16 00 00 16  	DEFB 22,0,0,22,0,0,0,0	;Attributes
    2++A004 00 00 00 00
@@ -13552,9 +13553,9 @@
  199++A3F8 01 86 02 4D  	DEFB 1,134,2,77,3,205,1,134
  199++A3FC 03 CD 01 86
  200++A400
-# file closed: WackyAmoebatrons.asm
+# file closed: rooms/WackyAmoebatrons.asm
   16+ A400                  include "../rooms/TheEndorianForest.asm"           ; ID 09 ($A400)
-# file opened: TheEndorianForest.asm
+# file opened: rooms/TheEndorianForest.asm
    1++A400              TheEndorianForestLayout:
    2++A400 16 00 00 00  	DEFB 22,0,0,0,0,0,0,0	;Attributes
    2++A404 00 00 00 00
@@ -13881,9 +13882,9 @@
  196++A7F8 00 3C 00 6E  	DEFB 0,60,0,110,0,118,0,238
  196++A7FC 00 76 00 EE
  197++A800
-# file closed: TheEndorianForest.asm
+# file closed: rooms/TheEndorianForest.asm
   17+ A800                  include "../rooms/AttackoftheMutantTelephones.asm" ; ID 10 ($A800)
-# file opened: AttackoftheMutantTelephones.asm
+# file opened: rooms/AttackoftheMutantTelephones.asm
    1++A800              AttackoftheMutantTelephonesLayout:
    2++A800 0E 0E 0E 0E  	DEFB 14,14,14,14,14,14,14,0	;Attributes
    2++A804 0E 0E 0E 00
@@ -14211,9 +14212,9 @@
  200++ABF8 03 FF 01 FF  	DEFB 3,255,1,255,1,0,0,220
  200++ABFC 01 00 00 DC
  201++AC00
-# file closed: AttackoftheMutantTelephones.asm
+# file closed: rooms/AttackoftheMutantTelephones.asm
   18+ AC00                  include "../rooms/ReturnoftheAlienKongBeast.asm"   ; ID 11 ($AC00)
-# file opened: ReturnoftheAlienKongBeast.asm
+# file opened: rooms/ReturnoftheAlienKongBeast.asm
    1++AC00              ReturnoftheAlienKongBeastLayout:
    2++AC00 65 00 05 00  	DEFB 101,0,5,0,0,0,6,0	;Attributes
    2++AC04 00 00 06 00
@@ -14521,9 +14522,9 @@
  176++AFF8 01 12 01 0A  	DEFB 1,18,1,10,0,204,0,48
  176++AFFC 00 CC 00 30
  177++B000
-# file closed: ReturnoftheAlienKongBeast.asm
+# file closed: rooms/ReturnoftheAlienKongBeast.asm
   19+ B000                  include "../rooms/OreRefinery.asm"                 ; ID 12 ($B000)
-# file opened: OreRefinery.asm
+# file opened: rooms/OreRefinery.asm
    1++B000              OreRefineryLayout:
    2++B000 16 16 16 16  	DEFB 22,22,22,22,22,22,22,22	;Attributes
    2++B004 16 16 16 16
@@ -14855,9 +14856,9 @@
  202++B3F8 00 78 00 FC  	DEFB 0,120,0,252,0,0,0,0
  202++B3FC 00 00 00 00
  203++B400
-# file closed: OreRefinery.asm
+# file closed: rooms/OreRefinery.asm
   20+ B400                  include "../rooms/SkylabLandingBay.asm"            ; ID 13 ($B400)
-# file opened: SkylabLandingBay.asm
+# file opened: rooms/SkylabLandingBay.asm
    1++B400              SkylabLandingBayLayout:
    2++B400 68 08 08 08  	DEFB 104,8,8,8,8,8,8,8	;Attributes
    2++B404 08 08 08 08
@@ -15177,9 +15178,9 @@
  190++B7F8 00 20 08 00  	DEFB 0,32,8,0,2,192,7,96
  190++B7FC 02 C0 07 60
  191++B800
-# file closed: SkylabLandingBay.asm
+# file closed: rooms/SkylabLandingBay.asm
   21+ B800                  include "../rooms/TheBanck.asm"                    ; ID 14 ($B800)
-# file opened: TheBanck.asm
+# file opened: rooms/TheBanck.asm
    1++B800              TheBanckLayout:
    2++B800 0E 00 00 00  	DEFB 14,0,0,0,0,0,14,14	;Attributes
    2++B804 00 00 0E 0E
@@ -15510,9 +15511,9 @@
  200++BBF8 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
  200++BBFC 00 00 00 00
  201++BC00
-# file closed: TheBanck.asm
+# file closed: rooms/TheBanck.asm
   22+ BC00                  include "../rooms/TheSixteenthCavern.asm"          ; ID 15 ($BC00)
-# file opened: TheSixteenthCavern.asm
+# file opened: rooms/TheSixteenthCavern.asm
    1++BC00              TheSixteenthCavernLayout:
    2++BC00 65 00 00 00  	DEFB 101,0,0,0,0,0,0,0	;Attributes
    2++BC04 00 00 00 00
@@ -15836,9 +15837,9 @@
  193++BFF8 01 F8 00 F0  	DEFB 1,248,0,240,1,80,2,72
  193++BFFC 01 50 02 48
  194++C000
-# file closed: TheSixteenthCavern.asm
+# file closed: rooms/TheSixteenthCavern.asm
   23+ C000
-# file closed: rooms_bank1.asm
+# file closed: inc/rooms_bank1.asm
  113  C000                  ds   $C000 - $
  114  C000                  ENT
  115  C000              Bank1_End:
@@ -15850,14 +15851,14 @@
  121  C000              Bank2_Start:
  122  C000                  DISP $8000
  123  8000                  include "rooms_bank2.asm"
-# file opened: rooms_bank2.asm
+# file opened: inc/rooms_bank2.asm
    1+ 8000              ;===========================================================================
    2+ 8000              ; rooms_bank2.asm - Manic Miner Rooms 16..19 + Landscape Data (Bank 2)
    3+ 8000              ; Address range: $8000..$BFFF (16 KB)
    4+ 8000              ;===========================================================================
    5+ 8000
    6+ 8000                  include "../rooms/TheWarehouse.asm"                ; ID 16 ($8000)
-# file opened: TheWarehouse.asm
+# file opened: rooms/TheWarehouse.asm
    1++8000              TheWarehouseLayout:
    2++8000 16 00 00 00  	DEFB 22,0,0,0,0,0,0,0	;Attributes
    2++8004 00 00 00 00
@@ -16181,9 +16182,9 @@
  195++83F8 08 01 0C 01  	DEFB 8,1,12,1,12,3,0,3
  195++83FC 0C 03 00 03
  196++8400
-# file closed: TheWarehouse.asm
+# file closed: rooms/TheWarehouse.asm
    7+ 8400                  include "../rooms/AmoebatronsRevenge.asm"          ; ID 17 ($8400)
-# file opened: AmoebatronsRevenge.asm
+# file opened: rooms/AmoebatronsRevenge.asm
    1++8400              AmoebatronsRevengeLayout:
    2++8400 16 00 00 00  	DEFB 22,0,0,0,0,0,0,0	;Attributes
    2++8404 00 00 00 00
@@ -16507,9 +16508,9 @@
  193++87F8 01 86 02 4D  	DEFB 1,134,2,77,3,205,1,134
  193++87FC 03 CD 01 86
  194++8800
-# file closed: AmoebatronsRevenge.asm
+# file closed: rooms/AmoebatronsRevenge.asm
    8+ 8800                  include "../rooms/SolarPowerGenerator.asm"         ; ID 18 ($8800)
-# file opened: SolarPowerGenerator.asm
+# file opened: rooms/SolarPowerGenerator.asm
    1++8800              SolarPowerGeneratorLayout:
    2++8800 16 16 16 24  	DEFB 22,22,22,36,36,36,36,36	;Attributes
    2++8804 24 24 24 24
@@ -16847,9 +16848,9 @@
  208++8BF8 07 88 06 22  	DEFB 7,136,6,34,6,85,0,34
  208++8BFC 06 55 00 22
  209++8C00
-# file closed: SolarPowerGenerator.asm
+# file closed: rooms/SolarPowerGenerator.asm
    9+ 8C00                  include "../rooms/TheFInalBarrier.asm"             ; ID 19 ($8C00)
-# file opened: TheFInalBarrier.asm
+# file opened: rooms/TheFInalBarrier.asm
    1++8C00              TheFinalBarrierLayout:
    2++8C00 2C 22 22 22  	DEFB 44,34,34,34,34,34,44,40	;Attributes
    2++8C04 22 22 2C 28
@@ -17169,11 +17170,11 @@
  187++8FF8 01 86 02 CD  	DEFB 1,134,2,205,2,73,1,134
  187++8FFC 02 49 01 86
  188++9000
-# file closed: TheFInalBarrier.asm
+# file closed: rooms/TheFInalBarrier.asm
   10+ 9000
   11+ 9000                  ; Landscape graphic data for The Final Barrier ($9000)
   12+ 9000                  include "../data/datalandscape.asm"
-# file opened: datalandscape.asm
+# file opened: data/datalandscape.asm
    1++9000              ;===========================================================================
    2++9000              ; datalandscape.asm
    3++9000              ; Dati grafici bitmap (2048 byte) del paesaggio di The Final Barrier (Stanza 19)
@@ -17695,9 +17696,9 @@
  136++97F8 21 31 27 73
  136++97FC 43 24 40 BD
  137++9800
-# file closed: datalandscape.asm
+# file closed: data/datalandscape.asm
   13+ 9800
-# file closed: rooms_bank2.asm
+# file closed: inc/rooms_bank2.asm
  124  9800 00 00 00...      ds   $C000 - $
  125  C000                  ENT
  126  0000              Bank2_End:
@@ -17708,14 +17709,13 @@
  131  0000              ; ===========================================================================
  132  0000              Bank3_Start:
  133  0000                  DISP $8000
-main.asm(134): warning: RAM limit exceeded 0x10000 by ORG
  134  8000 00 00 00...      ds   $C000 - $
  135  C000                  ENT
  136  4000              Bank3_End:
  137  4000
  138  4000              ; --- Allocazione Variabili in RAM ($C000+) ---
  139  4000                  include "vars.asm"
-# file opened: vars.asm
+# file opened: inc/vars.asm
    1+ 4000              ;===========================================================================
    2+ 4000              ; vars.asm - RAM Variables for Manic Miner MSX1
    3+ 4000              ; Located at 0xC000 (RAM area)
@@ -17866,6 +17866,6 @@ main.asm(134): warning: RAM limit exceeded 0x10000 by ORG
  148+ C000              ; Stack Pointer sicuro al di sotto dell'area di lavoro BIOS ($F380)
  149+ C000              STACK_POINTER:          EQU $F300
  150+ C000
-# file closed: vars.asm
+# file closed: inc/vars.asm
  140  C000
-# file closed: main.asm
+# file closed: src/main.asm
