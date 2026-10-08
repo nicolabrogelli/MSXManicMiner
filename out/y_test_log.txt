@@ -1,0 +1,2 @@
+Willy: X=100, Y=40
+Guardian: Y=58

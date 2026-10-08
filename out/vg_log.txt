@@ -1,0 +1,2 @@
+Slot 0: flags=128, X=120, Y=56, OldX=120, OldY=56
+Slot 1: flags=0, X=0, Y=0, OldX=255, OldY=255

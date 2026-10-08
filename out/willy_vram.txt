@@ -1,0 +1,18 @@
+VRAM PGT at 0x0560 (Row 5, Col 12):
+  scanline 0: 0x00 (00000000)
+  scanline 1: 0x00 (00000000)
+  scanline 2: 0x00 (00000000)
+  scanline 3: 0x8A (10001010)
+  scanline 4: 0x00 (00000000)
+  scanline 5: 0x03 (00000011)
+  scanline 6: 0xFF (11111111)
+  scanline 7: 0xF8 (11111000)
+VRAM PCT at 0x2560 (Row 5, Col 12):
+  scanline 0: 0xA7
+  scanline 1: 0xA7
+  scanline 2: 0xA7
+  scanline 3: 0xA7
+  scanline 4: 0xA7
+  scanline 5: 0xA7
+  scanline 6: 0xA7
+  scanline 7: 0xA7

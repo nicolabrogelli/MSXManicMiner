@@ -1,0 +1,36 @@
+VRAM PGT at 0x0778 (Row 7, Col 15):
+  scanline 0: 0x00 (00000000)
+  scanline 1: 0x00 (00000000)
+  scanline 2: 0x00 (00000000)
+  scanline 3: 0x00 (00000000)
+  scanline 4: 0x00 (00000000)
+  scanline 5: 0x00 (00000000)
+  scanline 6: 0x00 (00000000)
+  scanline 7: 0x00 (00000000)
+VRAM PCT at 0x2778 (Row 7, Col 15):
+  scanline 0: 0xF1
+  scanline 1: 0xF1
+  scanline 2: 0xF1
+  scanline 3: 0xF1
+  scanline 4: 0xF1
+  scanline 5: 0xF1
+  scanline 6: 0xF1
+  scanline 7: 0xF1
+VRAM PGT at 0x0678 (Row 6, Col 15):
+  scanline 0: 0x00 (00000000)
+  scanline 1: 0x00 (00000000)
+  scanline 2: 0x00 (00000000)
+  scanline 3: 0x00 (00000000)
+  scanline 4: 0x00 (00000000)
+  scanline 5: 0x00 (00000000)
+  scanline 6: 0x00 (00000000)
+  scanline 7: 0x00 (00000000)
+VRAM PCT at 0x2678 (Row 6, Col 15):
+  scanline 0: 0xF1
+  scanline 1: 0xF1
+  scanline 2: 0xF1
+  scanline 3: 0xF1
+  scanline 4: 0xF1
+  scanline 5: 0xF1
+  scanline 6: 0xF1
+  scanline 7: 0xF1

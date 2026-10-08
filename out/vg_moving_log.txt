@@ -1,0 +1,3 @@
+Guardian at 10.6s: Y=47
+Guardian at 11.2s: Y=45
+Willy at 12.2s: X=224, Y=72

@@ -1,0 +1,9 @@
+current_room: 19, room_ptr: 0x8C00
+Slot 0: flags=128, X=96, Y=104, OldX=96, OldY=104, col=70
+Slot 1: flags=192, X=192, Y=71, OldX=192, OldY=70, col=7
+Slot 2: flags=0, X=0, Y=0, OldX=255, OldY=255, col=0
+Slot 3: flags=0, X=0, Y=0, OldX=255, OldY=255, col=0
+Slot 4: flags=0, X=0, Y=0, OldX=255, OldY=255, col=0
+Slot 5: flags=0, X=0, Y=0, OldX=255, OldY=255, col=0
+Slot 6: flags=0, X=0, Y=0, OldX=255, OldY=255, col=0
+Slot 7: flags=0, X=0, Y=0, OldX=255, OldY=255, col=0
