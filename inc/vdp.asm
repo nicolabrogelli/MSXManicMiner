@@ -2502,9 +2502,134 @@ Gfx_DrawConveyorsAndRamps:
     or   b
     ld   (conveyor_row), a
 
+    ; Inizializza conveyor_tile_ram con il bitmap originale del tile Conveyor
+    ld   a, (conveyor_len)
+    or   a
+    jr   z, .no_conveyor_init
+
+    ld   hl, (room_ptr)
+    ld   de, OFFSET_CONVEYOR + 1
+    add  hl, de                ; HL punta ai dati bitmap di Tile 4 (Conveyor)
+    ld   de, conveyor_tile_ram
+    ld   bc, 8
+    ldir
+
+    ; Reindirizza il puntatore di Tile 4 in room_tile_table a conveyor_tile_ram
+    ld   hl, conveyor_tile_ram
+    ld   (room_tile_table + 8), hl
+
+.no_conveyor_init:
     pop  bc
     pop  de
     pop  hl
+    ret
+
+;---------------------------------------------------------------------------
+; Gfx_AnimateConveyor
+; Anima il nastro trasportatore della stanza corrente (routine Spectrum 37125)
+; Ruota scanline 0 di 2 bit nella direzione del nastro,
+; e scanline 2 di 2 bit nella direzione opposta.
+; Aggiorna conveyor_tile_ram e scrive scanline 0, 1 e 2 nella VRAM PGT
+; per tutte le celle del nastro (da conveyor_col a conveyor_col + conveyor_len - 1).
+;---------------------------------------------------------------------------
+Gfx_AnimateConveyor:
+    ld   a, (conveyor_len)
+    or   a
+    ret  z                     ; Nessun nastro attivo nella stanza
+
+    push bc
+    push de
+    push hl
+
+    ; 1. Leggi scanline 0, 1 e 2 attuali dal buffer RAM
+    ld   hl, conveyor_tile_ram
+    ld   a, (hl)               ; A = scanline 0
+    inc  hl
+    ld   d, (hl)               ; D = scanline 1 (statico)
+    inc  hl
+    ld   e, (hl)               ; E = scanline 2
+
+    ; 2. Ruota scanline 0 e 2 in base a conveyor_dir (0 = Left, 1 = Right)
+    ld   b, a                  ; B = scanline 0
+    ld   a, (conveyor_dir)
+    or   a
+    jr   nz, .conv_anim_right
+
+    ; Nastro a Sinistra:
+    ; scanline 0 ruota a sinistra di 2 bit
+    ld   a, b
+    rlca
+    rlca
+    ld   b, a                  ; B = nuovo scanline 0
+    ; scanline 2 ruota a destra di 2 bit
+    ld   a, e
+    rrca
+    rrca
+    ld   e, a                  ; E = nuovo scanline 2
+    jr   .conv_save_ram
+
+.conv_anim_right:
+    ; Nastro a Destra:
+    ; scanline 0 ruota a destra di 2 bit
+    ld   a, b
+    rrca
+    rrca
+    ld   b, a                  ; B = nuovo scanline 0
+    ; scanline 2 ruota a sinistra di 2 bit
+    ld   a, e
+    rlca
+    rlca
+    ld   e, a                  ; E = nuovo scanline 2
+
+.conv_save_ram:
+    ; Salva nel buffer RAM conveyor_tile_ram
+    ld   hl, conveyor_tile_ram
+    ld   (hl), b               ; scanline 0 = B
+    inc  hl
+    inc  hl
+    ld   (hl), e               ; scanline 2 = E
+
+    ; 3. Aggiorna VRAM PGT per tutte le celle del nastro
+    ; B = scanline 0, D = scanline 1, E = scanline 2
+    ld   a, (conveyor_len)
+    ld   c, a                  ; C = contatore celle rimanenti
+    ld   a, (conveyor_col)     ; A = colonna corrente (0..31)
+
+.conv_vram_loop:
+    push af                    ; Salva colonna corrente
+    push bc                    ; Salva B (scanline 0) e C (contatore)
+    push de                    ; Salva D (scanline 1) ed E (scanline 2)
+
+    ; Calcola indirizzo PGT: H = conveyor_row, L = Col * 8
+    rlca
+    rlca
+    rlca
+    and  $F8
+    ld   l, a
+    ld   a, (conveyor_row)
+    ld   h, a
+    call VDP_SetWriteAddress   ; Imposta puntatore VRAM a scanline 0 della cella
+
+    ; Invia scanline 0, 1 e 2 alla porta dati VDP
+    ld   a, b                  ; scanline 0
+    out  (VDP_DATA), a
+    nop : nop : nop : nop : nop
+    ld   a, d                  ; scanline 1
+    out  (VDP_DATA), a
+    nop : nop : nop : nop : nop
+    ld   a, e                  ; scanline 2
+    out  (VDP_DATA), a
+
+    pop  de                    ; Ripristina D (scanline 1) ed E (scanline 2)
+    pop  bc                    ; Ripristina B (scanline 0) e C (contatore)
+    pop  af                    ; Ripristina colonna corrente
+    inc  a                     ; Prossima colonna
+    dec  c                     ; Decrementa contatore celle
+    jr   nz, .conv_vram_loop
+
+    pop  hl
+    pop  de
+    pop  bc
     ret
 
 ; Stubs di compatibilità

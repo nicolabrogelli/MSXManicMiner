@@ -296,6 +296,7 @@ Main_loop:
     ; assente da VRAM durante l'aggiornamento dei nemici, eliminando il flickering)
     call Gfx_ErasePlayer
     call Gfx_DrawPlayer
+    call Gfx_AnimateConveyor
     call Gfx_AnimatePortal
 
     ; 6. Consumo aria

@@ -140,9 +140,10 @@ draw_temp_buf0:         EQU cell_temp_buffer + 8    ; 8 byte (buffer colonna sin
 draw_temp_buf1:         EQU draw_temp_buf0 + 8      ; 8 byte (buffer colonna centro disegno fast)
 draw_temp_buf2:         EQU draw_temp_buf1 + 8      ; 8 byte (buffer colonna destra disegno fast 16x16)
 draw_shift_counter:     EQU draw_temp_buf2 + 8      ; 1 byte (contatore loop shift fast 16x16)
+conveyor_tile_ram:      EQU draw_shift_counter + 1  ; 8 byte (buffer RAM bitmap tile Conveyor animato)
 
 ; Calcolo dimensione totale variabili da azzerare all'avvio
-RAM_VARS_END:           EQU draw_shift_counter + 1
+RAM_VARS_END:           EQU conveyor_tile_ram + 8
 RAM_VARS_SIZE:          EQU RAM_VARS_END - $C000
 
 ; Stack Pointer sicuro al di sotto dell'area di lavoro BIOS ($F380)

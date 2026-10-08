@@ -57,10 +57,12 @@ MovePlayer:
     jr   nz, .conv_right
 
     ; Conveyor a sinistra
+    ld   a, (conveyor_caught)
+    or   a
+    jr   nz, .force_conveyor_left
+
     bit  1, d
     jr   z, .force_conveyor_left
-    xor  a
-    ld   (conveyor_caught), a
     ld   bc, (PlayerPos)
     jp   movePlayer_right
 
@@ -77,10 +79,12 @@ MovePlayer:
 
 .conv_right:
     ; Conveyor a destra
+    ld   a, (conveyor_caught)
+    or   a
+    jr   nz, .force_conveyor_right
+
     bit  0, d
     jr   z, .force_conveyor_right
-    xor  a
-    ld   (conveyor_caught), a
     ld   bc, (PlayerPos)
     jp   movePlayer_left
 
