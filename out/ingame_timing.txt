@@ -1,0 +1,2 @@
+Room 0 in 2.0s: ticks=101, music_bursts=0
+Room 0 in 2.0s: ticks=101, music_bursts=0

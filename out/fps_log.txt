@@ -1,0 +1,2 @@
+Room 0 (1 enemy) in 2.0s: ticks=101, music_bursts=0
+Room 3 (4 enemies) in 2.0s: ticks=101, music_bursts=0

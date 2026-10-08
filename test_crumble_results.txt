@@ -1,0 +1,19 @@
+=== ROOM 0 (Central Cavern) ===
+current_room: 0
+room_bg_color RAM: 0xF1
+VRAM PCT BG (0,0): 0xA6
+VRAM PCT Crumble (14,21): 0xF1
+
+=== ROOM 1 (The Cold Room) ===
+current_room: 1
+room_bg_color RAM: 0xF5
+VRAM PCT BG (0,0): 0xA6
+VRAM PCT Crumble (13,8): 0xD5
+VRAM PCT Crumble (7,2): 0xD5
+
+=== ROOM 4 (Eugene's Lair) ===
+current_room: 4
+room_bg_color RAM: 0xF8
+VRAM PCT BG (0,0): 0xA7
+VRAM PCT Crumble (5,18): 0xC8
+VRAM PCT Crumble (11,1): 0xC8

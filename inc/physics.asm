@@ -2089,6 +2089,9 @@ Phys_CheckCrumblingTrigger:
     add  hl, de
     ld   (hl), 0               ; 0 = Background (non più solido!)
 
+    ; Ripristina completamente la cella come Tile 0 (aggiorna PGT, PCT e cache room_cell_colors)
+    call RestoreBackgroundCell
+
 .done_advance:
     pop  hl
     pop  de

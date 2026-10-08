@@ -1,0 +1,5 @@
+step=0: counter=117, 5A=18, 5B=0, 5C(note_idx)=0, 5D(frame_cnt)=1, 5E=0, 5F(air)=0
+step=1: counter=143, 5A=18, 5B=0, 5C(note_idx)=0, 5D(frame_cnt)=1, 5E=0, 5F(air)=0
+step=2: counter=168, 5A=18, 5B=0, 5C(note_idx)=0, 5D(frame_cnt)=1, 5E=0, 5F(air)=0
+step=3: counter=193, 5A=18, 5B=0, 5C(note_idx)=0, 5D(frame_cnt)=1, 5E=0, 5F(air)=0
+step=4: counter=218, 5A=18, 5B=0, 5C(note_idx)=0, 5D(frame_cnt)=1, 5E=0, 5F(air)=0

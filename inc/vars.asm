@@ -85,9 +85,10 @@ game_over_active:       EQU kong_switch_right + 1
 ; --- Crumbling Floor (Pavimenti Sgretolabili) ---
 crumbling_active_count: EQU game_over_active + 1
 crumbling_anim_timer:   EQU crumbling_active_count + 1
+room_bg_color:          EQU crumbling_anim_timer + 1 ; Colore MSX di Tile 0 (Ink $F, Paper stanza)
 
 ; --- Punteggio e Obiettivi ---
-player_score:           EQU crumbling_anim_timer + 1 ; 3 byte BCD
+player_score:           EQU room_bg_color + 1        ; 3 byte BCD
 high_score:             EQU player_score + 3         ; 3 byte BCD
 game_objective_completed: EQU high_score + 3
 portal_anim_timer:      EQU game_objective_completed + 1
@@ -136,10 +137,12 @@ status_line_buffer:     EQU item_collected_room + 8 ; 32 byte (buffer riga punte
 room_tile_table:        EQU status_line_buffer + 32 ; 16 byte (8 word: puntatori bitmap tile 0..7)
 cell_temp_buffer:       EQU room_tile_table + 16    ; 8 byte (buffer per cella sfondo 8x8)
 draw_temp_buf0:         EQU cell_temp_buffer + 8    ; 8 byte (buffer colonna sinistra disegno fast)
-draw_temp_buf1:         EQU draw_temp_buf0 + 8      ; 8 byte (buffer colonna destra disegno fast)
+draw_temp_buf1:         EQU draw_temp_buf0 + 8      ; 8 byte (buffer colonna centro disegno fast)
+draw_temp_buf2:         EQU draw_temp_buf1 + 8      ; 8 byte (buffer colonna destra disegno fast 16x16)
+draw_shift_counter:     EQU draw_temp_buf2 + 8      ; 1 byte (contatore loop shift fast 16x16)
 
 ; Calcolo dimensione totale variabili da azzerare all'avvio
-RAM_VARS_END:           EQU draw_temp_buf1 + 8
+RAM_VARS_END:           EQU draw_shift_counter + 1
 RAM_VARS_SIZE:          EQU RAM_VARS_END - $C000
 
 ; Stack Pointer sicuro al di sotto dell'area di lavoro BIOS ($F380)

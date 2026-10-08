@@ -1,0 +1,7 @@
+t=0.0s: room=0, counter=142, music_note_idx=9, music_frame_cnt=2, air=222
+t=0.5s: room=0, counter=168, music_note_idx=15, music_frame_cnt=2, air=221
+t=1.0s: room=0, counter=193, music_note_idx=21, music_frame_cnt=1, air=219
+t=1.5s: room=0, counter=218, music_note_idx=27, music_frame_cnt=1, air=218
+t=2.0s: room=0, counter=243, music_note_idx=34, music_frame_cnt=2, air=216
+t=2.5s: room=0, counter=268, music_note_idx=40, music_frame_cnt=2, air=215
+t=3.0s: room=0, counter=293, music_note_idx=46, music_frame_cnt=1, air=213

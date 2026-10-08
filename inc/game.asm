@@ -185,10 +185,10 @@ ShowTitleScreen:
 LoadRoomAndRestart:
     ld   sp, STACK_POINTER
 
+    ld   a, (current_room)
     call Mapper_SelectRoomBank
 
     ; Sincronizza room_ptr con RoomsListTable
-    ld   a, (current_room)
     ld   e, a
     ld   d, 0
     ld   hl, RoomsListTable

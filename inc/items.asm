@@ -12,10 +12,22 @@ DetermineCurrentRoomID:
     push de
     push bc
 
+    ld   a, (current_bank_page2)
+    cp   2
+    jr   z, .bank2
+
     ld   hl, RoomsListTable
-    ld   de, (room_ptr)
-    ld   b, NUM_ROOMS
+    ld   b, 16
     ld   c, 0
+    jr   .start_search
+
+.bank2:
+    ld   hl, RoomsListTable + (16 * 2)
+    ld   b, NUM_ROOMS - 16
+    ld   c, 16
+
+.start_search:
+    ld   de, (room_ptr)
 
 .loop:
     ld   a, (hl)

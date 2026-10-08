@@ -145,23 +145,23 @@ EugeneLairApexPause:
 	
 ;The next 25 bytes specify the location and initial colour of the items in the cavern.
 EugeneLairItems:
-	DEFB 19		;Item 1 at (1,30)
+	DEFB 83		;Item 1 at (1,30) (Paper=Light Red, Ink=Magenta, Bright=1)
 	DEFW 23614
 	DEFB 96
 	DEFB 255
-	DEFB 20		;Item 2 at (6,10)
+	DEFB 84		;Item 2 at (6,10) (Paper=Light Red, Ink=Green, Bright=1)
 	DEFW 23754
 	DEFB 96
 	DEFB 255
-	DEFB 21		;Item 3 at (7,29)
+	DEFB 85		;Item 3 at (7,29) (Paper=Light Red, Ink=Cyan, Bright=1)
 	DEFW 23806
 	DEFB 96
 	DEFB 255
-	DEFB 22		;Item 4 at (12,7)
+	DEFB 86		;Item 4 at (12,7) (Paper=Light Red, Ink=Yellow, Bright=1)
 	DEFW 23943
 	DEFB 104
 	DEFB 255
-	DEFB 19		;Item 5 at (12,9)
+	DEFB 83		;Item 5 at (12,9) (Paper=Light Red, Ink=Magenta, Bright=1)
 	DEFW 23945
 	DEFB 104
 	DEFB 255

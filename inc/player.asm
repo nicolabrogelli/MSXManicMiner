@@ -315,9 +315,13 @@ InitRoomEntryPositions:
     ld   hl, RoomsListTable
     ld   de, room_entry_positions
     ld   b, NUM_ROOMS
+    xor  a                     ; A = room ID (0..NUM_ROOMS-1)
 .entry_loop:
+    push af
     push bc
     push de
+    call Mapper_SelectRoomBankA
+
     ld   e, (hl)
     inc  hl
     ld   d, (hl)
@@ -357,7 +361,11 @@ InitRoomEntryPositions:
     inc  de
 
     pop  bc
+    pop  af
+    inc  a
     djnz .entry_loop
+
+    call Mapper_SelectRoomBank
     ret
 
 ; -------------------------------------------------------------------

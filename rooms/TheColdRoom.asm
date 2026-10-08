@@ -146,23 +146,23 @@ TheColdRoomApexPause:
 	
 ;The next 25 bytes specify the location and initial colour of the items in the cavern.
 TheColdRoomItems:
-	DEFB 11		;Item 1 at (1,7)
+	DEFB 75		;Item 1 at (1,7) (Paper=Light Blue, Ink=Magenta, Bright=1)
 	DEFW 23591
 	DEFB 96
 	DEFB 255
-	DEFB 12		;Item 2 at (1,24)
+	DEFB 76		;Item 2 at (1,24) (Paper=Light Blue, Ink=Green, Bright=1)
 	DEFW 23608
 	DEFB 96
 	DEFB 255
-	DEFB 13		;Item 3 at (7,26)
+	DEFB 77		;Item 3 at (7,26) (Paper=Light Blue, Ink=Cyan, Bright=1)
 	DEFW 23802
 	DEFB 96
 	DEFB 255
-	DEFB 14		;Item 4 at (9,3)
+	DEFB 78		;Item 4 at (9,3) (Paper=Light Blue, Ink=Yellow, Bright=1)
 	DEFW 23843
 	DEFB 104
 	DEFB 255
-	DEFB 11		;Item 5 at (12,19)
+	DEFB 75		;Item 5 at (12,19) (Paper=Light Blue, Ink=Magenta, Bright=1)
 	DEFW 23955
 	DEFB 104
 	DEFB 255

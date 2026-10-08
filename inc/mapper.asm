@@ -48,11 +48,23 @@ Mapper_SetBankPage2:
 
 ;---------------------------------------------------------------------------
 ; Mapper_SelectRoomBank
-; Seleziona il banco ASCII-16 associato alla stanza indicata
-; Input: A = Room ID (0..TOTAL_ROOMS-1)
-; Preserva: BC, DE, HL
+; Seleziona il banco ASCII-16 associato alla stanza corrente (current_room)
+; Preserva: AF, BC, DE, HL
 ;---------------------------------------------------------------------------
 Mapper_SelectRoomBank:
+    push af
+    ld   a, (current_room)
+    call Mapper_SelectRoomBankA
+    pop  af
+    ret
+
+;---------------------------------------------------------------------------
+; Mapper_SelectRoomBankA
+; Seleziona il banco ASCII-16 associato alla stanza indicata in A (0..TOTAL_ROOMS-1)
+; Input: A = Room ID (0..TOTAL_ROOMS-1)
+; Preserva: AF, BC, DE, HL
+;---------------------------------------------------------------------------
+Mapper_SelectRoomBankA:
     push af
     push hl
     push bc
