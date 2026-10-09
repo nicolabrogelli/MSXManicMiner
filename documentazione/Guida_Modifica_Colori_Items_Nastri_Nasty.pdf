@@ -1,0 +1,1954 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Length 5023 >>
+stream
+
+0.08 0.15 0.32 rg
+0.1 0.6 0.8 RG
+2 w
+45 680 505 120 re
+B
+
+0.1 0.65 0.85 rg
+45 680 505 6 re
+f
+
+
+BT
+1 1 1 rg
+/F2 20 Tf
+65 760 Td
+(MANIC MINER MSX - GUIDA TECNICA) Tj
+ET
+
+
+BT
+0.2 0.8 1 rg
+/F2 12 Tf
+65 735 Td
+(Modifica del Colore di Sfondo: Items, Nastri Trasportatori e Nasty) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F1 9 Tf
+65 715 Td
+(Guida operativa ai file sorgente asm, codifica attributi Spectrum e conversione VDP TMS9918A) Tj
+ET
+
+
+BT
+0.6 0.75 0.9 rg
+/F1 8 Tf
+65 695 Td
+(Documento Tecnico di Riferimento per Modding e Sviluppo Livelli) Tj
+ET
+
+0.08 0.18 0.36 rg
+45 635 505 30 re
+f
+
+0.1 0.6 0.8 rg
+45 633 505 2 re
+f
+
+
+BT
+1 1 1 rg
+/F2 12 Tf
+55 643 Td
+(1. Architettura dei Colori nel Port MSX) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 615 Td
+(Nel porting MSX di Manic Miner, i dati delle caverne mantengono la struttura binaria originale a 1024 byte) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 602.85 Td
+(dello ZX Spectrum. Ogni colore \(sia degli oggetti collezionabili, sia dei tile del pavimento, nastro e) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 590.7 Td
+(ostacoli mortali\) e' espresso mediante un byte di attributo standard ZX Spectrum, che il motore converte in) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 578.5500000000001 Td
+(tempo reale nella tabella colori del VDP TMS9918A \(SCREEN 2\).) Tj
+ET
+
+0.93 0.95 0.98 rg
+0.8 0.85 0.92 RG
+1 w
+45 546.4000000000001 505 20 re
+B
+
+0.1 0.5 0.8 rg
+45 546.4000000000001 4 20 re
+f
+
+
+BT
+0.08 0.18 0.36 rg
+/F2 10 Tf
+56 550.4000000000001 Td
+(Struttura del Byte di Attributo Colore \(ZX Spectrum\)) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 534.4000000000001 Td
+(Il byte di attributo a 8 bit e' suddiviso in quattro campi funzionali:) Tj
+ET
+
+0.15 0.25 0.42 rg
+45 503.2500000000001 505 15 re
+f
+
+
+BT
+1 1 1 rg
+/F2 8 Tf
+50 507.2500000000001 Td
+(Bit) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 8 Tf
+100 507.2500000000001 Td
+(Campo) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 8 Tf
+175 507.2500000000001 Td
+(Valore) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 8 Tf
+245 507.2500000000001 Td
+(Descrizione Funzionale) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.8 0.83 0.88 RG
+0.5 w
+45 488.2500000000001 505 15 re
+B
+
+
+BT
+0.15 0.15 0.2 rg
+/F2 7.5 Tf
+50 492.2500000000001 Td
+(0..2) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+100 492.2500000000001 Td
+(INK) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+175 492.2500000000001 Td
+(0..7) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+245 492.2500000000001 Td
+(Colore di primo piano \(pixel attivi a 1 nella bitmap\)) Tj
+ET
+
+0.91 0.93 0.96 rg
+0.8 0.83 0.88 RG
+0.5 w
+45 473.2500000000001 505 15 re
+B
+
+
+BT
+0.15 0.15 0.2 rg
+/F2 7.5 Tf
+50 477.2500000000001 Td
+(3..5) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+100 477.2500000000001 Td
+(PAPER) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+175 477.2500000000001 Td
+(0..7 \(* 8\)) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+245 477.2500000000001 Td
+(Colore di sfondo della cella \(pixel a 0 nella bitmap\)) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.8 0.83 0.88 RG
+0.5 w
+45 458.2500000000001 505 15 re
+B
+
+
+BT
+0.15 0.15 0.2 rg
+/F2 7.5 Tf
+50 462.2500000000001 Td
+(6) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+100 462.2500000000001 Td
+(BRIGHT) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+175 462.2500000000001 Td
+(0 o 64) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+245 462.2500000000001 Td
+(Bit di alta luminosita' \(+64 se attivo, 0 normale\)) Tj
+ET
+
+0.91 0.93 0.96 rg
+0.8 0.83 0.88 RG
+0.5 w
+45 443.2500000000001 505 15 re
+B
+
+
+BT
+0.15 0.15 0.2 rg
+/F2 7.5 Tf
+50 447.2500000000001 Td
+(7) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+100 447.2500000000001 Td
+(FLASH) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+175 447.2500000000001 Td
+(0 o 128) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+245 447.2500000000001 Td
+(Bit di intermittenza/lampeggio \(+128 se attivo\)) Tj
+ET
+
+0.92 0.98 0.93 rg
+0.2 0.7 0.3 RG
+1 w
+45 369.2500000000001 505 66 re
+B
+
+0.2 0.7 0.3 rg
+45 369.2500000000001 4 66 re
+f
+
+
+BT
+0.1 0.45 0.2 rg
+/F2 9 Tf
+55 422.2500000000001 Td
+(Formula di Calcolo del Byte di Attributo) Tj
+ET
+
+
+BT
+0.2 0.2 0.25 rg
+/F1 8 Tf
+57 411.2500000000001 Td
+(Attributo = INK + \(PAPER * 8\) + \(BRIGHT * 64\)
+Esempio: Se si desidera INK Magenta \(3\), sfondo PAPER Giallo \(6\) e BRIGHT) Tj
+ET
+
+
+BT
+0.2 0.2 0.25 rg
+/F1 8 Tf
+57 400.4500000000001 Td
+(attivo \(+64\):
+Valore decimale = 3 + \(6 * 8\) + 64 = 3 + 48 + 64 = 115.) Tj
+ET
+
+0.93 0.95 0.98 rg
+0.8 0.85 0.92 RG
+1 w
+45 345.2500000000001 505 20 re
+B
+
+0.1 0.5 0.8 rg
+45 345.2500000000001 4 20 re
+f
+
+
+BT
+0.08 0.18 0.36 rg
+/F2 10 Tf
+56 349.2500000000001 Td
+(Conversione Automatica su MSX \(VDP TMS9918A\)) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 333.2500000000001 Td
+(In inc/vdp.asm, la routine VDP_SpectrumAttrToMSXColor mappa automaticamente il valore Spectrum nella palette) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 321.10000000000014 Td
+(MSX a 16 colori. Il byte scritto nella VRAM PCT \($2000..$37FF\) contiene nel nibble alto il colore INK MSX e) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 308.95000000000016 Td
+(nel nibble basso il colore PAPER MSX.) Tj
+ET
+
+
+0.5 0.5 0.55 RG
+0.5 w
+45 40 m 550 40 l S
+BT
+/F1 8 Tf
+0.4 0.4 0.45 rg
+45 28 Td
+(Guida Tecnica di Sviluppo - Items, Nastri e Nasty - MSX / Z80) Tj
+505 28 Td
+(Pagina 1) Tj
+ET
+
+endstream
+endobj
+2 0 obj
+<< /Length 5465 >>
+stream
+
+0.5 0.5 0.55 RG
+0.5 w
+45 805 m 550 805 l S
+BT
+/F1 8 Tf
+0.4 0.4 0.45 rg
+45 810 Td
+(MANIC MINER MSX - GUIDA ALLA MODIFICA DEI COLORI DI SFONDO) Tj
+ET
+
+0.08 0.18 0.36 rg
+45 741.89 505 30 re
+f
+
+0.1 0.6 0.8 rg
+45 739.89 505 2 re
+f
+
+
+BT
+1 1 1 rg
+/F2 12 Tf
+55 749.89 Td
+(2. Modifica del Colore di Sfondo degli Items \(Chiavi/Oggetti\)) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 721.89 Td
+(Gli oggetti collezionabili della caverna \(fino a un massimo di 5 per stanza\) sono memorizzati all'offset 629) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 709.74 Td
+(della struttura dati di ciascuna caverna, nel relativo file all'interno della cartella rooms/ \(es.) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 697.59 Td
+(rooms/CentralCavern.asm, rooms/TheMenagerie.asm\).) Tj
+ET
+
+0.93 0.95 0.98 rg
+0.8 0.85 0.92 RG
+1 w
+45 665.44 505 20 re
+B
+
+0.1 0.5 0.8 rg
+45 665.44 4 20 re
+f
+
+
+BT
+0.08 0.18 0.36 rg
+/F2 10 Tf
+56 669.44 Td
+(Posizione Sorgente nei File di Livello) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 653.44 Td
+(Cercare l'etichetta <NomeCaverna>Items: all'interno del file della caverna:) Tj
+ET
+
+0.12 0.14 0.18 rg
+0.25 0.28 0.35 RG
+1 w
+45 541.2900000000001 505 96 re
+B
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 626.2900000000001 Td
+(; Esempio tratto da rooms/TheMenagerie.asm \(Offset 629\):) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 615.7900000000001 Td
+(TheMenagerieItems:) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 605.2900000000001 Td
+(    DEFB 3        ; Byte 0: Attributo Colore Spectrum dell'Item 1 \(INK=3 Magenta, PAPER=0 Nero\)) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 594.7900000000001 Td
+(    DEFW 23558    ; Byte 1-2: Indirizzo memoria video Spectrum \(determina Row e Col\)) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 584.2900000000001 Td
+(    DEFB 96       ; Byte 3: Byte di animazione grafica) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 573.7900000000001 Td
+(    DEFB 255      ; Byte 4: Extra / separatore) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 563.2900000000001 Td
+(    ; ... Segue la definizione degli Item successivi ...) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 552.7900000000001 Td
+(    DEFB 255      ; Terminatore della lista oggetti \($FF\)) Tj
+ET
+
+
+BT
+0.15 0.3 0.55 rg
+/F2 9.5 Tf
+45 533.2900000000001 Td
+(Come Modificare il Colore di Sfondo \(PAPER\) dell'Item) Tj
+ET
+
+
+BT
+0.1 0.5 0.8 rg
+/F2 8.5 Tf
+50 518.2900000000001 Td
+(>) Tj
+ET
+
+
+BT
+0.2 0.2 0.22 rg
+/F1 8.5 Tf
+60 518.2900000000001 Td
+(Individuare il primo byte \(Byte 0\) dell'item da modificare \(il DEFB colore\).) Tj
+ET
+
+
+BT
+0.1 0.5 0.8 rg
+/F2 8.5 Tf
+50 502.81500000000005 Td
+(>) Tj
+ET
+
+
+BT
+0.2 0.2 0.22 rg
+/F1 8.5 Tf
+60 502.81500000000005 Td
+(Attualmente gli item hanno spesso PAPER=0 \(sfondo nero, ad es. DEFB 3 per Magenta o DEFB 6 per Giallo\).) Tj
+ET
+
+
+BT
+0.1 0.5 0.8 rg
+/F2 8.5 Tf
+50 487.34000000000003 Td
+(>) Tj
+ET
+
+
+BT
+0.2 0.2 0.22 rg
+/F1 8.5 Tf
+60 487.34000000000003 Td
+(Per dare uno sfondo colorato all'item, basta aggiungere \(PAPER * 8\) al valore originale:) Tj
+ET
+
+
+BT
+0.1 0.5 0.8 rg
+/F2 8.5 Tf
+65 471.865 Td
+(-) Tj
+ET
+
+
+BT
+0.2 0.2 0.22 rg
+/F1 8.5 Tf
+75 471.865 Td
+(Sfondo Blu \(Paper 1\): sommare +8 \(es. 3 + 8 = 11\)) Tj
+ET
+
+
+BT
+0.1 0.5 0.8 rg
+/F2 8.5 Tf
+65 456.39 Td
+(-) Tj
+ET
+
+
+BT
+0.2 0.2 0.22 rg
+/F1 8.5 Tf
+75 456.39 Td
+(Sfondo Rosso \(Paper 2\): sommare +16 \(es. 3 + 16 = 19\)) Tj
+ET
+
+
+BT
+0.1 0.5 0.8 rg
+/F2 8.5 Tf
+65 440.91499999999996 Td
+(-) Tj
+ET
+
+
+BT
+0.2 0.2 0.22 rg
+/F1 8.5 Tf
+75 440.91499999999996 Td
+(Sfondo Magenta \(Paper 3\): sommare +24 \(es. 3 + 24 = 27\)) Tj
+ET
+
+
+BT
+0.1 0.5 0.8 rg
+/F2 8.5 Tf
+65 425.43999999999994 Td
+(-) Tj
+ET
+
+
+BT
+0.2 0.2 0.22 rg
+/F1 8.5 Tf
+75 425.43999999999994 Td
+(Sfondo Verde \(Paper 4\): sommare +32 \(es. 3 + 32 = 35\)) Tj
+ET
+
+
+BT
+0.1 0.5 0.8 rg
+/F2 8.5 Tf
+65 409.9649999999999 Td
+(-) Tj
+ET
+
+
+BT
+0.2 0.2 0.22 rg
+/F1 8.5 Tf
+75 409.9649999999999 Td
+(Sfondo Ciano \(Paper 5\): sommare +40 \(es. 3 + 40 = 43\)) Tj
+ET
+
+
+BT
+0.1 0.5 0.8 rg
+/F2 8.5 Tf
+65 394.4899999999999 Td
+(-) Tj
+ET
+
+
+BT
+0.2 0.2 0.22 rg
+/F1 8.5 Tf
+75 394.4899999999999 Td
+(Sfondo Giallo \(Paper 6\): sommare +48 \(es. 3 + 48 = 51\)) Tj
+ET
+
+
+BT
+0.1 0.5 0.8 rg
+/F2 8.5 Tf
+65 379.0149999999999 Td
+(-) Tj
+ET
+
+
+BT
+0.2 0.2 0.22 rg
+/F1 8.5 Tf
+75 379.0149999999999 Td
+(Sfondo Bianco \(Paper 7\): sommare +56 \(es. 3 + 56 = 59\)) Tj
+ET
+
+
+BT
+0.1 0.5 0.8 rg
+/F2 8.5 Tf
+65 363.53999999999985 Td
+(-) Tj
+ET
+
+
+BT
+0.2 0.2 0.22 rg
+/F1 8.5 Tf
+75 363.53999999999985 Td
+(Per la variante ad alta luminosita' \(BRIGHT\), sommare un ulteriore +64 \(es. 43 + 64 = 107 per sfondo Ciano) Tj
+ET
+
+
+BT
+0.2 0.2 0.22 rg
+/F1 8.5 Tf
+75 352.0649999999998 Td
+(brillante\).) Tj
+ET
+
+0.93 0.96 1 rg
+0.2 0.5 0.8 RG
+1 w
+45 259.5899999999998 505 77 re
+B
+
+0.2 0.5 0.8 rg
+45 259.5899999999998 4 77 re
+f
+
+
+BT
+0.1 0.3 0.6 rg
+/F2 9 Tf
+55 323.5899999999998 Td
+(Comportamento dell'Animazione in inc/items.asm) Tj
+ET
+
+
+BT
+0.2 0.2 0.25 rg
+/F1 8 Tf
+57 312.5899999999998 Td
+(Durante il gioco, la routine di animazione ciclica degli item \(Items_DrawRoom / inc/items.asm\) fa ruotare ciclicamente) Tj
+ET
+
+
+BT
+0.2 0.2 0.25 rg
+/F1 8 Tf
+57 301.7899999999998 Td
+(solo l'INK \(Magenta -> Giallo -> Ciano -> Verde\) preservando intatti i bit di Paper e Bright tramite la maschera 'and) Tj
+ET
+
+
+BT
+0.2 0.2 0.25 rg
+/F1 8 Tf
+57 290.9899999999998 Td
+($F8'. Lo sfondo colorato impostato rimarra' quindi stabile e brillante durante l'intero ciclo di animazione!) Tj
+ET
+
+
+0.5 0.5 0.55 RG
+0.5 w
+45 40 m 550 40 l S
+BT
+/F1 8 Tf
+0.4 0.4 0.45 rg
+45 28 Td
+(Guida Tecnica di Sviluppo - Items, Nastri e Nasty - MSX / Z80) Tj
+505 28 Td
+(Pagina 2) Tj
+ET
+
+endstream
+endobj
+3 0 obj
+<< /Length 5058 >>
+stream
+
+0.5 0.5 0.55 RG
+0.5 w
+45 805 m 550 805 l S
+BT
+/F1 8 Tf
+0.4 0.4 0.45 rg
+45 810 Td
+(MANIC MINER MSX - GUIDA ALLA MODIFICA DEI COLORI DI SFONDO) Tj
+ET
+
+0.08 0.18 0.36 rg
+45 741.89 505 30 re
+f
+
+0.1 0.6 0.8 rg
+45 739.89 505 2 re
+f
+
+
+BT
+1 1 1 rg
+/F2 12 Tf
+55 749.89 Td
+(3. Modifica del Colore di Sfondo di Nastri \(Conveyor\) e Nasty) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 721.89 Td
+(I Nastri trasportatori e gli ostacoli letali \(Nasty 1 e Nasty 2\) sono definiti nella tabella dei blocchi/tile) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 709.74 Td
+(della caverna \(8 tile da 9 byte ciascuno, per un totale di 72 byte a partire dall'offset 544\). Ciascun tile e') Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 697.59 Td
+(strutturato con 1 byte di attributo colore seguito da 8 byte di grafica bitmap 8x8.) Tj
+ET
+
+0.93 0.95 0.98 rg
+0.8 0.85 0.92 RG
+1 w
+45 665.44 505 20 re
+B
+
+0.1 0.5 0.8 rg
+45 665.44 4 20 re
+f
+
+
+BT
+0.08 0.18 0.36 rg
+/F2 10 Tf
+56 669.44 Td
+(Caso 1: Il Nastro Trasportatore \(Conveyor - Tile 4\)) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 653.44 Td
+(Il nastro e' il Tile 4 della caverna \(offset 580\) ed e' individuato dall'etichetta <NomeCaverna>Conveyor:) Tj
+ET
+
+0.12 0.14 0.18 rg
+0.25 0.28 0.35 RG
+1 w
+45 530.7900000000001 505 106.5 re
+B
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 626.2900000000001 Td
+(; Esempio in rooms/CentralCavern.asm:) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 615.7900000000001 Td
+(CentralCavernConveyor:) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 605.2900000000001 Td
+(    DEFB 2, 240,170,240,102,102,0,0,0) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 594.7900000000001 Td
+(         ^) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 584.2900000000001 Td
+(         +--- Byte 0: Attributo colore \(2 = INK Rosso, PAPER Nero\)) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 573.7900000000001 Td
+() Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 563.2900000000001 Td
+(; Per modificare lo sfondo del nastro in Verde \(PAPER 4, 4*8 = 32\):) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 552.7900000000001 Td
+(CentralCavernConveyor:) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 542.2900000000001 Td
+(    DEFB 34, 240,170,240,102,102,0,0,0   ; 2 + 32 = 34) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 522.7900000000001 Td
+(Durante il gameplay, la routine Gfx_AnimateConveyor \(in inc/vdp.asm\) aggiorna periodicamente solo la bitmap) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 510.6400000000001 Td
+(nella VRAM PGT per simulare lo scorrimento. La tabella colori VRAM PCT mantiene inalterato il colore di sfondo) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 498.4900000000001 Td
+(Paper scelto all'inizializzazione.) Tj
+ET
+
+0.93 0.95 0.98 rg
+0.8 0.85 0.92 RG
+1 w
+45 466.34000000000015 505 20 re
+B
+
+0.1 0.5 0.8 rg
+45 466.34000000000015 4 20 re
+f
+
+
+BT
+0.08 0.18 0.36 rg
+/F2 10 Tf
+56 470.34000000000015 Td
+(Caso 2: Gli Ostacoli Mortali \(Nasty 1 e Nasty 2 - Tile 5 e 6\)) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 454.34000000000015 Td
+(I blocchi mortali statici sono il Tile 5 \(Nasty 1, offset 589\) e il Tile 6 \(Nasty 2, offset 598\):) Tj
+ET
+
+0.12 0.14 0.18 rg
+0.25 0.28 0.35 RG
+1 w
+45 331.69000000000017 505 106.5 re
+B
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 427.19000000000017 Td
+(; Esempio in rooms/TheMenagerie.asm:) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 416.69000000000017 Td
+(TheMenagerieNasty1:   ; Offset 589 \(Tile 5\)) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 406.19000000000017 Td
+(    DEFB 6, 68,40,148,81,53,214,88,16      ; Byte 0: Attributo \(6 = Giallo su Nero\)) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 395.69000000000017 Td
+(TheMenagerieNasty2:   ; Offset 598 \(Tile 6\)) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 385.19000000000017 Td
+(    DEFB 67, 16,214,56,214,56,68,198,40    ; Byte 0: Attributo \(67 = 3 Magenta + 64 Bright\)) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 374.69000000000017 Td
+() Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 364.19000000000017 Td
+(; Per impostare su Nasty1 uno sfondo Rosso \(Paper 2 = +16\):) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 353.69000000000017 Td
+(TheMenagerieNasty1:) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 343.19000000000017 Td
+(    DEFB 22, 68,40,148,81,53,214,88,16     ; 6 + 16 = 22 \(Giallo su sfondo Rosso\)) Tj
+ET
+
+1 0.96 0.9 rg
+0.9 0.5 0.1 RG
+1 w
+45 246.69000000000017 505 77 re
+B
+
+0.9 0.5 0.1 rg
+45 246.69000000000017 4 77 re
+f
+
+
+BT
+0.6 0.3 0 rg
+/F2 9 Tf
+55 310.69000000000017 Td
+(Differenza tra Tile e Nemici Mobili \(Guardiani\)) Tj
+ET
+
+
+BT
+0.2 0.2 0.25 rg
+/F1 8 Tf
+57 299.69000000000017 Td
+(Attenzione: i tile 'Nasty1' e 'Nasty2' sono blocchi mortali dello sfondo posizionati nella griglia di layout. I) Tj
+ET
+
+
+BT
+0.2 0.2 0.25 rg
+/F1 8 Tf
+57 288.89000000000016 Td
+(guardiani mobili \(nemici che camminano o volano come il pinguino o l'uccello\) sono definiti separatamente nella sezione) Tj
+ET
+
+
+BT
+0.2 0.2 0.25 rg
+/F1 8 Tf
+57 278.09000000000015 Td
+(HGuardians/VGuardians e disegnati tramite sprite software.) Tj
+ET
+
+
+0.5 0.5 0.55 RG
+0.5 w
+45 40 m 550 40 l S
+BT
+/F1 8 Tf
+0.4 0.4 0.45 rg
+45 28 Td
+(Guida Tecnica di Sviluppo - Items, Nastri e Nasty - MSX / Z80) Tj
+505 28 Td
+(Pagina 3) Tj
+ET
+
+endstream
+endobj
+4 0 obj
+<< /Length 7688 >>
+stream
+
+0.5 0.5 0.55 RG
+0.5 w
+45 805 m 550 805 l S
+BT
+/F1 8 Tf
+0.4 0.4 0.45 rg
+45 810 Td
+(MANIC MINER MSX - GUIDA ALLA MODIFICA DEI COLORI DI SFONDO) Tj
+ET
+
+0.08 0.18 0.36 rg
+45 741.89 505 30 re
+f
+
+0.1 0.6 0.8 rg
+45 739.89 505 2 re
+f
+
+
+BT
+1 1 1 rg
+/F2 12 Tf
+55 749.89 Td
+(4. Tabella di Riferimento Rapido e Mappatura Colori MSX) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 721.89 Td
+(La tabella seguente elenca tutti i valori base di PAPER da sommare al byte di attributo e il corrispondente) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 709.74 Td
+(colore generato sulla palette del chip TMS9918A di MSX:) Tj
+ET
+
+0.15 0.25 0.42 rg
+45 678.59 505 15 re
+f
+
+
+BT
+1 1 1 rg
+/F2 8 Tf
+50 682.59 Td
+(Colore Spectrum) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 8 Tf
+155 682.59 Td
+(Indice) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 8 Tf
+205 682.59 Td
+(PAPER \(+Value\)) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 8 Tf
+300 682.59 Td
+(PAPER Bright \(+Val\)) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 8 Tf
+405 682.59 Td
+(Colore MSX \(TMS9918A\)) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.8 0.83 0.88 RG
+0.5 w
+45 663.59 505 15 re
+B
+
+
+BT
+0.15 0.15 0.2 rg
+/F2 7.5 Tf
+50 667.59 Td
+(Nero \(Black\)) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+155 667.59 Td
+(0) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+205 667.59 Td
+(+0) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+300 667.59 Td
+(+64 \(Grigio Scuro\)) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+405 667.59 Td
+(MSX_BLACK \(1\) / DARK_YELLOW) Tj
+ET
+
+0.91 0.93 0.96 rg
+0.8 0.83 0.88 RG
+0.5 w
+45 648.59 505 15 re
+B
+
+
+BT
+0.15 0.15 0.2 rg
+/F2 7.5 Tf
+50 652.59 Td
+(Blu \(Blue\)) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+155 652.59 Td
+(1) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+205 652.59 Td
+(+8) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+300 652.59 Td
+(+72) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+405 652.59 Td
+(MSX_DARK_BLUE \(4\) / LIGHT_BLUE \(5\)) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.8 0.83 0.88 RG
+0.5 w
+45 633.59 505 15 re
+B
+
+
+BT
+0.15 0.15 0.2 rg
+/F2 7.5 Tf
+50 637.59 Td
+(Rosso \(Red\)) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+155 637.59 Td
+(2) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+205 637.59 Td
+(+16) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+300 637.59 Td
+(+80) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+405 637.59 Td
+(MSX_MEDIUM_RED \(8\) / LIGHT_RED \(9\)) Tj
+ET
+
+0.91 0.93 0.96 rg
+0.8 0.83 0.88 RG
+0.5 w
+45 618.59 505 15 re
+B
+
+
+BT
+0.15 0.15 0.2 rg
+/F2 7.5 Tf
+50 622.59 Td
+(Magenta \(Purple\)) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+155 622.59 Td
+(3) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+205 622.59 Td
+(+24) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+300 622.59 Td
+(+88) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+405 622.59 Td
+(MSX_MAGENTA \(13\)) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.8 0.83 0.88 RG
+0.5 w
+45 603.59 505 15 re
+B
+
+
+BT
+0.15 0.15 0.2 rg
+/F2 7.5 Tf
+50 607.59 Td
+(Verde \(Green\)) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+155 607.59 Td
+(4) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+205 607.59 Td
+(+32) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+300 607.59 Td
+(+96) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+405 607.59 Td
+(MSX_MEDIUM_GREEN \(2\) / LIGHT_GREEN \(3\)) Tj
+ET
+
+0.91 0.93 0.96 rg
+0.8 0.83 0.88 RG
+0.5 w
+45 588.59 505 15 re
+B
+
+
+BT
+0.15 0.15 0.2 rg
+/F2 7.5 Tf
+50 592.59 Td
+(Ciano \(Cyan\)) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+155 592.59 Td
+(5) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+205 592.59 Td
+(+40) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+300 592.59 Td
+(+104) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+405 592.59 Td
+(MSX_CYAN \(7\)) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.8 0.83 0.88 RG
+0.5 w
+45 573.59 505 15 re
+B
+
+
+BT
+0.15 0.15 0.2 rg
+/F2 7.5 Tf
+50 577.59 Td
+(Giallo \(Yellow\)) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+155 577.59 Td
+(6) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+205 577.59 Td
+(+48) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+300 577.59 Td
+(+112) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+405 577.59 Td
+(MSX_DARK_YELLOW \(10\) / LIGHT_YELLOW \(11\)) Tj
+ET
+
+0.91 0.93 0.96 rg
+0.8 0.83 0.88 RG
+0.5 w
+45 558.59 505 15 re
+B
+
+
+BT
+0.15 0.15 0.2 rg
+/F2 7.5 Tf
+50 562.59 Td
+(Bianco \(White\)) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+155 562.59 Td
+(7) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+205 562.59 Td
+(+56) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+300 562.59 Td
+(+120) Tj
+ET
+
+
+BT
+0.15 0.15 0.2 rg
+/F1 7.5 Tf
+405 562.59 Td
+(MSX_GRAY \(14\) / MSX_WHITE \(15\)) Tj
+ET
+
+0.93 0.95 0.98 rg
+0.8 0.85 0.92 RG
+1 w
+45 534.59 505 20 re
+B
+
+0.1 0.5 0.8 rg
+45 534.59 4 20 re
+f
+
+
+BT
+0.08 0.18 0.36 rg
+/F2 10 Tf
+56 538.59 Td
+(Personalizzazione Avanzata della Palette MSX) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 522.59 Td
+(Se si desidera modificare la tonalita' esatta con cui un dato codice colore Spectrum viene riprodotto su MSX,) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 510.44000000000005 Td
+(e' possibile intervenire direttamente sulla tabella di traduzione hardware in inc/vdp.asm, etichetta) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 498.2900000000001 Td
+(SpectrumToMSXColorTable \(offset 90-125\):) Tj
+ET
+
+0.12 0.14 0.18 rg
+0.25 0.28 0.35 RG
+1 w
+45 386.1400000000001 505 96 re
+B
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 471.1400000000001 Td
+(; inc/vdp.asm: Tabella di conversione Spectrum \(0..15\) -> MSX SCREEN 2 \(0..15\)) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 460.6400000000001 Td
+(SpectrumToMSXColorTable:) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 450.1400000000001 Td
+(    ; Normal Colors \(Bright = 0, Indici 0..7\):) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 439.6400000000001 Td
+(    db MSX_BLACK, MSX_DARK_BLUE, MSX_MEDIUM_RED, MSX_MAGENTA) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 429.1400000000001 Td
+(    db MSX_MEDIUM_GREEN, MSX_CYAN, MSX_DARK_YELLOW, MSX_GRAY) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 418.6400000000001 Td
+(    ; Bright Colors \(Bright = 1, Indici 8..15\):) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 408.1400000000001 Td
+(    db MSX_BLACK, MSX_LIGHT_BLUE, MSX_LIGHT_RED, MSX_MAGENTA) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 397.6400000000001 Td
+(    db MSX_LIGHT_GREEN, MSX_CYAN, MSX_LIGHT_YELLOW, MSX_WHITE) Tj
+ET
+
+0.93 0.95 0.98 rg
+0.8 0.85 0.92 RG
+1 w
+45 362.1400000000001 505 20 re
+B
+
+0.1 0.5 0.8 rg
+45 362.1400000000001 4 20 re
+f
+
+
+BT
+0.08 0.18 0.36 rg
+/F2 10 Tf
+56 366.1400000000001 Td
+(Procedura di Compilazione e Test) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 350.1400000000001 Td
+(Dopo aver modificato i valori nel file della caverna in rooms/<NomeCaverna>.asm, ricompilare il progetto con) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 337.9900000000001 Td
+(il cross-assembler sjasmplus:) Tj
+ET
+
+0.12 0.14 0.18 rg
+0.25 0.28 0.35 RG
+1 w
+45 246.84000000000015 505 75 re
+B
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 310.84000000000015 Td
+(# Da terminale PowerShell:) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 300.34000000000015 Td
+(& 'C:\\Users\\87003101\\Documents\\Progetti\\asm\\sjasmplus\\sjasmplus.exe' `) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 289.84000000000015 Td
+(   --inc=./inc --inc=./config --fullpath --longptr `) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 279.34000000000015 Td
+(   --sld=out/ManicMiner.sld --lst=out/ManicMiner.lst --sym=out/ManicMiner.sym src/main.asm) Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 268.84000000000015 Td
+() Tj
+ET
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 258.34000000000015 Td
+(# Oppure in VS Code: eseguire il task predefinito 'buildMSX' \(Ctrl+Shift+B\)) Tj
+ET
+
+
+BT
+0.15 0.15 0.18 rg
+/F1 9 Tf
+45 238.84000000000015 Td
+(Per testare immediatamente le modifiche, avviare l'emulatore con il task 'start openMSX' o tramite il comando:) Tj
+ET
+
+0.12 0.14 0.18 rg
+0.25 0.28 0.35 RG
+1 w
+45 200.19000000000014 505 22.5 re
+B
+
+
+BT
+0.85 0.9 0.95 rg
+/F3 7.5 Tf
+55 211.69000000000014 Td
+('C:\\Program Files\\openMSX\\openmsx.exe' -machine Sony_HB-75P -cart out\\ManicMiner.rom) Tj
+ET
+
+
+0.5 0.5 0.55 RG
+0.5 w
+45 40 m 550 40 l S
+BT
+/F1 8 Tf
+0.4 0.4 0.45 rg
+45 28 Td
+(Guida Tecnica di Sviluppo - Items, Nastri e Nasty - MSX / Z80) Tj
+505 28 Td
+(Pagina 4) Tj
+ET
+
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+8 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+9 0 obj
+<<
+/Type /Page
+/Parent 13 0 R
+/MediaBox [0 0 595.28 841.89]
+/Contents 1 0 R
+/Resources <<
+  /Font <<
+    /F1 5 0 R
+    /F2 6 0 R
+    /F3 7 0 R
+    /F4 8 0 R
+  >>
+>>
+>>
+endobj
+10 0 obj
+<<
+/Type /Page
+/Parent 13 0 R
+/MediaBox [0 0 595.28 841.89]
+/Contents 2 0 R
+/Resources <<
+  /Font <<
+    /F1 5 0 R
+    /F2 6 0 R
+    /F3 7 0 R
+    /F4 8 0 R
+  >>
+>>
+>>
+endobj
+11 0 obj
+<<
+/Type /Page
+/Parent 13 0 R
+/MediaBox [0 0 595.28 841.89]
+/Contents 3 0 R
+/Resources <<
+  /Font <<
+    /F1 5 0 R
+    /F2 6 0 R
+    /F3 7 0 R
+    /F4 8 0 R
+  >>
+>>
+>>
+endobj
+12 0 obj
+<<
+/Type /Page
+/Parent 13 0 R
+/MediaBox [0 0 595.28 841.89]
+/Contents 4 0 R
+/Resources <<
+  /Font <<
+    /F1 5 0 R
+    /F2 6 0 R
+    /F3 7 0 R
+    /F4 8 0 R
+  >>
+>>
+>>
+endobj
+13 0 obj
+<<
+/Type /Pages
+/Kids [9 0 R 10 0 R 11 0 R 12 0 R]
+/Count 4
+>>
+endobj
+14 0 obj
+<<
+/Type /Catalog
+/Pages 13 0 R
+>>
+endobj
+xref
+0 15
+0000000000 65535 f 
+0000000015 00000 n 
+0000005090 00000 n 
+0000010607 00000 n 
+0000015717 00000 n 
+0000023457 00000 n 
+0000023527 00000 n 
+0000023602 00000 n 
+0000023670 00000 n 
+0000023743 00000 n 
+0000023926 00000 n 
+0000024110 00000 n 
+0000024294 00000 n 
+0000024478 00000 n 
+0000024557 00000 n 
+trailer
+<<
+/Size 15
+/Root 14 0 R
+>>
+startxref
+24608
+%%EOF

@@ -11289,8 +11289,8 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   43++842C 08 08 08 08
   44++8430 08 08 08 08  	DEFB 8,8,8,8,8,8,8,8
   44++8434 08 08 08 08
-  45++8438 08 08 08 08  	DEFB 8,8,8,8,8,8,13,22
-  45++843C 08 08 0D 16
+  45++8438 08 08 08 08  	DEFB 8,8,8,8,8,8,77,22
+  45++843C 08 08 4D 16
   46++8440 16 08 08 08  	DEFB 22,8,8,8,8,8,8,8
   46++8444 08 08 08 08
   47++8448 08 08 08 08  	DEFB 8,8,8,8,8,8,8,8
@@ -11441,7 +11441,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  119++8651 51 35 D6 58
  119++8655 10
  120++8656              TheColdRoomNasty2:
- 121++8656 0D FF FE 5E  	DEFB 13,255,254,94,108,76,76,8,8
+ 121++8656 4D FF FE 5E  	DEFB 77,255,254,94,108,76,76,8,8
  121++865A 6C 4C 4C 08
  121++865E 08
  122++865F              TheColdRoomExtra:

@@ -42,7 +42,7 @@ TheColdRoomLayout:
 	DEFB 22,8,8,8,8,8,8,8
 	DEFB 8,8,8,8,8,8,8,8
 	DEFB 8,8,8,8,8,8,8,8
-	DEFB 8,8,8,8,8,8,13,22
+	DEFB 8,8,8,8,8,8,77,22
 	DEFB 22,8,8,8,8,8,8,8
 	DEFB 8,8,8,8,8,8,8,8
 	DEFB 8,8,8,8,8,8,8,8
@@ -118,7 +118,7 @@ TheColdRoomConveyor:
 TheColdRoomNasty1:	
 	DEFB 12,68,40,148,81,53,214,88,16
 TheColdRoomNasty2:
-	DEFB 13,255,254,94,108,76,76,8,8	
+	DEFB 77,255,254,94,108,76,76,8,8	
 TheColdRoomExtra:
 	DEFB 0,0,0,0,0,0,0,0,0
 
