@@ -1,4 +1,3 @@
-warning[backslash]: File name contains \, use / instead (\ fails on most of the supported platforms): C:\Users\87003101\Documents\Progetti\asm\MSX-MANICMINER/src/main.asm
 # file opened: src/main.asm
    1  0000              ;===========================================================================
    2  0000              ; main.asm - Manic Miner for MSX1
@@ -17,7 +16,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   15  4000
   16  4000                  ; --- MSX Cartridge Header (16 bytes) ---
   17  4000 41 42            db "AB"                     ; Cartridge ROM ID ("AB" = auto-start cartridge)
-  18  4002 91 71            dw Begin                    ; Execution entry point
+  18  4002 8D 71            dw Begin                    ; Execution entry point
   19  4004 00 00 00 00      db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0   ; Reserved
   19  4008 00 00 00 00
   19  400C 00 00 00 00
@@ -604,7 +603,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   70+ 403B C5               push bc
   71+ 403C 4F               ld   c, a
   72+ 403D 06 00            ld   b, 0
-  73+ 403F 21 02 72         ld   hl, RoomsBankTable
+  73+ 403F 21 FE 71         ld   hl, RoomsBankTable
   74+ 4042 09               add  hl, bc
   75+ 4043 7E               ld   a, (hl)                       ; A = Banco associato (1 o 2)
   76+ 4044 CD 1D 40         call Mapper_SetBankPage2
@@ -3884,7 +3883,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
 2657+ 4EB1 60               ld   h, b
 2658+ 4EB2 CD 73 42         call VDP_SetWriteAddress
 2659+ 4EB5
-2660+ 4EB5 21 51 71         ld   hl, Willy + (0 * 8)
+2660+ 4EB5 21 4D 71         ld   hl, Willy + (0 * 8)
 2661+ 4EB8 06 08            ld   b, 8
 2662+ 4EBA              .life_head_pat:
 2663+ 4EBA 7E               ld   a, (hl)
@@ -3920,7 +3919,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
 2689+ 4EDE 26 16            ld   h, 22
 2690+ 4EE0 CD 73 42         call VDP_SetWriteAddress
 2691+ 4EE3
-2692+ 4EE3 21 59 71         ld   hl, Willy + (1 * 8)
+2692+ 4EE3 21 55 71         ld   hl, Willy + (1 * 8)
 2693+ 4EE6 06 08            ld   b, 8
 2694+ 4EE8              .life_body_pat:
 2695+ 4EE8 7E               ld   a, (hl)
@@ -4259,7 +4258,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  259+ 5061 CD 30 40         call Mapper_SelectRoomBank
  260+ 5064 5F               ld   e, a
  261+ 5065 16 00            ld   d, 0
- 262+ 5067 21 DA 71         ld   hl, RoomsListTable
+ 262+ 5067 21 D6 71         ld   hl, RoomsListTable
  263+ 506A 19               add  hl, de
  264+ 506B 19               add  hl, de
  265+ 506C 5E               ld   e, (hl)
@@ -4281,7 +4280,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  281+ 508E 3E 00            ld   a, RESPAWN_SAFETY_TIME
  282+ 5090 32 44 C0         ld   (willy_safety_timer), a
  283+ 5093
- 284+ 5093 C3 38 6C         jp   LoadRoomAndRestart
+ 284+ 5093 C3 1C 6C         jp   LoadRoomAndRestart
  285+ 5096                  ENDIF
  286+ 5096
 # file closed: inc/input.asm
@@ -4573,13 +4572,13 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   16+ 51F6 FE 02            cp   2
   17+ 51F8 28 09            jr   z, .bank2
   18+ 51FA
-  19+ 51FA 21 DA 71         ld   hl, RoomsListTable
+  19+ 51FA 21 D6 71         ld   hl, RoomsListTable
   20+ 51FD 06 10            ld   b, 16
   21+ 51FF 0E 00            ld   c, 0
   22+ 5201 18 07            jr   .start_search
   23+ 5203
   24+ 5203              .bank2:
-  25+ 5203 21 FA 71         ld   hl, RoomsListTable + (16 * 2)
+  25+ 5203 21 F6 71         ld   hl, RoomsListTable + (16 * 2)
   26+ 5206 06 04            ld   b, NUM_ROOMS - 16
   27+ 5208 0E 10            ld   c, 16
   28+ 520A
@@ -7821,7 +7820,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  306+ 610F              ; InitRoomEntryPositions
  307+ 610F              ; -------------------------------------------------------------------
  308+ 610F              InitRoomEntryPositions:
- 309+ 610F 21 DA 71         ld   hl, RoomsListTable
+ 309+ 610F 21 D6 71         ld   hl, RoomsListTable
  310+ 6112 11 C3 C0         ld   de, room_entry_positions
  311+ 6115 06 14            ld   b, NUM_ROOMS
  312+ 6117 AF               xor  a                     ; A = room ID (0..NUM_ROOMS-1)
@@ -7897,11 +7896,11 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  377+ 615A FE 01            cp   1
  378+ 615C 20 06            jr   nz, .right_head
  379+ 615E
- 380+ 615E DD 21 71 71      ld   ix, Willy + (4 * 8)   ; HEAD_GRAPH_LEFT
+ 380+ 615E DD 21 6D 71      ld   ix, Willy + (4 * 8)   ; HEAD_GRAPH_LEFT
  381+ 6162 18 04            jr   .draw_head
  382+ 6164
  383+ 6164              .right_head:
- 384+ 6164 DD 21 51 71      ld   ix, Willy + (0 * 8)   ; HEAD_GRAPH_RIGHT
+ 384+ 6164 DD 21 4D 71      ld   ix, Willy + (0 * 8)   ; HEAD_GRAPH_RIGHT
  385+ 6168
  386+ 6168              .draw_head:
  387+ 6168 ED 4B 00 C0      ld   bc, (PlayerPos)
@@ -7920,7 +7919,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  398+ 617D 87             add a, a ; *8
  399+ 617E 5F               ld   e, a
  400+ 617F 16 00            ld   d, 0
- 401+ 6181 DD 21 51 71      ld   ix, Willy
+ 401+ 6181 DD 21 4D 71      ld   ix, Willy
  402+ 6185 DD 19            add  ix, de
  403+ 6187 18 11            jr   .draw_body
  404+ 6189
@@ -7933,7 +7932,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  409+ 6190 87             add a, a ; *8
  410+ 6191 5F               ld   e, a
  411+ 6192 16 00            ld   d, 0
- 412+ 6194 DD 21 51 71      ld   ix, Willy
+ 412+ 6194 DD 21 4D 71      ld   ix, Willy
  413+ 6198 DD 19            add  ix, de
  414+ 619A
  415+ 619A              .draw_body:
@@ -8972,7 +8971,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  887+ 6728 20 1A            jr   nz, .willy_right
  888+ 672A
  889+ 672A                  ; Willy a Sinistra:
- 890+ 672A 21 71 71         ld   hl, Willy + (4 * 8)       ; Testa sinistra (tile 4, offset 32)
+ 890+ 672A 21 6D 71         ld   hl, Willy + (4 * 8)       ; Testa sinistra (tile 4, offset 32)
  891+ 672D 22 62 C0         ld   (willy_head_ptr), hl
  892+ 6730 3A 06 C0         ld   a, (body_state)           ; 0, 1, 2
  893+ 6733 C6 05            add  a, 5                      ; tile 5, 6, 7
@@ -8981,14 +8980,14 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  894+ 6737 87             add a, a ; * 8
  895+ 6738 5F               ld   e, a
  896+ 6739 16 00            ld   d, 0
- 897+ 673B 21 51 71         ld   hl, Willy
+ 897+ 673B 21 4D 71         ld   hl, Willy
  898+ 673E 19               add  hl, de
  899+ 673F 22 64 C0         ld   (willy_body_ptr), hl      ; Corpo sinistro
  900+ 6742 18 18            jr   .willy_ptrs_ready
  901+ 6744
  902+ 6744              .willy_right:
  903+ 6744                  ; Willy a Destra:
- 904+ 6744 21 51 71         ld   hl, Willy + (0 * 8)       ; Testa destra (tile 0, offset 0)
+ 904+ 6744 21 4D 71         ld   hl, Willy + (0 * 8)       ; Testa destra (tile 0, offset 0)
  905+ 6747 22 62 C0         ld   (willy_head_ptr), hl
  906+ 674A 3A 06 C0         ld   a, (body_state)           ; 0, 1, 2
  907+ 674D C6 01            add  a, 1                      ; tile 1, 2, 3
@@ -8997,7 +8996,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  908+ 6751 87             add a, a ; * 8
  909+ 6752 5F               ld   e, a
  910+ 6753 16 00            ld   d, 0
- 911+ 6755 21 51 71         ld   hl, Willy
+ 911+ 6755 21 4D 71         ld   hl, Willy
  912+ 6758 19               add  hl, de
  913+ 6759 22 64 C0         ld   (willy_body_ptr), hl      ; Corpo destro
  914+ 675C
@@ -9526,1300 +9525,1315 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   15+ 6AA1 20 4F 20 56
   15+ 6AA5 20 45 20 52
   15+ 6AA9 20 20 20 20
-  16+ 6AAD 20 20 20 20  play_again_str:     db "      CONTINUE? (Y/N)       "
+  16+ 6AAD 20 20 20 20  victory_str_1:      db "      CONGRATULATIONS!      "
   16+ 6AB1 20 20 43 4F
-  16+ 6AB5 4E 54 49 4E
-  16+ 6AB9 55 45 3F 20
-  16+ 6ABD 28 59 2F 4E
-  16+ 6AC1 29 20 20 20
+  16+ 6AB5 4E 47 52 41
+  16+ 6AB9 54 55 4C 41
+  16+ 6ABD 54 49 4F 4E
+  16+ 6AC1 53 21 20 20
   16+ 6AC5 20 20 20 20
-  17+ 6AC9 20 20 20 20  victory_str_1:      db "      CONGRATULATIONS!      "
-  17+ 6ACD 20 20 43 4F
-  17+ 6AD1 4E 47 52 41
-  17+ 6AD5 54 55 4C 41
-  17+ 6AD9 54 49 4F 4E
-  17+ 6ADD 53 21 20 20
-  17+ 6AE1 20 20 20 20
-  18+ 6AE5 57 49 4C 4C  victory_str_2:      db "WILLY HAS ESCAPED THE MINES!"
-  18+ 6AE9 59 20 48 41
-  18+ 6AED 53 20 45 53
-  18+ 6AF1 43 41 50 45
-  18+ 6AF5 44 20 54 48
-  18+ 6AF9 45 20 4D 49
-  18+ 6AFD 4E 45 53 21
-  19+ 6B01 20 20 20 20  victory_str_3:      db "      YOU HAVE WON!         "
-  19+ 6B05 20 20 59 4F
-  19+ 6B09 55 20 48 41
-  19+ 6B0D 56 45 20 57
-  19+ 6B11 4F 4E 21 20
-  19+ 6B15 20 20 20 20
-  19+ 6B19 20 20 20 20
-  20+ 6B1D
-  21+ 6B1D              ;---------------------------------------------------------------------------
-  22+ 6B1D              ; ShowTitleScreen
-  23+ 6B1D              ; Schermata del titolo per MSX1
-  24+ 6B1D              ;---------------------------------------------------------------------------
-  25+ 6B1D              ShowTitleScreen:
-  26+ 6B1D CD 89 42         call VDP_ClearScreenBlack
-  27+ 6B20
-  28+ 6B20                  ; Bordo a nero
-  29+ 6B20 AF               xor  a
-  30+ 6B21 CD A7 42         call VDP_SetBorderColor
-  31+ 6B24
-  32+ 6B24                  ; Stampa banner titolo
-  33+ 6B24 21 9E 69         ld   hl, title_str_1
-  34+ 6B27 06 01            ld   b, 1
-  35+ 6B29 0E 06            ld   c, 6
-  36+ 6B2B 1E 14            ld   e, 20
-  37+ 6B2D 16 B1            ld   d, $B1                ; Giallo MSX
-  38+ 6B2F CD 09 45         call VDP_PrintString
-  39+ 6B32
-  40+ 6B32 21 B2 69         ld   hl, title_str_2
-  41+ 6B35 06 03            ld   b, 3
-  42+ 6B37 0E 02            ld   c, 2
-  43+ 6B39 1E 1B            ld   e, 27
-  44+ 6B3B 16 71            ld   d, $71                ; Cyan MSX
-  45+ 6B3D CD 09 45         call VDP_PrintString
-  46+ 6B40
-  47+ 6B40 21 CD 69         ld   hl, title_str_sep
-  48+ 6B43 06 04            ld   b, 4
-  49+ 6B45 0E 02            ld   c, 2
-  50+ 6B47 1E 1C            ld   e, 28
-  51+ 6B49 16 51            ld   d, $51                ; Blu MSX
-  52+ 6B4B CD 09 45         call VDP_PrintString
-  53+ 6B4E
-  54+ 6B4E                  ; Disegna Willy al centro (X=104, Y=56)
-  55+ 6B4E 01 68 38         ld   bc, $3868             ; B = Y = 56, C = X = 104
-  56+ 6B51 DD 21 51 71      ld   ix, Willy + (0 * 8)
-  57+ 6B55 CD B1 47         call Gfx_DrawPixelSprite8x8
-  58+ 6B58 01 68 40         ld   bc, $4068             ; B = Y = 64, C = X = 104
-  59+ 6B5B DD 21 59 71      ld   ix, Willy + (1 * 8)
-  60+ 6B5F CD B1 47         call Gfx_DrawPixelSprite8x8
-  61+ 6B62
-  62+ 6B62                  ; Disegna un guardiano o item a fianco (X=136, Y=56)
-  63+ 6B62 01 88 38         ld   bc, $3888
-  64+ 6B65 DD 21 71 71      ld   ix, Willy + (4 * 8)   ; Willy facing left
-  65+ 6B69 CD B1 47         call Gfx_DrawPixelSprite8x8
-  66+ 6B6C 01 88 40         ld   bc, $4088
-  67+ 6B6F DD 21 79 71      ld   ix, Willy + (5 * 8)
-  68+ 6B73 CD B1 47         call Gfx_DrawPixelSprite8x8
-  69+ 6B76
-  70+ 6B76                  ; Testi informativi
-  71+ 6B76 21 E9 69         ld   hl, title_str_goal
-  72+ 6B79 06 0A            ld   b, 10
-  73+ 6B7B 0E 02            ld   c, 2
-  74+ 6B7D 1E 1C            ld   e, 28
-  75+ 6B7F 16 31            ld   d, $31                ; Verde MSX
-  76+ 6B81 CD 09 45         call VDP_PrintString
-  77+ 6B84
-  78+ 6B84 21 05 6A         ld   hl, title_str_start
-  79+ 6B87 06 0C            ld   b, 12
-  80+ 6B89 0E 02            ld   c, 2
-  81+ 6B8B 1E 1C            ld   e, 28
-  82+ 6B8D 16 B1            ld   d, $B1                ; Giallo MSX
-  83+ 6B8F CD 09 45         call VDP_PrintString
-  84+ 6B92
-  85+ 6B92 21 CD 69         ld   hl, title_str_sep
-  86+ 6B95 06 0E            ld   b, 14
-  87+ 6B97 0E 02            ld   c, 2
-  88+ 6B99 1E 1C            ld   e, 28
-  89+ 6B9B 16 51            ld   d, $51
-  90+ 6B9D CD 09 45         call VDP_PrintString
-  91+ 6BA0
-  92+ 6BA0 21 21 6A         ld   hl, title_str_ctrl_hdr
-  93+ 6BA3 06 0F            ld   b, 15
-  94+ 6BA5 0E 02            ld   c, 2
-  95+ 6BA7 1E 1C            ld   e, 28
-  96+ 6BA9 16 F1            ld   d, $F1                ; Bianco MSX
-  97+ 6BAB CD 09 45         call VDP_PrintString
-  98+ 6BAE
-  99+ 6BAE 21 3D 6A         ld   hl, title_str_ctrl_1
- 100+ 6BB1 06 10            ld   b, 16
- 101+ 6BB3 0E 02            ld   c, 2
- 102+ 6BB5 1E 1C            ld   e, 28
- 103+ 6BB7 16 B1            ld   d, $B1
- 104+ 6BB9 CD 09 45         call VDP_PrintString
- 105+ 6BBC
- 106+ 6BBC 21 59 6A         ld   hl, title_str_ctrl_2
- 107+ 6BBF 06 11            ld   b, 17
- 108+ 6BC1 0E 02            ld   c, 2
- 109+ 6BC3 1E 1C            ld   e, 28
- 110+ 6BC5 16 B1            ld   d, $B1
- 111+ 6BC7 CD 09 45         call VDP_PrintString
- 112+ 6BCA
- 113+ 6BCA 21 CD 69         ld   hl, title_str_sep
- 114+ 6BCD 06 13            ld   b, 19
- 115+ 6BCF 0E 02            ld   c, 2
- 116+ 6BD1 1E 1C            ld   e, 28
- 117+ 6BD3 16 51            ld   d, $51
- 118+ 6BD5 CD 09 45         call VDP_PrintString
- 119+ 6BD8
- 120+ 6BD8 21 75 6A         ld   hl, title_str_credit
- 121+ 6BDB 06 15            ld   b, 21
- 122+ 6BDD 0E 02            ld   c, 2
- 123+ 6BDF 1E 1C            ld   e, 28
- 124+ 6BE1 16 71            ld   d, $71
- 125+ 6BE3 CD 09 45         call VDP_PrintString
- 126+ 6BE6
- 127+ 6BE6                  ; Attende rilascio ENTER (Row 7, bit 7 = 0)
- 128+ 6BE6              .wait_enter_rel:
- 129+ 6BE6 76               halt
- 130+ 6BE7 3E 07            ld   a, 7
- 131+ 6BE9 CD 41 01         call SNSMAT
- 132+ 6BEC CB 7F            bit  7, a
- 133+ 6BEE 28 F6            jr   z, .wait_enter_rel
- 134+ 6BF0
- 135+ 6BF0                  ; Loop con animazione ciclica colori per "PRESS ENTER TO START"
- 136+ 6BF0 0E 00            ld   c, 0
- 137+ 6BF2              .title_loop:
- 138+ 6BF2 76               halt
- 139+ 6BF3 0C               inc  c
- 140+ 6BF4 79               ld   a, c
- 141+ 6BF5 CB 3F            srl  a
- 141+ 6BF7 CB 3F          srl  a
- 141+ 6BF9 CB 3F          srl  a
- 142+ 6BFB E6 07            and  7
- 143+ 6BFD C6 08            add  a, 8                  ; Bright colors
- 144+ 6BFF 5F               ld   e, a
- 145+ 6C00 16 00            ld   d, 0
- 146+ 6C02 21 F0 42         ld   hl, SpectrumToMSXColorTable
- 147+ 6C05 19               add  hl, de
- 148+ 6C06 7E               ld   a, (hl)
- 149+ 6C07 07               rlca
- 149+ 6C08 07             rlca
- 149+ 6C09 07             rlca
- 149+ 6C0A 07             rlca
- 150+ 6C0B F6 01            or   MSX_BLACK             ; Ink su Paper Nero
- 151+ 6C0D 57               ld   d, a
- 152+ 6C0E
- 153+ 6C0E                  ; Ridisegna la stringa col nuovo colore
- 154+ 6C0E C5               push bc
- 155+ 6C0F 21 05 6A         ld   hl, title_str_start
- 156+ 6C12 06 0C            ld   b, 12
- 157+ 6C14 0E 02            ld   c, 2
- 158+ 6C16 1E 1C            ld   e, 28
- 159+ 6C18 CD 09 45         call VDP_PrintString
- 160+ 6C1B C1               pop  bc
- 161+ 6C1C
- 162+ 6C1C                  ; Controlla se ENTER è premuto (Row 7, Bit 7 = 0)
- 163+ 6C1C 3E 07            ld   a, 7
- 164+ 6C1E CD 41 01         call SNSMAT
- 165+ 6C21 CB 7F            bit  7, a
- 166+ 6C23 20 CD            jr   nz, .title_loop
- 167+ 6C25
- 168+ 6C25                  ; Attende rilascio ENTER
- 169+ 6C25              .wait_enter_after:
- 170+ 6C25 76               halt
- 171+ 6C26 3E 07            ld   a, 7
- 172+ 6C28 CD 41 01         call SNSMAT
- 173+ 6C2B CB 7F            bit  7, a
- 174+ 6C2D 28 F6            jr   z, .wait_enter_after
- 175+ 6C2F
- 176+ 6C2F                  ; Pulisci schermo e avvia gioco
- 177+ 6C2F CD 89 42         call VDP_ClearScreenBlack
- 178+ 6C32 CD EA 70         call ResetFullGameState
- 179+ 6C35 C3 38 6C         jp   LoadRoomAndRestart
- 180+ 6C38
- 181+ 6C38              ;---------------------------------------------------------------------------
- 182+ 6C38              ; LoadRoomAndRestart
- 183+ 6C38              ; Carica la stanza corrente e riavvia il loop
- 184+ 6C38              ;---------------------------------------------------------------------------
- 185+ 6C38              LoadRoomAndRestart:
- 186+ 6C38 31 00 F3         ld   sp, STACK_POINTER
- 187+ 6C3B
- 188+ 6C3B 3A 28 C0         ld   a, (current_room)
- 189+ 6C3E CD 30 40         call Mapper_SelectRoomBank
- 190+ 6C41
- 191+ 6C41                  ; Sincronizza room_ptr con RoomsListTable
- 192+ 6C41 5F               ld   e, a
- 193+ 6C42 16 00            ld   d, 0
- 194+ 6C44 21 DA 71         ld   hl, RoomsListTable
- 195+ 6C47 19               add  hl, de
- 196+ 6C48 19               add  hl, de
- 197+ 6C49 5E               ld   e, (hl)
- 198+ 6C4A 23               inc  hl
- 199+ 6C4B 56               ld   d, (hl)
- 200+ 6C4C ED 53 33 C0      ld   (room_ptr), de
- 201+ 6C50
- 202+ 6C50 CD A2 5D         call Phys_LoadRoomSettings
- 203+ 6C53
- 204+ 6C53                  ; Azzera la griglia dei pavimenti sgretolabili
- 205+ 6C53 21 43 C7         ld   hl, crumbling_grid
- 206+ 6C56 11 44 C7         ld   de, crumbling_grid + 1
- 207+ 6C59 36 00            ld   (hl), 0
- 208+ 6C5B 01 FF 01         ld   bc, 511
- 209+ 6C5E ED B0            ldir
- 210+ 6C60 AF               xor  a
- 211+ 6C61 32 4A C0         ld   (crumbling_active_count), a
- 212+ 6C64 32 4B C0         ld   (crumbling_anim_timer), a
- 213+ 6C67 32 54 C0         ld   (portal_anim_timer), a
- 214+ 6C6A 32 55 C0         ld   (portal_anim_frame), a
- 215+ 6C6D
- 216+ 6C6D CD 9E 43         call VDP_DrawRoom
- 217+ 6C70 CD F0 4D         call Gfx_DrawConveyorsAndRamps
- 218+ 6C73 CD C6 50         call Gfx_PrintRoomName
- 219+ 6C76 CD 5D 4B         call Gfx_InitAirBar
- 220+ 6C79 CD 27 52         call Items_ResetCurrentRoomItems
- 221+ 6C7C CD 3B 52         call Items_DrawRoom
- 222+ 6C7F CD 3B 62         call Enemy_LoadRoom
- 223+ 6C82 CD DD 64         call Enemy_RenderRoom
- 224+ 6C85
- 225+ 6C85 3A 39 C0         ld   a, (transition_active)
- 226+ 6C88 B7               or   a
- 227+ 6C89 20 05            jr   nz, .skip_player_pos
- 228+ 6C8B CD 93 60         call LoadPositionPlayeinRoom
- 229+ 6C8E 18 04            jr   .after_player_pos
- 230+ 6C90              .skip_player_pos:
- 231+ 6C90 AF               xor  a
- 232+ 6C91 32 39 C0         ld   (transition_active), a
- 233+ 6C94              .after_player_pos:
- 234+ 6C94
- 235+ 6C94                  ; Colore bordo hardware dalla stanza
- 236+ 6C94 2A 33 C0         ld   hl, (room_ptr)
- 237+ 6C97 11 73 02         ld   de, OFFSET_BORDER_COLOR
- 238+ 6C9A 19               add  hl, de
- 239+ 6C9B 7E               ld   a, (hl)
- 240+ 6C9C E6 07            and  7
- 241+ 6C9E 32 0C C0         ld   (room_border_color), a
- 242+ 6CA1 CD A7 42         call VDP_SetBorderColor
- 243+ 6CA4
- 244+ 6CA4 3E FF            ld   a, $FF
- 245+ 6CA6 32 3F C0         ld   (player_drawn_pos+1), a
- 246+ 6CA9 CD 52 61         call Gfx_PrintPlayer
- 247+ 6CAC
- 248+ 6CAC              Main_loop:
- 249+ 6CAC              .sync_loop:
- 250+ 6CAC 2A 23 C0         ld   hl, (counter)
- 251+ 6CAF ED 5B 26 C0      ld   de, (last_frame_counter)
- 252+ 6CB3 B7               or   a
- 253+ 6CB4 ED 52            sbc  hl, de
- 254+ 6CB6 7D               ld   a, l
- 255+ 6CB7 FE 03            cp   GAME_SPEED_DELAY
- 256+ 6CB9 30 03            jr   nc, .sync_done
- 257+ 6CBB 76               halt
- 258+ 6CBC 18 EE            jr   .sync_loop
- 259+ 6CBE
- 260+ 6CBE              .sync_done:
- 261+ 6CBE 2A 23 C0         ld   hl, (counter)
- 262+ 6CC1 22 26 C0         ld   (last_frame_counter), hl
- 263+ 6CC4
- 264+ 6CC4
- 265+ 6CC4                  ; Invulnerabilità post-morte
- 266+ 6CC4 3A 44 C0         ld   a, (willy_safety_timer)
- 267+ 6CC7 B7               or   a
- 268+ 6CC8 28 04            jr   z, .no_safety_dec
- 269+ 6CCA 3D               dec  a
- 270+ 6CCB 32 44 C0         ld   (willy_safety_timer), a
- 271+ 6CCE              .no_safety_dec:
- 272+ 6CCE
- 273+ 6CCE                  ; 1. Salva posizioni vecchie del giocatore
- 274+ 6CCE ED 4B 00 C0      ld   bc, (PlayerPos)
- 275+ 6CD2 ED 43 02 C0      ld   (PlayerPosOld), bc
- 276+ 6CD6
- 277+ 6CD6                  ; 2. FASE DI INPUT E MOVIMENTO (calcola le nuove posizioni per il frame corrente)
- 278+ 6CD6 CD 36 4F         call Input_CheckCtrl
- 279+ 6CD9 CD 4E 5F         call MovePlayer
- 280+ 6CDC CD C5 55         call Phys_ApplyGravity
- 281+ 6CDF                  IF ENABLE_FALL_DEATH != 0
- 282+ 6CDF DA 25 6D         jp   c, willy_dies
- 283+ 6CE2                  ENDIF
- 284+ 6CE2
- 285+ 6CE2 CD 53 65         call Enemy_Update
- 286+ 6CE5 CD B7 53         call Items_CheckCollision
- 287+ 6CE8 CD E3 54         call Items_Animate
- 288+ 6CEB CD B4 68         call Kong_CheckSwitches
- 289+ 6CEE
- 290+ 6CEE                  ; 3. FASE DI AGGIORNAMENTO GRAFICA A VIDEO
- 291+ 6CEE                  ; Cancella e disegna prima i guardiani
- 292+ 6CEE CD 1A 64         call Enemy_EraseRoom
- 293+ 6CF1 CD 8B 64         call Enemy_DrawRoom
- 294+ 6CF4
- 295+ 6CF4                  ; Cancella e disegna Willy in sequenza immediata (evita che Willy rimanga
- 296+ 6CF4                  ; assente da VRAM durante l'aggiornamento dei nemici, eliminando il flickering)
- 297+ 6CF4 CD AB 61         call Gfx_ErasePlayer
- 298+ 6CF7 CD FC 61         call Gfx_DrawPlayer
- 299+ 6CFA CD 3C 4E         call Gfx_AnimateConveyor
- 300+ 6CFD CD 74 4D         call Gfx_AnimatePortal
- 301+ 6D00
- 302+ 6D00                  ; 6. Consumo aria
- 303+ 6D00 CD 29 5F         call Phys_UpdateAir
- 304+ 6D03 DA 25 6D         jp   c, willy_dies
- 305+ 6D06
- 306+ 6D06                  ; 7. Audio
- 307+ 6D06                  IF ENABLE_EFFECTS != 0
- 308+ 6D06 CD D0 40         call Audio_UpdateJumpSound
- 309+ 6D09 CD 29 42         call Audio_UpdateCollectSound
- 310+ 6D0C                  ENDIF
- 311+ 6D0C
- 312+ 6D0C                  IF ENABLE_MUSIC != 0
- 313+ 6D0C CD 31 41         call Audio_UpdateMusic
- 314+ 6D0F                  ENDIF
- 315+ 6D0F
- 316+ 6D0F                  ; 8. Vite
- 317+ 6D0F                  IF ENABLE_ANIMATE_LIVES != 0
- 318+ 6D0F ~                call Gfx_PrintWillyLives
- 319+ 6D0F                  ENDIF
- 320+ 6D0F
- 321+ 6D0F                  ; 9. Controllo portale
- 322+ 6D0F CD 57 70         call CheckPortalTransition
- 323+ 6D12 DA 8F 70         jp   c, TriggerPortalTransition
- 324+ 6D15
- 325+ 6D15                  ; 10. Collisione Nasty
- 326+ 6D15                  IF ENABLE_NASTY_COLLISION_DEATH != 0
- 327+ 6D15 CD 46 5E         call Phys_CheckNastyCollision
- 328+ 6D18 38 0B            jr   c, willy_dies
- 329+ 6D1A                  ENDIF
- 330+ 6D1A
- 331+ 6D1A                  ; 11. Collisione Guardiani (sulle posizioni effettivamente a schermo)
- 332+ 6D1A CD 17 67         call CheckCollision
- 333+ 6D1D 38 03            jr   c, .guardian_collision_found
- 334+ 6D1F C3 AC 6C         jp   Main_loop
- 335+ 6D22
- 336+ 6D22              .guardian_collision_found:
- 337+ 6D22                  IF ENABLE_GUARDIAN_COLLISION_DEATH != 0
- 338+ 6D22 C3 25 6D         jp   willy_dies
- 339+ 6D25                  ELSE
- 340+ 6D25 ~                jp   Main_loop
- 341+ 6D25                  ENDIF
- 342+ 6D25
- 343+ 6D25              ;---------------------------------------------------------------------------
- 344+ 6D25              ; willy_dies
- 345+ 6D25              ; Sequenza di morte di Willy
- 346+ 6D25              ;---------------------------------------------------------------------------
- 347+ 6D25              willy_dies:
- 348+ 6D25 21 0D C0         ld   hl, willy_lives
- 349+ 6D28 7E               ld   a, (hl)
- 350+ 6D29 B7               or   a
- 351+ 6D2A 28 05            jr   z, .check_game_over
- 352+ 6D2C 35               dec  (hl)
- 353+ 6D2D 28 02            jr   z, .check_game_over
- 354+ 6D2F 18 03            jr   .normal_respawn
- 355+ 6D31
- 356+ 6D31              .check_game_over:
- 357+ 6D31                  IF ENABLE_GAME_OVER_RESTART != 0
- 358+ 6D31 C3 7F 6D         jp   TriggerGameOver
- 359+ 6D34                  ELSE
- 360+ 6D34 ~                ld   a, 1
- 361+ 6D34 ~                ld   (willy_lives), a
- 362+ 6D34 ~                jr   .normal_respawn
- 363+ 6D34                  ENDIF
- 364+ 6D34
- 365+ 6D34              .normal_respawn:
- 366+ 6D34 CD 27 52         call Items_ResetCurrentRoomItems
- 367+ 6D37
- 368+ 6D37                  ; Breve pausa d'impatto a schermo (~0.24s a 50Hz) per visualizzare il contatto
- 369+ 6D37 06 0C            ld   b, 12
- 370+ 6D39              .death_impact_pause:
- 371+ 6D39 76               halt
- 372+ 6D3A 10 FD            djnz .death_impact_pause
- 373+ 6D3C
- 374+ 6D3C CD 89 42         call VDP_ClearScreenBlack
- 375+ 6D3F
- 376+ 6D3F 06 0F            ld   b, 15
- 377+ 6D41              .death_pause:
- 378+ 6D41 76               halt
- 379+ 6D42 10 FD            djnz .death_pause
- 380+ 6D44
- 381+ 6D44                  ; Reimposta la fisica di Willy
- 382+ 6D44 AF               xor  a
- 383+ 6D45 32 0E C0         ld   (velocity_y), a
- 384+ 6D48 32 10 C0         ld   (jump_pressed), a
- 385+ 6D4B 32 12 C0         ld   (coyote_timer), a
- 386+ 6D4E 32 15 C0         ld   (jump_frame), a
- 387+ 6D51 32 14 C0         ld   (jump_dir), a
- 388+ 6D54 32 16 C0         ld   (jump_apex_pause_timer), a
- 389+ 6D57 32 06 C0         ld   (body_state), a
- 390+ 6D5A 32 41 C0         ld   (player_old_body), a
- 391+ 6D5D 32 40 C0         ld   (player_old_dir), a
- 392+ 6D60 32 0B C0         ld   (sprite_shift), a
- 393+ 6D63 32 09 C0         ld   (collision_active), a
- 394+ 6D66 32 45 C0         ld   (willy_needs_redraw), a
- 395+ 6D69 32 17 C0         ld   (current_input_dir), a
- 396+ 6D6C 32 2D C0         ld   (conveyor_caught), a
- 397+ 6D6F 32 39 C0         ld   (transition_active), a
- 398+ 6D72 3E 01            ld   a, 1
- 399+ 6D74 32 0F C0         ld   (on_ground), a
- 400+ 6D77
- 401+ 6D77 3E 00            ld   a, RESPAWN_SAFETY_TIME
- 402+ 6D79 32 44 C0         ld   (willy_safety_timer), a
- 403+ 6D7C
- 404+ 6D7C C3 38 6C         jp   LoadRoomAndRestart
- 405+ 6D7F
- 406+ 6D7F              ;---------------------------------------------------------------------------
- 407+ 6D7F              ; TriggerGameOver
- 408+ 6D7F              ; Schermata di Game Over fedele alla versione originale ZX Spectrum:
- 409+ 6D7F              ; - Mantiene intatto l'HUD nella parte inferiore (righe 16..23)
- 410+ 6D7F              ; - Pulisce l'area di gioco (righe 0..15)
- 411+ 6D7F              ; - Disegna Willy in piedi sul piedistallo (Plinth) al centro dello schermo
- 412+ 6D7F              ; - Il Piede gigante (Monty Python boot) scende dall'alto a 50Hz lasciando
- 413+ 6D7F              ;   il gambale continuo (trouser leg) disegnato dietro di sé
- 414+ 6D7F              ; - Tono sonoro PSG a frequenza crescente durante la discesa
- 415+ 6D7F              ; - Flash ritmico a 4 colori del Paper dello sfondo
- 416+ 6D7F              ; - Impatto sonoro (crunch noise) quando il piede schiaccia Willy sul piedistallo
- 417+ 6D7F              ; - Stampa "GAME" a sinistra e "OVER" a destra del gambale a riga 6
- 418+ 6D7F              ; - Animazione ad arcobaleno scintillante (glistening) sul testo "GAME OVER"
- 419+ 6D7F              ; - Ritorno al Title Screen
- 420+ 6D7F              ;---------------------------------------------------------------------------
- 421+ 6D7F              TriggerGameOver:
- 422+ 6D7F CD A8 54         call Score_CheckAndUpdateHighScore
- 423+ 6D82
- 424+ 6D82                  ; 1. Silenzia Canale B (musica) e Canale C (effetti) del PSG
- 425+ 6D82 3E 09            ld   a, 9
- 426+ 6D84 1E 00            ld   e, 0
- 427+ 6D86 CD 93 00         call WRTPSG
- 428+ 6D89 3E 0A            ld   a, 10
- 429+ 6D8B 1E 00            ld   e, 0
- 430+ 6D8D CD 93 00         call WRTPSG
- 431+ 6D90
- 432+ 6D90                  ; Imposta Mixer PSG: Canale A abilitato a tono, disabilita rumore ($B8 = %10111000)
- 433+ 6D90 3E 07            ld   a, 7
- 434+ 6D92 1E B8            ld   e, %10111000
- 435+ 6D94 CD 93 00         call WRTPSG
- 436+ 6D97
- 437+ 6D97                  ; Attiva flag di game over
- 438+ 6D97 3E 01            ld   a, 1
- 439+ 6D99 32 49 C0         ld   (game_over_active), a
- 440+ 6D9C
- 441+ 6D9C                  ; Bordo a nero
- 442+ 6D9C AF               xor  a
- 443+ 6D9D CD A7 42         call VDP_SetBorderColor
- 444+ 6DA0
- 445+ 6DA0                  ; 2. Pulisci solo l'area di gioco superiore (righe 0..15, $1000 = 4096 byte)
- 446+ 6DA0                  ;    preservando l'HUD delle stanze e il punteggio nelle righe 16..23
- 447+ 6DA0 21 00 00         ld   hl, VRAM_PGT
- 448+ 6DA3 01 00 10         ld   bc, $1000
- 449+ 6DA6 AF               xor  a
- 450+ 6DA7 CD 56 00         call FILVRM
- 451+ 6DAA
- 452+ 6DAA 21 00 20         ld   hl, VRAM_PCT
- 453+ 6DAD 01 00 10         ld   bc, $1000
- 454+ 6DB0 3E F1            ld   a, $F1                ; Bianco su sfondo Nero
- 455+ 6DB2 CD 56 00         call FILVRM
- 456+ 6DB5
- 457+ 6DB5                  ; 3. Disegna il Piedistallo (Plinth) alle righe 14 e 15 (colonne 15 e 16)
- 458+ 6DB5 CD BF 6E         call GameOver_DrawPlinth
- 459+ 6DB8
- 460+ 6DB8                  ; 4. Disegna Willy sul piedistallo (Row 12 e 13, X=124, Y=96)
- 461+ 6DB8 01 7C 60         ld   bc, $607C             ; B = Y = 96, C = X = 124
- 462+ 6DBB DD 21 51 71      ld   ix, Willy + (0 * 8)   ; Testa
- 463+ 6DBF CD B1 47         call Gfx_DrawPixelSprite8x8
- 464+ 6DC2 01 7C 68         ld   bc, $687C             ; B = Y = 104, C = X = 124
- 465+ 6DC5 DD 21 59 71      ld   ix, Willy + (1 * 8)   ; Corpo (frame 0)
- 466+ 6DC9 CD B1 47         call Gfx_DrawPixelSprite8x8
- 467+ 6DCC
- 468+ 6DCC                  ; Pausa breve iniziale (~0.4s) prima della discesa del Piede
- 469+ 6DCC 06 14            ld   b, 20
- 470+ 6DCE              .go_init_pause:
- 471+ 6DCE 76               halt
- 472+ 6DCF 10 FD            djnz .go_init_pause
- 473+ 6DD1
- 474+ 6DD1                  ; 5. Discesa del Piede (50 passi, da Y=0 a Y=98 a passi di 2 pixel)
- 475+ 6DD1 0E 00            ld   c, 0                  ; C = step (0..49)
- 476+ 6DD3              .boot_descent_loop:
- 477+ 6DD3 C5               push bc
- 478+ 6DD4
- 479+ 6DD4                  ; Calcola Y = C * 2
- 480+ 6DD4 79               ld   a, c
- 481+ 6DD5 87               add  a, a
- 482+ 6DD6 47               ld   b, a                  ; B = curr_y (0..98)
- 483+ 6DD7
- 484+ 6DD7                  ; Aggiorna variabile di distanza per compatibilità
- 485+ 6DD7 79               ld   a, c
- 486+ 6DD8 87               add  a, a
- 486+ 6DD9 87             add a, a       ; step * 4
- 487+ 6DDA 32 59 C0         ld   (game_over_distance), a
- 488+ 6DDD
- 489+ 6DDD                  ; Disegna lo sprite del Piede a quota B (senza cancellare sopra)
- 490+ 6DDD CD 01 6F         call GameOver_DrawBoot
- 491+ 6DE0
- 492+ 6DE0                  ; Suono PSG: tono a pitch crescente sul Canale A
- 493+ 6DE0                  ; Periodo = 1000 - step * 16 (da 1000 giù a ~216)
- 494+ 6DE0 79               ld   a, c
- 495+ 6DE1 6F               ld   l, a
- 496+ 6DE2 26 00            ld   h, 0
- 497+ 6DE4 29               add  hl, hl
- 497+ 6DE5 29             add hl, hl
- 497+ 6DE6 29             add hl, hl
- 497+ 6DE7 29             add hl, hl ; HL = step * 16
- 498+ 6DE8 EB               ex   de, hl
- 499+ 6DE9 21 E8 03         ld   hl, 1000
- 500+ 6DEC B7               or   a
- 501+ 6DED ED 52            sbc  hl, de                ; HL = 1000 - step * 16
- 502+ 6DEF 3E 00            ld   a, 0
- 503+ 6DF1 5D               ld   e, l
- 504+ 6DF2 CD 93 00         call WRTPSG
- 505+ 6DF5 3E 01            ld   a, 1
- 506+ 6DF7 5C               ld   e, h
- 507+ 6DF8 CD 93 00         call WRTPSG
- 508+ 6DFB 3E 08            ld   a, 8
- 509+ 6DFD 1E 0D            ld   e, 13                 ; Volume Canale A
- 510+ 6DFF CD 93 00         call WRTPSG
- 511+ 6E02
- 512+ 6E02                  ; Flash ciclico dei colori dello sfondo (righe 0..15)
- 513+ 6E02 79               ld   a, c
- 514+ 6E03 E6 03            and  3
- 515+ 6E05 5F               ld   e, a
- 516+ 6E06 16 00            ld   d, 0
- 517+ 6E08 21 AE 6F         ld   hl, GameOver_PaperColors
- 518+ 6E0B 19               add  hl, de
- 519+ 6E0C 7E               ld   a, (hl)               ; Colore MSX ($F1, $F4, $F8, $FD)
- 520+ 6E0D 21 00 20         ld   hl, VRAM_PCT
- 521+ 6E10 01 00 10         ld   bc, $1000
- 522+ 6E13 CD 56 00         call FILVRM
- 523+ 6E16
- 524+ 6E16                  ; Attendi VBlank a 50Hz
- 525+ 6E16 76               halt
- 526+ 6E17
- 527+ 6E17 C1               pop  bc
- 528+ 6E18 0C               inc  c
- 529+ 6E19 79               ld   a, c
- 530+ 6E1A FE 32            cp   50                    ; 50 passi completati?
- 531+ 6E1C 38 B5            jr   c, .boot_descent_loop
- 532+ 6E1E
- 533+ 6E1E                  ; 6. Impatto dello schiacciamento (Crunch / Squash sound con flash)
- 534+ 6E1E CD 4A 6F         call GameOver_PlaySquashSound
- 535+ 6E21
- 536+ 6E21                  ; Pausa post-schiacciamento (~0.3s)
- 537+ 6E21 06 0F            ld   b, 15
- 538+ 6E23              .post_squash_pause:
- 539+ 6E23 76               halt
- 540+ 6E24 10 FD            djnz .post_squash_pause
- 541+ 6E26
- 542+ 6E26                  ; 7. Stampa "GAME" a sinistra e "OVER" a destra del gambale a riga 6
- 543+ 6E26 21 96 6F         ld   hl, game_over_game_str
- 544+ 6E29 06 06            ld   b, 6
- 545+ 6E2B 0E 0A            ld   c, 10
- 546+ 6E2D 1E 04            ld   e, 4
- 547+ 6E2F 16 F1            ld   d, $F1
- 548+ 6E31 CD 09 45         call VDP_PrintString
- 549+ 6E34
- 550+ 6E34 21 9A 6F         ld   hl, game_over_over_str
- 551+ 6E37 06 06            ld   b, 6
- 552+ 6E39 0E 12            ld   c, 18
- 553+ 6E3B 1E 04            ld   e, 4
- 554+ 6E3D 16 F1            ld   d, $F1
- 555+ 6E3F CD 09 45         call VDP_PrintString
- 556+ 6E42
- 557+ 6E42                  ; 8. Effetto luccichio arcobaleno (glistening) sulle lettere di "GAME OVER"
- 558+ 6E42 1E 78            ld   e, 120                ; 120 frame (~2.4s)
- 559+ 6E44 16 00            ld   d, 0                  ; Contatore animazione colori
- 560+ 6E46              .glisten_frame:
- 561+ 6E46 D5               push de
- 562+ 6E47
- 563+ 6E47                  ; Per ciascuna delle 8 lettere (k = 0..7)
- 564+ 6E47 06 00            ld   b, 0                  ; B = indice lettera
- 565+ 6E49              .letter_col_loop:
- 566+ 6E49 C5               push bc
- 567+ 6E4A D5               push de
- 568+ 6E4B
- 569+ 6E4B                  ; Leggi colonna per la lettera B
- 570+ 6E4B 58               ld   e, b
- 571+ 6E4C 16 00            ld   d, 0
- 572+ 6E4E 21 9E 6F         ld   hl, GameOver_TextCols
- 573+ 6E51 19               add  hl, de
- 574+ 6E52 4E               ld   c, (hl)               ; C = Colonna
- 575+ 6E53
- 576+ 6E53                  ; Indice colore = (D_counter + B_letter) & 7
- 577+ 6E53 D1               pop  de                    ; Ripristina D = counter
- 578+ 6E54 D5               push de
- 579+ 6E55 7A               ld   a, d
- 580+ 6E56 80               add  a, b
- 581+ 6E57 E6 07            and  7
- 582+ 6E59 6F               ld   l, a
- 583+ 6E5A 26 00            ld   h, 0
- 584+ 6E5C 11 A6 6F         ld   de, GameOver_RainbowColors
- 585+ 6E5F 19               add  hl, de
- 586+ 6E60 56               ld   d, (hl)               ; D = Colore MSX
- 587+ 6E61
- 588+ 6E61 CD A4 6E         call GameOver_SetCellColorR6
- 589+ 6E64
- 590+ 6E64 D1               pop  de
- 591+ 6E65 C1               pop  bc
- 592+ 6E66 04               inc  b
- 593+ 6E67 78               ld   a, b
- 594+ 6E68 FE 08            cp   8
- 595+ 6E6A 38 DD            jr   c, .letter_col_loop
- 596+ 6E6C
- 597+ 6E6C 76               halt
- 598+ 6E6D
- 599+ 6E6D                  ; Possibilità di uscire premendo ENTER (Row 7, Bit 7) o SPAZIO (Row 8, Bit 0)
- 600+ 6E6D 3E 07            ld   a, 7
- 601+ 6E6F CD 41 01         call SNSMAT
- 602+ 6E72 CB 7F            bit  7, a
- 603+ 6E74 28 10            jr   z, .glisten_skip
- 604+ 6E76 3E 08            ld   a, 8
- 605+ 6E78 CD 41 01         call SNSMAT
- 606+ 6E7B CB 47            bit  0, a
- 607+ 6E7D 28 07            jr   z, .glisten_skip
- 608+ 6E7F
- 609+ 6E7F D1               pop  de
- 610+ 6E80 14               inc  d
- 611+ 6E81 1D               dec  e
- 612+ 6E82 20 C2            jr   nz, .glisten_frame
- 613+ 6E84 18 01            jr   .glisten_done
- 614+ 6E86
- 615+ 6E86              .glisten_skip:
- 616+ 6E86 D1               pop  de
- 617+ 6E87              .glisten_done:
- 618+ 6E87
- 619+ 6E87                  ; 9. Silenzia PSG e reset stato audio
- 620+ 6E87 CD 9F 40         call Audio_Init
- 621+ 6E8A
- 622+ 6E8A                  ; 10. Disattiva flag Game Over
- 623+ 6E8A AF               xor  a
- 624+ 6E8B 32 49 C0         ld   (game_over_active), a
- 625+ 6E8E
- 626+ 6E8E                  ; 11. Attendi rilascio tasti prima di tornare al titolo
- 627+ 6E8E              .wait_go_keys_release:
- 628+ 6E8E 76               halt
- 629+ 6E8F 3E 07            ld   a, 7
- 630+ 6E91 CD 41 01         call SNSMAT
- 631+ 6E94 CB 7F            bit  7, a
- 632+ 6E96 28 F6            jr   z, .wait_go_keys_release
- 633+ 6E98 3E 08            ld   a, 8
- 634+ 6E9A CD 41 01         call SNSMAT
- 635+ 6E9D CB 47            bit  0, a
- 636+ 6E9F 28 ED            jr   z, .wait_go_keys_release
- 637+ 6EA1
- 638+ 6EA1 C3 1D 6B         jp   ShowTitleScreen
- 639+ 6EA4
- 640+ 6EA4              ; --- Routine di supporto per Game Over ---
- 641+ 6EA4
- 642+ 6EA4              ; Scrive 8 byte di colore nella riga 6 per la colonna C
- 643+ 6EA4              GameOver_SetCellColorR6:
- 644+ 6EA4 C5               push bc
- 645+ 6EA5 D5               push de
- 646+ 6EA6 E5               push hl
- 647+ 6EA7 79               ld   a, c
- 648+ 6EA8 07               rlca
- 648+ 6EA9 07             rlca
- 648+ 6EAA 07             rlca         ; * 8: a = (c & 31) << 3
- 649+ 6EAB E6 F8            and  $F8
- 650+ 6EAD 6F               ld   l, a
- 651+ 6EAE 26 26            ld   h, $26                ; PCT riga 6 base = $2600
- 652+ 6EB0 CD 73 42         call VDP_SetWriteAddress
- 653+ 6EB3 0E 98            ld   c, VDP_DATA
- 654+ 6EB5 06 08            ld   b, 8
- 655+ 6EB7              .gcc_loop:
- 656+ 6EB7 ED 51            out  (c), d
- 657+ 6EB9 10 FC            djnz .gcc_loop
- 658+ 6EBB E1               pop  hl
- 659+ 6EBC D1               pop  de
- 660+ 6EBD C1               pop  bc
- 661+ 6EBE C9               ret
- 662+ 6EBF
- 663+ 6EBF              ; Disegna il Piedistallo (Plinth 16x16) su VRAM PGT alle righe 14 e 15 (colonne 15 e 16)
- 664+ 6EBF              GameOver_DrawPlinth:
- 665+ 6EBF E5               push hl
- 666+ 6EC0 D5               push de
- 667+ 6EC1 C5               push bc
- 668+ 6EC2
- 669+ 6EC2 21 78 0E         ld   hl, $0E78             ; Row 14, Col 15 PGT
- 670+ 6EC5 CD 73 42         call VDP_SetWriteAddress
- 671+ 6EC8 21 B2 6F         ld   hl, Plinth_R14_C15
- 672+ 6ECB CD F6 6E         call .w8_bytes
- 673+ 6ECE
- 674+ 6ECE 21 80 0E         ld   hl, $0E80             ; Row 14, Col 16 PGT
- 675+ 6ED1 CD 73 42         call VDP_SetWriteAddress
- 676+ 6ED4 21 BA 6F         ld   hl, Plinth_R14_C16
- 677+ 6ED7 CD F6 6E         call .w8_bytes
- 678+ 6EDA
- 679+ 6EDA 21 78 0F         ld   hl, $0F78             ; Row 15, Col 15 PGT
- 680+ 6EDD CD 73 42         call VDP_SetWriteAddress
- 681+ 6EE0 21 C2 6F         ld   hl, Plinth_R15_C15
- 682+ 6EE3 CD F6 6E         call .w8_bytes
- 683+ 6EE6
- 684+ 6EE6 21 80 0F         ld   hl, $0F80             ; Row 15, Col 16 PGT
- 685+ 6EE9 CD 73 42         call VDP_SetWriteAddress
- 686+ 6EEC 21 CA 6F         ld   hl, Plinth_R15_C16
- 687+ 6EEF CD F6 6E         call .w8_bytes
- 688+ 6EF2
- 689+ 6EF2 C1               pop  bc
- 690+ 6EF3 D1               pop  de
- 691+ 6EF4 E1               pop  hl
- 692+ 6EF5 C9               ret
- 693+ 6EF6
- 694+ 6EF6              .w8_bytes:
- 695+ 6EF6 0E 98            ld   c, VDP_DATA
- 696+ 6EF8 06 08            ld   b, 8
- 697+ 6EFA              .w8_lp:
- 698+ 6EFA 7E               ld   a, (hl)
- 699+ 6EFB ED 79            out  (c), a
- 700+ 6EFD 23               inc  hl
- 701+ 6EFE 10 FA            djnz .w8_lp
- 702+ 6F00 C9               ret
- 703+ 6F01
- 704+ 6F01              ; Disegna le 16 scanline del Piede a partire da scanline B = curr_y
- 705+ 6F01              GameOver_DrawBoot:
- 706+ 6F01 C5               push bc
- 707+ 6F02 D5               push de
- 708+ 6F03 E5               push hl
- 709+ 6F04 DD E5            push ix
- 710+ 6F06
- 711+ 6F06 DD 21 D2 6F      ld   ix, Boot_Graphic
- 712+ 6F0A 0E 10            ld   c, 16                 ; 16 scanline dello sprite Piede
- 713+ 6F0C              .boot_scan_loop:
- 714+ 6F0C 78               ld   a, b                  ; A = scanline_y
- 715+ 6F0D DD 56 00         ld   d, (ix+0)             ; D = byte colonna 15
- 716+ 6F10 DD 5E 01         ld   e, (ix+1)             ; E = byte colonna 16
- 717+ 6F13 CD 24 6F         call GameOver_DrawBootLine
- 718+ 6F16 DD 23            inc  ix
- 719+ 6F18 DD 23            inc  ix
- 720+ 6F1A 04               inc  b                     ; scanline_y++
- 721+ 6F1B 0D               dec  c
- 722+ 6F1C 20 EE            jr   nz, .boot_scan_loop
- 723+ 6F1E
- 724+ 6F1E DD E1            pop  ix
- 725+ 6F20 E1               pop  hl
- 726+ 6F21 D1               pop  de
- 727+ 6F22 C1               pop  bc
- 728+ 6F23 C9               ret
- 729+ 6F24
- 730+ 6F24              ; Scrive i due byte di una riga del Piede a scanline A (D su Col 15, E su Col 16)
- 731+ 6F24              GameOver_DrawBootLine:
- 732+ 6F24 F5               push af
- 733+ 6F25 C5               push bc
- 734+ 6F26 D5               push de
- 735+ 6F27 E5               push hl
- 736+ 6F28
- 737+ 6F28 47               ld   b, a                  ; B = scanline_y
- 738+ 6F29 0F               rrca
- 738+ 6F2A 0F             rrca
- 738+ 6F2B 0F             rrca
- 739+ 6F2C E6 0F            and  $0F                   ; Row (0..15)
- 740+ 6F2E 67               ld   h, a
- 741+ 6F2F
- 742+ 6F2F 78               ld   a, b
- 743+ 6F30 E6 07            and  7                     ; Scanline nella cella (0..7)
- 744+ 6F32 C6 78            add  a, 120                ; 15 * 8 = 120
- 745+ 6F34 6F               ld   l, a                  ; HL = Row * 256 + 120 + Scanline
- 746+ 6F35 CD 73 42         call VDP_SetWriteAddress
- 747+ 6F38 7A               ld   a, d
- 748+ 6F39 D3 98            out  (VDP_DATA), a         ; Col 15
- 749+ 6F3B
- 750+ 6F3B 7D               ld   a, l
- 751+ 6F3C C6 08            add  a, 8                  ; 16 * 8 + Scanline = 128 + Scanline
- 752+ 6F3E 6F               ld   l, a
- 753+ 6F3F CD 73 42         call VDP_SetWriteAddress
- 754+ 6F42 7B               ld   a, e
- 755+ 6F43 D3 98            out  (VDP_DATA), a         ; Col 16
- 756+ 6F45
- 757+ 6F45 E1               pop  hl
- 758+ 6F46 D1               pop  de
- 759+ 6F47 C1               pop  bc
- 760+ 6F48 F1               pop  af
- 761+ 6F49 C9               ret
- 762+ 6F4A
- 763+ 6F4A              ; Effetto sonoro d'impatto schiacciamento (Noise PSG su Canale A + Flash video)
- 764+ 6F4A              GameOver_PlaySquashSound:
- 765+ 6F4A                  ; Mixer: Abilita rumore su Canale A, disabilita tono (%10110110)
- 766+ 6F4A 3E 07            ld   a, 7
- 767+ 6F4C 1E B6            ld   e, %10110110
- 768+ 6F4E CD 93 00         call WRTPSG
- 769+ 6F51
- 770+ 6F51                  ; Periodo rumore: 22 (suono di impatto profondo)
- 771+ 6F51 3E 06            ld   a, 6
- 772+ 6F53 1E 16            ld   e, 22
- 773+ 6F55 CD 93 00         call WRTPSG
- 774+ 6F58
- 775+ 6F58                  ; Volume Canale A = 15 (massimo)
- 776+ 6F58 3E 08            ld   a, 8
- 777+ 6F5A 1E 0F            ld   e, 15
- 778+ 6F5C CD 93 00         call WRTPSG
- 779+ 6F5F
- 780+ 6F5F                  ; Flash a video per impatto visivo (Rosso/Bianco)
- 781+ 6F5F 21 00 20         ld   hl, VRAM_PCT
- 782+ 6F62 01 00 10         ld   bc, $1000
- 783+ 6F65 3E 9F            ld   a, $9F
- 784+ 6F67 CD 56 00         call FILVRM
- 785+ 6F6A
- 786+ 6F6A                  ; Mantieni impatto per 8 frame
- 787+ 6F6A 06 08            ld   b, 8
- 788+ 6F6C              .squash_hold:
- 789+ 6F6C 76               halt
- 790+ 6F6D 10 FD            djnz .squash_hold
- 791+ 6F6F
- 792+ 6F6F                  ; Ripristina sfondo nero ($F1)
- 793+ 6F6F 21 00 20         ld   hl, VRAM_PCT
- 794+ 6F72 01 00 10         ld   bc, $1000
- 795+ 6F75 3E F1            ld   a, $F1
- 796+ 6F77 CD 56 00         call FILVRM
- 797+ 6F7A
- 798+ 6F7A                  ; Decadimento volume rumore
- 799+ 6F7A 06 0C            ld   b, 12
- 800+ 6F7C              .decay_loop:
- 801+ 6F7C C5               push bc
- 802+ 6F7D 3E 08            ld   a, 8
- 803+ 6F7F 58               ld   e, b
- 804+ 6F80 CD 93 00         call WRTPSG
- 805+ 6F83 76               halt
- 806+ 6F84 C1               pop  bc
- 807+ 6F85 10 F5            djnz .decay_loop
- 808+ 6F87
- 809+ 6F87                  ; Muta Canale A e ripristina mixer
- 810+ 6F87 3E 08            ld   a, 8
- 811+ 6F89 1E 00            ld   e, 0
- 812+ 6F8B CD 93 00         call WRTPSG
- 813+ 6F8E 3E 07            ld   a, 7
- 814+ 6F90 1E B8            ld   e, %10111000
- 815+ 6F92 CD 93 00         call WRTPSG
- 816+ 6F95 C9               ret
- 817+ 6F96
- 818+ 6F96              ; --- Tabelle Dati Grafici e Colori Game Over ---
- 819+ 6F96
- 820+ 6F96              game_over_game_str:
- 821+ 6F96 47 41 4D 45      db "GAME"
- 822+ 6F9A
- 823+ 6F9A              game_over_over_str:
- 824+ 6F9A 4F 56 45 52      db "OVER"
- 825+ 6F9E
- 826+ 6F9E              GameOver_TextCols:
- 827+ 6F9E 0A 0B 0C 0D      db 10, 11, 12, 13, 18, 19, 20, 21
- 827+ 6FA2 12 13 14 15
- 828+ 6FA6
- 829+ 6FA6              GameOver_RainbowColors:
- 830+ 6FA6 B1               db $B1  ; Giallo brillante
- 831+ 6FA7 71               db $71  ; Ciano brillante
- 832+ 6FA8 31               db $31  ; Verde brillante
- 833+ 6FA9 D1               db $D1  ; Magenta brillante
- 834+ 6FAA 91               db $91  ; Rosso brillante
- 835+ 6FAB 51               db $51  ; Blu chiaro
- 836+ 6FAC F1               db $F1  ; Bianco
- 837+ 6FAD A1               db $A1  ; Giallo scuro
- 838+ 6FAE
- 839+ 6FAE              GameOver_PaperColors:
- 840+ 6FAE F1               db $F1  ; Bianco su Nero
- 841+ 6FAF F4               db $F4  ; Bianco su Blu scuro
- 842+ 6FB0 F8               db $F8  ; Bianco su Rosso medio
- 843+ 6FB1 FD               db $FD  ; Bianco su Magenta
- 844+ 6FB2
- 845+ 6FB2              ; Dati grafici del Piedistallo (Plinth, 16x16, decompresso per le 4 celle)
- 846+ 6FB2              Plinth_R14_C15:
- 847+ 6FB2 FF 72 8A AA      db $FF, $72, $8A, $AA, $4A, $12, $22, $2A
- 847+ 6FB6 4A 12 22 2A
- 848+ 6FBA              Plinth_R14_C16:
- 849+ 6FBA FF 4E 51 55      db $FF, $4E, $51, $55, $52, $48, $44, $54
- 849+ 6FBE 52 48 44 54
- 850+ 6FC2              Plinth_R15_C15:
- 851+ 6FC2 2A 2A 2A 2A      db $2A, $2A, $2A, $2A, $2A, $2A, $2A, $2A
- 851+ 6FC6 2A 2A 2A 2A
- 852+ 6FCA              Plinth_R15_C16:
- 853+ 6FCA 54 54 54 54      db $54, $54, $54, $54, $54, $54, $54, $54
- 853+ 6FCE 54 54 54 54
- 854+ 6FD2
- 855+ 6FD2              ; Dati grafici del Piede gigante (Monty Python boot, 16x16, 32 byte - da routine originale 47840)
- 856+ 6FD2              Boot_Graphic:
- 857+ 6FD2 2A C0 35 40      db $2A, $C0, $35, $40, $3F, $C0, $09, $00
- 857+ 6FD6 3F C0 09 00
- 858+ 6FDA 09 00 1F 80      db $09, $00, $1F, $80, $10, $80, $10, $80
- 858+ 6FDE 10 80 10 80
- 859+ 6FE2 11 80 22 40      db $11, $80, $22, $40, $20, $B8, $59, $24
- 859+ 6FE6 20 B8 59 24
- 860+ 6FEA 44 42 44 02      db $44, $42, $44, $02, $44, $02, $FF, $FF
- 860+ 6FEE 44 02 FF FF
- 861+ 6FF2
- 862+ 6FF2              ;---------------------------------------------------------------------------
- 863+ 6FF2              ; TriggerVictory
- 864+ 6FF2              ; Schermata di Vittoria
- 865+ 6FF2              ;---------------------------------------------------------------------------
- 866+ 6FF2              TriggerVictory:
- 867+ 6FF2 CD A8 54         call Score_CheckAndUpdateHighScore
- 868+ 6FF5 CD 89 42         call VDP_ClearScreenBlack
- 869+ 6FF8
- 870+ 6FF8 21 C9 6A         ld   hl, victory_str_1
- 871+ 6FFB 06 06            ld   b, 6
- 872+ 6FFD 0E 02            ld   c, 2
- 873+ 6FFF 1E 1C            ld   e, 28
- 874+ 7001 16 B1            ld   d, $B1                ; Giallo brillante
- 875+ 7003 CD 09 45         call VDP_PrintString
- 876+ 7006
- 877+ 7006 21 E5 6A         ld   hl, victory_str_2
- 878+ 7009 06 08            ld   b, 8
- 879+ 700B 0E 02            ld   c, 2
- 880+ 700D 1E 1C            ld   e, 28
- 881+ 700F 16 71            ld   d, $71                ; Cyan brillante
- 882+ 7011 CD 09 45         call VDP_PrintString
- 883+ 7014
- 884+ 7014 21 01 6B         ld   hl, victory_str_3
- 885+ 7017 06 0A            ld   b, 10
- 886+ 7019 0E 02            ld   c, 2
- 887+ 701B 1E 1C            ld   e, 28
- 888+ 701D 16 31            ld   d, $31                ; Verde brillante
- 889+ 701F CD 09 45         call VDP_PrintString
- 890+ 7022
- 891+ 7022 21 AD 6A         ld   hl, play_again_str
- 892+ 7025 06 0E            ld   b, 14
- 893+ 7027 0E 02            ld   c, 2
- 894+ 7029 1E 1C            ld   e, 28
- 895+ 702B 16 F1            ld   d, $F1                ; Bianco
- 896+ 702D CD 09 45         call VDP_PrintString
- 897+ 7030
- 898+ 7030              .wait_choice:
- 899+ 7030 76               halt
- 900+ 7031                  ; Controlla Y: Row 5, Bit 6 = 0
- 901+ 7031 3E 05            ld   a, 5
- 902+ 7033 CD 41 01         call SNSMAT
- 903+ 7036 CB 77            bit  6, a
- 904+ 7038 28 14            jr   z, .play_again
- 905+ 703A
- 906+ 703A                  ; Controlla N: Row 4, Bit 3 = 0
- 907+ 703A 3E 04            ld   a, 4
- 908+ 703C CD 41 01         call SNSMAT
- 909+ 703F CB 5F            bit  3, a
- 910+ 7041 28 11            jr   z, .quit_title
- 911+ 7043
- 912+ 7043                  ; Controlla ENTER: Row 7, Bit 7 = 0
- 913+ 7043 3E 07            ld   a, 7
- 914+ 7045 CD 41 01         call SNSMAT
- 915+ 7048 CB 7F            bit  7, a
- 916+ 704A 28 02            jr   z, .play_again
- 917+ 704C
- 918+ 704C 18 E2            jr   .wait_choice
- 919+ 704E
- 920+ 704E              .play_again:
- 921+ 704E CD EA 70         call ResetFullGameState
- 922+ 7051 C3 38 6C         jp   LoadRoomAndRestart
- 923+ 7054
- 924+ 7054              .quit_title:
- 925+ 7054 C3 1D 6B         jp   ShowTitleScreen
- 926+ 7057
- 927+ 7057              ;---------------------------------------------------------------------------
- 928+ 7057              ; CheckPortalTransition
- 929+ 7057              ; Controlla se Willy collide con il portale dopo aver raccolto tutti gli item
- 930+ 7057              ; Output: Carry Set se transizione attiva
- 931+ 7057              ;---------------------------------------------------------------------------
- 932+ 7057              CheckPortalTransition:
- 933+ 7057 C5               push bc
- 934+ 7058 D5               push de
- 935+ 7059 E5               push hl
- 936+ 705A
- 937+ 705A CD D9 54         call CheckAllItemsCollected
- 938+ 705D 30 2B            jr   nc, .no_portal
- 939+ 705F
- 940+ 705F                  ; PortalX in E, PortalY in D
- 941+ 705F 3A 58 C0         ld   a, (portal_col)
- 942+ 7062 87               add  a, a
- 942+ 7063 87             add a, a
- 942+ 7064 87             add a, a
- 943+ 7065 5F               ld   e, a
- 944+ 7066
- 945+ 7066 3A 57 C0         ld   a, (portal_row)
- 946+ 7069 87               add  a, a
- 946+ 706A 87             add a, a
- 946+ 706B 87             add a, a
- 947+ 706C 57               ld   d, a
- 948+ 706D
- 949+ 706D ED 4B 00 C0      ld   bc, (PlayerPos)       ; C = WillyX, B = WillyY
- 950+ 7071
- 951+ 7071                  ; |WillyX - PortalX| < 12
- 952+ 7071 7B               ld   a, e
- 953+ 7072 91               sub  c
- 954+ 7073 30 02            jr   nc, .x_diff
- 955+ 7075 ED 44            neg
- 956+ 7077              .x_diff:
- 957+ 7077 FE 0C            cp   12
- 958+ 7079 30 0F            jr   nc, .no_portal
- 959+ 707B
- 960+ 707B                  ; |WillyY - PortalY| < 14
- 961+ 707B 7A               ld   a, d
- 962+ 707C 90               sub  b
- 963+ 707D 30 02            jr   nc, .y_diff
- 964+ 707F ED 44            neg
- 965+ 7081              .y_diff:
- 966+ 7081 FE 0E            cp   14
- 967+ 7083 30 05            jr   nc, .no_portal
- 968+ 7085
- 969+ 7085 E1               pop  hl
- 970+ 7086 D1               pop  de
- 971+ 7087 C1               pop  bc
- 972+ 7088 37               scf
- 973+ 7089 C9               ret
- 974+ 708A
- 975+ 708A              .no_portal:
- 976+ 708A E1               pop  hl
- 977+ 708B D1               pop  de
- 978+ 708C C1               pop  bc
- 979+ 708D B7               or   a
- 980+ 708E C9               ret
- 981+ 708F
- 982+ 708F              ;---------------------------------------------------------------------------
- 983+ 708F              ; TriggerPortalTransition
- 984+ 708F              ; Avanzamento alla stanza successiva
- 985+ 708F              ;---------------------------------------------------------------------------
- 986+ 708F              TriggerPortalTransition:
- 987+ 708F CD C7 70         call Air_DepleteCountdown
- 988+ 7092
- 989+ 7092 3A 28 C0         ld   a, (current_room)
- 990+ 7095 3C               inc  a
- 991+ 7096 FE 14            cp   NUM_ROOMS
- 992+ 7098 30 2A            jr   nc, .all_done
- 993+ 709A
- 994+ 709A 32 28 C0         ld   (current_room), a
- 995+ 709D CD 30 40         call Mapper_SelectRoomBank
- 996+ 70A0
- 997+ 70A0 5F               ld   e, a
- 998+ 70A1 16 00            ld   d, 0
- 999+ 70A3 21 DA 71         ld   hl, RoomsListTable
-1000+ 70A6 19               add  hl, de
-1001+ 70A7 19               add  hl, de
-1002+ 70A8 5E               ld   e, (hl)
-1003+ 70A9 23               inc  hl
-1004+ 70AA 56               ld   d, (hl)
-1005+ 70AB ED 53 33 C0      ld   (room_ptr), de
-1006+ 70AF
-1007+ 70AF AF               xor  a
-1008+ 70B0 32 39 C0         ld   (transition_active), a
-1009+ 70B3 32 0E C0         ld   (velocity_y), a
-1010+ 70B6 32 53 C0         ld   (game_objective_completed), a
-1011+ 70B9 3E 01            ld   a, 1
-1012+ 70BB 32 0F C0         ld   (on_ground), a
-1013+ 70BE
-1014+ 70BE CD 89 42         call VDP_ClearScreenBlack
-1015+ 70C1 C3 38 6C         jp   LoadRoomAndRestart
-1016+ 70C4
-1017+ 70C4              .all_done:
-1018+ 70C4                  IF ENABLE_VICTORY_SCREEN != 0
-1019+ 70C4 C3 F2 6F         jp   TriggerVictory
-1020+ 70C7                  ELSE
-1021+ 70C7 ~                xor  a
-1022+ 70C7 ~                ld   (current_room), a
-1023+ 70C7 ~                call Mapper_SelectRoomBank
-1024+ 70C7 ~                ld   de, (RoomsListTable)
-1025+ 70C7 ~                ld   (room_ptr), de
-1026+ 70C7 ~                xor  a
-1027+ 70C7 ~                ld   (transition_active), a
-1028+ 70C7 ~                ld   (velocity_y), a
-1029+ 70C7 ~                ld   (game_objective_completed), a
-1030+ 70C7 ~                ld   a, 1
-1031+ 70C7 ~                ld   (on_ground), a
-1032+ 70C7 ~                call VDP_ClearScreenBlack
-1033+ 70C7 ~                jp   LoadRoomAndRestart
-1034+ 70C7                  ENDIF
-1035+ 70C7
-1036+ 70C7              ;---------------------------------------------------------------------------
-1037+ 70C7              ; Air_DepleteCountdown
-1038+ 70C7              ; Svuota l'aria residua convertendola in punteggio
-1039+ 70C7              ;---------------------------------------------------------------------------
-1040+ 70C7              Air_DepleteCountdown:
-1041+ 70C7 F5               push af
-1042+ 70C8 C5               push bc
-1043+ 70C9 D5               push de
-1044+ 70CA E5               push hl
-1045+ 70CB
-1046+ 70CB              .cd_loop:
-1047+ 70CB 3A 5F C0         ld   a, (air_pixels)
-1048+ 70CE B7               or   a
-1049+ 70CF 28 14            jr   z, .cd_done
-1050+ 70D1
-1051+ 70D1 3D               dec  a
-1052+ 70D2 32 5F C0         ld   (air_pixels), a
-1053+ 70D5
-1054+ 70D5 CD 09 4C         call Gfx_UpdateAirBar
-1055+ 70D8 CD 4F 54         call Score_Add1Point
-1056+ 70DB
-1057+ 70DB                  ; Beep audio PSG
-1058+ 70DB CD 0A 42         call Audio_PlayCollectSound
-1059+ 70DE
-1060+ 70DE                  ; Breve pausa
-1061+ 70DE 06 02            ld   b, 2
-1062+ 70E0              .pause:
-1063+ 70E0 76               halt
-1064+ 70E1 10 FD            djnz .pause
-1065+ 70E3
-1066+ 70E3 18 E6            jr   .cd_loop
-1067+ 70E5
-1068+ 70E5              .cd_done:
-1069+ 70E5 E1               pop  hl
-1070+ 70E6 D1               pop  de
-1071+ 70E7 C1               pop  bc
-1072+ 70E8 F1               pop  af
-1073+ 70E9 C9               ret
-1074+ 70EA
-1075+ 70EA              ;---------------------------------------------------------------------------
-1076+ 70EA              ; ResetFullGameState
-1077+ 70EA              ; Ripristina tutti i dati per una nuova partita
-1078+ 70EA              ;---------------------------------------------------------------------------
-1079+ 70EA              ResetFullGameState:
-1080+ 70EA CD 89 42         call VDP_ClearScreenBlack
-1081+ 70ED
-1082+ 70ED 3E 07            ld   a, INITIAL_LIVES
-1083+ 70EF 32 0D C0         ld   (willy_lives), a
-1084+ 70F2
-1085+ 70F2 AF               xor  a
-1086+ 70F3 32 0A C0         ld   (items_collected), a
-1087+ 70F6 32 06 C0         ld   (body_state), a
-1088+ 70F9 32 1A C0         ld   (w_warp_state), a
-1089+ 70FC 32 1D C0         ld   (w_key_prev), a
-1090+ 70FF 32 1E C0         ld   (enter_key_prev), a
-1091+ 7102 32 0E C0         ld   (velocity_y), a
-1092+ 7105 32 10 C0         ld   (jump_pressed), a
-1093+ 7108 32 12 C0         ld   (coyote_timer), a
-1094+ 710B 32 15 C0         ld   (jump_frame), a
-1095+ 710E 32 14 C0         ld   (jump_dir), a
-1096+ 7111 32 39 C0         ld   (transition_active), a
-1097+ 7114 32 44 C0         ld   (willy_safety_timer), a
-1098+ 7117 3E FF            ld   a, $FF
-1099+ 7119 32 1F C0         ld   (digit_key_prev), a
-1100+ 711C 3E 01            ld   a, 1
-1101+ 711E 32 18 C0         ld   (q_prev), a
-1102+ 7121 32 19 C0         ld   (a_prev), a
-1103+ 7124 32 0F C0         ld   (on_ground), a
-1104+ 7127 3E 02            ld   a, WILLY_WALK_SPEED
-1105+ 7129 32 37 C0         ld   (player_speed), a
-1106+ 712C 3E 03            ld   a, DEFAULT_AIR_SPEED_PRESET
-1107+ 712E 32 38 C0         ld   (player_air_speed), a
-1108+ 7131
-1109+ 7131                  IF ENABLE_MUSIC != 0
-1110+ 7131 AF               xor  a
-1111+ 7132 32 5C C0         ld   (Audio_music_note_idx), a
-1112+ 7135 3E 01            ld   a, 1
-1113+ 7137 32 5D C0         ld   (Audio_music_frame_counter), a
-1114+ 713A                  ENDIF
-1115+ 713A
-1116+ 713A CD 9A 54         call Score_ResetGameScore
-1117+ 713D CD 27 52         call ResetItemsTable
-1118+ 7140 CD 0F 61         call InitRoomEntryPositions
-1119+ 7143
-1120+ 7143 AF               xor  a
-1121+ 7144 32 28 C0         ld   (current_room), a
-1122+ 7147 CD 30 40         call Mapper_SelectRoomBank
-1123+ 714A 21 00 80         ld   hl, CentralCavernLayout
-1124+ 714D 22 33 C0         ld   (room_ptr), hl
-1125+ 7150 C9               ret
-1126+ 7151
+  17+ 6AC9 57 49 4C 4C  victory_str_2:      db "WILLY HAS ESCAPED THE MINES!"
+  17+ 6ACD 59 20 48 41
+  17+ 6AD1 53 20 45 53
+  17+ 6AD5 43 41 50 45
+  17+ 6AD9 44 20 54 48
+  17+ 6ADD 45 20 4D 49
+  17+ 6AE1 4E 45 53 21
+  18+ 6AE5 20 20 20 20  victory_str_3:      db "      YOU HAVE WON!         "
+  18+ 6AE9 20 20 59 4F
+  18+ 6AED 55 20 48 41
+  18+ 6AF1 56 45 20 57
+  18+ 6AF5 4F 4E 21 20
+  18+ 6AF9 20 20 20 20
+  18+ 6AFD 20 20 20 20
+  19+ 6B01
+  20+ 6B01              ;---------------------------------------------------------------------------
+  21+ 6B01              ; ShowTitleScreen
+  22+ 6B01              ; Schermata del titolo per MSX1
+  23+ 6B01              ;---------------------------------------------------------------------------
+  24+ 6B01              ShowTitleScreen:
+  25+ 6B01 CD 89 42         call VDP_ClearScreenBlack
+  26+ 6B04
+  27+ 6B04                  ; Bordo a nero
+  28+ 6B04 AF               xor  a
+  29+ 6B05 CD A7 42         call VDP_SetBorderColor
+  30+ 6B08
+  31+ 6B08                  ; Stampa banner titolo
+  32+ 6B08 21 9E 69         ld   hl, title_str_1
+  33+ 6B0B 06 01            ld   b, 1
+  34+ 6B0D 0E 06            ld   c, 6
+  35+ 6B0F 1E 14            ld   e, 20
+  36+ 6B11 16 B1            ld   d, $B1                ; Giallo MSX
+  37+ 6B13 CD 09 45         call VDP_PrintString
+  38+ 6B16
+  39+ 6B16 21 B2 69         ld   hl, title_str_2
+  40+ 6B19 06 03            ld   b, 3
+  41+ 6B1B 0E 02            ld   c, 2
+  42+ 6B1D 1E 1B            ld   e, 27
+  43+ 6B1F 16 71            ld   d, $71                ; Cyan MSX
+  44+ 6B21 CD 09 45         call VDP_PrintString
+  45+ 6B24
+  46+ 6B24 21 CD 69         ld   hl, title_str_sep
+  47+ 6B27 06 04            ld   b, 4
+  48+ 6B29 0E 02            ld   c, 2
+  49+ 6B2B 1E 1C            ld   e, 28
+  50+ 6B2D 16 51            ld   d, $51                ; Blu MSX
+  51+ 6B2F CD 09 45         call VDP_PrintString
+  52+ 6B32
+  53+ 6B32                  ; Disegna Willy al centro (X=104, Y=56)
+  54+ 6B32 01 68 38         ld   bc, $3868             ; B = Y = 56, C = X = 104
+  55+ 6B35 DD 21 4D 71      ld   ix, Willy + (0 * 8)
+  56+ 6B39 CD B1 47         call Gfx_DrawPixelSprite8x8
+  57+ 6B3C 01 68 40         ld   bc, $4068             ; B = Y = 64, C = X = 104
+  58+ 6B3F DD 21 55 71      ld   ix, Willy + (1 * 8)
+  59+ 6B43 CD B1 47         call Gfx_DrawPixelSprite8x8
+  60+ 6B46
+  61+ 6B46                  ; Disegna un guardiano o item a fianco (X=136, Y=56)
+  62+ 6B46 01 88 38         ld   bc, $3888
+  63+ 6B49 DD 21 6D 71      ld   ix, Willy + (4 * 8)   ; Willy facing left
+  64+ 6B4D CD B1 47         call Gfx_DrawPixelSprite8x8
+  65+ 6B50 01 88 40         ld   bc, $4088
+  66+ 6B53 DD 21 75 71      ld   ix, Willy + (5 * 8)
+  67+ 6B57 CD B1 47         call Gfx_DrawPixelSprite8x8
+  68+ 6B5A
+  69+ 6B5A                  ; Testi informativi
+  70+ 6B5A 21 E9 69         ld   hl, title_str_goal
+  71+ 6B5D 06 0A            ld   b, 10
+  72+ 6B5F 0E 02            ld   c, 2
+  73+ 6B61 1E 1C            ld   e, 28
+  74+ 6B63 16 31            ld   d, $31                ; Verde MSX
+  75+ 6B65 CD 09 45         call VDP_PrintString
+  76+ 6B68
+  77+ 6B68 21 05 6A         ld   hl, title_str_start
+  78+ 6B6B 06 0C            ld   b, 12
+  79+ 6B6D 0E 02            ld   c, 2
+  80+ 6B6F 1E 1C            ld   e, 28
+  81+ 6B71 16 B1            ld   d, $B1                ; Giallo MSX
+  82+ 6B73 CD 09 45         call VDP_PrintString
+  83+ 6B76
+  84+ 6B76 21 CD 69         ld   hl, title_str_sep
+  85+ 6B79 06 0E            ld   b, 14
+  86+ 6B7B 0E 02            ld   c, 2
+  87+ 6B7D 1E 1C            ld   e, 28
+  88+ 6B7F 16 51            ld   d, $51
+  89+ 6B81 CD 09 45         call VDP_PrintString
+  90+ 6B84
+  91+ 6B84 21 21 6A         ld   hl, title_str_ctrl_hdr
+  92+ 6B87 06 0F            ld   b, 15
+  93+ 6B89 0E 02            ld   c, 2
+  94+ 6B8B 1E 1C            ld   e, 28
+  95+ 6B8D 16 F1            ld   d, $F1                ; Bianco MSX
+  96+ 6B8F CD 09 45         call VDP_PrintString
+  97+ 6B92
+  98+ 6B92 21 3D 6A         ld   hl, title_str_ctrl_1
+  99+ 6B95 06 10            ld   b, 16
+ 100+ 6B97 0E 02            ld   c, 2
+ 101+ 6B99 1E 1C            ld   e, 28
+ 102+ 6B9B 16 B1            ld   d, $B1
+ 103+ 6B9D CD 09 45         call VDP_PrintString
+ 104+ 6BA0
+ 105+ 6BA0 21 59 6A         ld   hl, title_str_ctrl_2
+ 106+ 6BA3 06 11            ld   b, 17
+ 107+ 6BA5 0E 02            ld   c, 2
+ 108+ 6BA7 1E 1C            ld   e, 28
+ 109+ 6BA9 16 B1            ld   d, $B1
+ 110+ 6BAB CD 09 45         call VDP_PrintString
+ 111+ 6BAE
+ 112+ 6BAE 21 CD 69         ld   hl, title_str_sep
+ 113+ 6BB1 06 13            ld   b, 19
+ 114+ 6BB3 0E 02            ld   c, 2
+ 115+ 6BB5 1E 1C            ld   e, 28
+ 116+ 6BB7 16 51            ld   d, $51
+ 117+ 6BB9 CD 09 45         call VDP_PrintString
+ 118+ 6BBC
+ 119+ 6BBC 21 75 6A         ld   hl, title_str_credit
+ 120+ 6BBF 06 15            ld   b, 21
+ 121+ 6BC1 0E 02            ld   c, 2
+ 122+ 6BC3 1E 1C            ld   e, 28
+ 123+ 6BC5 16 71            ld   d, $71
+ 124+ 6BC7 CD 09 45         call VDP_PrintString
+ 125+ 6BCA
+ 126+ 6BCA                  ; Attende rilascio ENTER (Row 7, bit 7 = 0)
+ 127+ 6BCA              .wait_enter_rel:
+ 128+ 6BCA 76               halt
+ 129+ 6BCB 3E 07            ld   a, 7
+ 130+ 6BCD CD 41 01         call SNSMAT
+ 131+ 6BD0 CB 7F            bit  7, a
+ 132+ 6BD2 28 F6            jr   z, .wait_enter_rel
+ 133+ 6BD4
+ 134+ 6BD4                  ; Loop con animazione ciclica colori per "PRESS ENTER TO START"
+ 135+ 6BD4 0E 00            ld   c, 0
+ 136+ 6BD6              .title_loop:
+ 137+ 6BD6 76               halt
+ 138+ 6BD7 0C               inc  c
+ 139+ 6BD8 79               ld   a, c
+ 140+ 6BD9 CB 3F            srl  a
+ 140+ 6BDB CB 3F          srl  a
+ 140+ 6BDD CB 3F          srl  a
+ 141+ 6BDF E6 07            and  7
+ 142+ 6BE1 C6 08            add  a, 8                  ; Bright colors
+ 143+ 6BE3 5F               ld   e, a
+ 144+ 6BE4 16 00            ld   d, 0
+ 145+ 6BE6 21 F0 42         ld   hl, SpectrumToMSXColorTable
+ 146+ 6BE9 19               add  hl, de
+ 147+ 6BEA 7E               ld   a, (hl)
+ 148+ 6BEB 07               rlca
+ 148+ 6BEC 07             rlca
+ 148+ 6BED 07             rlca
+ 148+ 6BEE 07             rlca
+ 149+ 6BEF F6 01            or   MSX_BLACK             ; Ink su Paper Nero
+ 150+ 6BF1 57               ld   d, a
+ 151+ 6BF2
+ 152+ 6BF2                  ; Ridisegna la stringa col nuovo colore
+ 153+ 6BF2 C5               push bc
+ 154+ 6BF3 21 05 6A         ld   hl, title_str_start
+ 155+ 6BF6 06 0C            ld   b, 12
+ 156+ 6BF8 0E 02            ld   c, 2
+ 157+ 6BFA 1E 1C            ld   e, 28
+ 158+ 6BFC CD 09 45         call VDP_PrintString
+ 159+ 6BFF C1               pop  bc
+ 160+ 6C00
+ 161+ 6C00                  ; Controlla se ENTER è premuto (Row 7, Bit 7 = 0)
+ 162+ 6C00 3E 07            ld   a, 7
+ 163+ 6C02 CD 41 01         call SNSMAT
+ 164+ 6C05 CB 7F            bit  7, a
+ 165+ 6C07 20 CD            jr   nz, .title_loop
+ 166+ 6C09
+ 167+ 6C09                  ; Attende rilascio ENTER
+ 168+ 6C09              .wait_enter_after:
+ 169+ 6C09 76               halt
+ 170+ 6C0A 3E 07            ld   a, 7
+ 171+ 6C0C CD 41 01         call SNSMAT
+ 172+ 6C0F CB 7F            bit  7, a
+ 173+ 6C11 28 F6            jr   z, .wait_enter_after
+ 174+ 6C13
+ 175+ 6C13                  ; Pulisci schermo e avvia gioco
+ 176+ 6C13 CD 89 42         call VDP_ClearScreenBlack
+ 177+ 6C16 CD E6 70         call ResetFullGameState
+ 178+ 6C19 C3 1C 6C         jp   LoadRoomAndRestart
+ 179+ 6C1C
+ 180+ 6C1C              ;---------------------------------------------------------------------------
+ 181+ 6C1C              ; LoadRoomAndRestart
+ 182+ 6C1C              ; Carica la stanza corrente e riavvia il loop
+ 183+ 6C1C              ;---------------------------------------------------------------------------
+ 184+ 6C1C              LoadRoomAndRestart:
+ 185+ 6C1C 31 00 F3         ld   sp, STACK_POINTER
+ 186+ 6C1F
+ 187+ 6C1F 3A 28 C0         ld   a, (current_room)
+ 188+ 6C22 CD 30 40         call Mapper_SelectRoomBank
+ 189+ 6C25
+ 190+ 6C25                  ; Sincronizza room_ptr con RoomsListTable
+ 191+ 6C25 5F               ld   e, a
+ 192+ 6C26 16 00            ld   d, 0
+ 193+ 6C28 21 D6 71         ld   hl, RoomsListTable
+ 194+ 6C2B 19               add  hl, de
+ 195+ 6C2C 19               add  hl, de
+ 196+ 6C2D 5E               ld   e, (hl)
+ 197+ 6C2E 23               inc  hl
+ 198+ 6C2F 56               ld   d, (hl)
+ 199+ 6C30 ED 53 33 C0      ld   (room_ptr), de
+ 200+ 6C34
+ 201+ 6C34 CD A2 5D         call Phys_LoadRoomSettings
+ 202+ 6C37
+ 203+ 6C37                  ; Azzera la griglia dei pavimenti sgretolabili
+ 204+ 6C37 21 43 C7         ld   hl, crumbling_grid
+ 205+ 6C3A 11 44 C7         ld   de, crumbling_grid + 1
+ 206+ 6C3D 36 00            ld   (hl), 0
+ 207+ 6C3F 01 FF 01         ld   bc, 511
+ 208+ 6C42 ED B0            ldir
+ 209+ 6C44 AF               xor  a
+ 210+ 6C45 32 4A C0         ld   (crumbling_active_count), a
+ 211+ 6C48 32 4B C0         ld   (crumbling_anim_timer), a
+ 212+ 6C4B 32 54 C0         ld   (portal_anim_timer), a
+ 213+ 6C4E 32 55 C0         ld   (portal_anim_frame), a
+ 214+ 6C51
+ 215+ 6C51 CD 9E 43         call VDP_DrawRoom
+ 216+ 6C54 CD F0 4D         call Gfx_DrawConveyorsAndRamps
+ 217+ 6C57 CD C6 50         call Gfx_PrintRoomName
+ 218+ 6C5A CD 5D 4B         call Gfx_InitAirBar
+ 219+ 6C5D CD 27 52         call Items_ResetCurrentRoomItems
+ 220+ 6C60 CD 3B 52         call Items_DrawRoom
+ 221+ 6C63 CD 3B 62         call Enemy_LoadRoom
+ 222+ 6C66 CD DD 64         call Enemy_RenderRoom
+ 223+ 6C69
+ 224+ 6C69 3A 39 C0         ld   a, (transition_active)
+ 225+ 6C6C B7               or   a
+ 226+ 6C6D 20 05            jr   nz, .skip_player_pos
+ 227+ 6C6F CD 93 60         call LoadPositionPlayeinRoom
+ 228+ 6C72 18 04            jr   .after_player_pos
+ 229+ 6C74              .skip_player_pos:
+ 230+ 6C74 AF               xor  a
+ 231+ 6C75 32 39 C0         ld   (transition_active), a
+ 232+ 6C78              .after_player_pos:
+ 233+ 6C78
+ 234+ 6C78                  ; Colore bordo hardware dalla stanza
+ 235+ 6C78 2A 33 C0         ld   hl, (room_ptr)
+ 236+ 6C7B 11 73 02         ld   de, OFFSET_BORDER_COLOR
+ 237+ 6C7E 19               add  hl, de
+ 238+ 6C7F 7E               ld   a, (hl)
+ 239+ 6C80 E6 07            and  7
+ 240+ 6C82 32 0C C0         ld   (room_border_color), a
+ 241+ 6C85 CD A7 42         call VDP_SetBorderColor
+ 242+ 6C88
+ 243+ 6C88 3E FF            ld   a, $FF
+ 244+ 6C8A 32 3F C0         ld   (player_drawn_pos+1), a
+ 245+ 6C8D CD 52 61         call Gfx_PrintPlayer
+ 246+ 6C90
+ 247+ 6C90              Main_loop:
+ 248+ 6C90              .sync_loop:
+ 249+ 6C90 2A 23 C0         ld   hl, (counter)
+ 250+ 6C93 ED 5B 26 C0      ld   de, (last_frame_counter)
+ 251+ 6C97 B7               or   a
+ 252+ 6C98 ED 52            sbc  hl, de
+ 253+ 6C9A 7D               ld   a, l
+ 254+ 6C9B FE 03            cp   GAME_SPEED_DELAY
+ 255+ 6C9D 30 03            jr   nc, .sync_done
+ 256+ 6C9F 76               halt
+ 257+ 6CA0 18 EE            jr   .sync_loop
+ 258+ 6CA2
+ 259+ 6CA2              .sync_done:
+ 260+ 6CA2 2A 23 C0         ld   hl, (counter)
+ 261+ 6CA5 22 26 C0         ld   (last_frame_counter), hl
+ 262+ 6CA8
+ 263+ 6CA8
+ 264+ 6CA8                  ; Invulnerabilità post-morte
+ 265+ 6CA8 3A 44 C0         ld   a, (willy_safety_timer)
+ 266+ 6CAB B7               or   a
+ 267+ 6CAC 28 04            jr   z, .no_safety_dec
+ 268+ 6CAE 3D               dec  a
+ 269+ 6CAF 32 44 C0         ld   (willy_safety_timer), a
+ 270+ 6CB2              .no_safety_dec:
+ 271+ 6CB2
+ 272+ 6CB2                  ; 1. Salva posizioni vecchie del giocatore
+ 273+ 6CB2 ED 4B 00 C0      ld   bc, (PlayerPos)
+ 274+ 6CB6 ED 43 02 C0      ld   (PlayerPosOld), bc
+ 275+ 6CBA
+ 276+ 6CBA                  ; 2. FASE DI INPUT E MOVIMENTO (calcola le nuove posizioni per il frame corrente)
+ 277+ 6CBA CD 36 4F         call Input_CheckCtrl
+ 278+ 6CBD CD 4E 5F         call MovePlayer
+ 279+ 6CC0 CD C5 55         call Phys_ApplyGravity
+ 280+ 6CC3                  IF ENABLE_FALL_DEATH != 0
+ 281+ 6CC3 DA 09 6D         jp   c, willy_dies
+ 282+ 6CC6                  ENDIF
+ 283+ 6CC6
+ 284+ 6CC6 CD 53 65         call Enemy_Update
+ 285+ 6CC9 CD B7 53         call Items_CheckCollision
+ 286+ 6CCC CD E3 54         call Items_Animate
+ 287+ 6CCF CD B4 68         call Kong_CheckSwitches
+ 288+ 6CD2
+ 289+ 6CD2                  ; 3. FASE DI AGGIORNAMENTO GRAFICA A VIDEO
+ 290+ 6CD2                  ; Cancella e disegna prima i guardiani
+ 291+ 6CD2 CD 1A 64         call Enemy_EraseRoom
+ 292+ 6CD5 CD 8B 64         call Enemy_DrawRoom
+ 293+ 6CD8
+ 294+ 6CD8                  ; Cancella e disegna Willy in sequenza immediata (evita che Willy rimanga
+ 295+ 6CD8                  ; assente da VRAM durante l'aggiornamento dei nemici, eliminando il flickering)
+ 296+ 6CD8 CD AB 61         call Gfx_ErasePlayer
+ 297+ 6CDB CD FC 61         call Gfx_DrawPlayer
+ 298+ 6CDE CD 3C 4E         call Gfx_AnimateConveyor
+ 299+ 6CE1 CD 74 4D         call Gfx_AnimatePortal
+ 300+ 6CE4
+ 301+ 6CE4                  ; 6. Consumo aria
+ 302+ 6CE4 CD 29 5F         call Phys_UpdateAir
+ 303+ 6CE7 DA 09 6D         jp   c, willy_dies
+ 304+ 6CEA
+ 305+ 6CEA                  ; 7. Audio
+ 306+ 6CEA                  IF ENABLE_EFFECTS != 0
+ 307+ 6CEA CD D0 40         call Audio_UpdateJumpSound
+ 308+ 6CED CD 29 42         call Audio_UpdateCollectSound
+ 309+ 6CF0                  ENDIF
+ 310+ 6CF0
+ 311+ 6CF0                  IF ENABLE_MUSIC != 0
+ 312+ 6CF0 CD 31 41         call Audio_UpdateMusic
+ 313+ 6CF3                  ENDIF
+ 314+ 6CF3
+ 315+ 6CF3                  ; 8. Vite
+ 316+ 6CF3                  IF ENABLE_ANIMATE_LIVES != 0
+ 317+ 6CF3 ~                call Gfx_PrintWillyLives
+ 318+ 6CF3                  ENDIF
+ 319+ 6CF3
+ 320+ 6CF3                  ; 9. Controllo portale
+ 321+ 6CF3 CD 53 70         call CheckPortalTransition
+ 322+ 6CF6 DA 8B 70         jp   c, TriggerPortalTransition
+ 323+ 6CF9
+ 324+ 6CF9                  ; 10. Collisione Nasty
+ 325+ 6CF9                  IF ENABLE_NASTY_COLLISION_DEATH != 0
+ 326+ 6CF9 CD 46 5E         call Phys_CheckNastyCollision
+ 327+ 6CFC 38 0B            jr   c, willy_dies
+ 328+ 6CFE                  ENDIF
+ 329+ 6CFE
+ 330+ 6CFE                  ; 11. Collisione Guardiani (sulle posizioni effettivamente a schermo)
+ 331+ 6CFE CD 17 67         call CheckCollision
+ 332+ 6D01 38 03            jr   c, .guardian_collision_found
+ 333+ 6D03 C3 90 6C         jp   Main_loop
+ 334+ 6D06
+ 335+ 6D06              .guardian_collision_found:
+ 336+ 6D06                  IF ENABLE_GUARDIAN_COLLISION_DEATH != 0
+ 337+ 6D06 C3 09 6D         jp   willy_dies
+ 338+ 6D09                  ELSE
+ 339+ 6D09 ~                jp   Main_loop
+ 340+ 6D09                  ENDIF
+ 341+ 6D09
+ 342+ 6D09              ;---------------------------------------------------------------------------
+ 343+ 6D09              ; willy_dies
+ 344+ 6D09              ; Sequenza di morte di Willy
+ 345+ 6D09              ;---------------------------------------------------------------------------
+ 346+ 6D09              willy_dies:
+ 347+ 6D09 21 0D C0         ld   hl, willy_lives
+ 348+ 6D0C 7E               ld   a, (hl)
+ 349+ 6D0D B7               or   a
+ 350+ 6D0E 28 05            jr   z, .check_game_over
+ 351+ 6D10 35               dec  (hl)
+ 352+ 6D11 28 02            jr   z, .check_game_over
+ 353+ 6D13 18 03            jr   .normal_respawn
+ 354+ 6D15
+ 355+ 6D15              .check_game_over:
+ 356+ 6D15                  IF ENABLE_GAME_OVER_RESTART != 0
+ 357+ 6D15 C3 63 6D         jp   TriggerGameOver
+ 358+ 6D18                  ELSE
+ 359+ 6D18 ~                ld   a, 1
+ 360+ 6D18 ~                ld   (willy_lives), a
+ 361+ 6D18 ~                jr   .normal_respawn
+ 362+ 6D18                  ENDIF
+ 363+ 6D18
+ 364+ 6D18              .normal_respawn:
+ 365+ 6D18 CD 27 52         call Items_ResetCurrentRoomItems
+ 366+ 6D1B
+ 367+ 6D1B                  ; Breve pausa d'impatto a schermo (~0.24s a 50Hz) per visualizzare il contatto
+ 368+ 6D1B 06 0C            ld   b, 12
+ 369+ 6D1D              .death_impact_pause:
+ 370+ 6D1D 76               halt
+ 371+ 6D1E 10 FD            djnz .death_impact_pause
+ 372+ 6D20
+ 373+ 6D20 CD 89 42         call VDP_ClearScreenBlack
+ 374+ 6D23
+ 375+ 6D23 06 0F            ld   b, 15
+ 376+ 6D25              .death_pause:
+ 377+ 6D25 76               halt
+ 378+ 6D26 10 FD            djnz .death_pause
+ 379+ 6D28
+ 380+ 6D28                  ; Reimposta la fisica di Willy
+ 381+ 6D28 AF               xor  a
+ 382+ 6D29 32 0E C0         ld   (velocity_y), a
+ 383+ 6D2C 32 10 C0         ld   (jump_pressed), a
+ 384+ 6D2F 32 12 C0         ld   (coyote_timer), a
+ 385+ 6D32 32 15 C0         ld   (jump_frame), a
+ 386+ 6D35 32 14 C0         ld   (jump_dir), a
+ 387+ 6D38 32 16 C0         ld   (jump_apex_pause_timer), a
+ 388+ 6D3B 32 06 C0         ld   (body_state), a
+ 389+ 6D3E 32 41 C0         ld   (player_old_body), a
+ 390+ 6D41 32 40 C0         ld   (player_old_dir), a
+ 391+ 6D44 32 0B C0         ld   (sprite_shift), a
+ 392+ 6D47 32 09 C0         ld   (collision_active), a
+ 393+ 6D4A 32 45 C0         ld   (willy_needs_redraw), a
+ 394+ 6D4D 32 17 C0         ld   (current_input_dir), a
+ 395+ 6D50 32 2D C0         ld   (conveyor_caught), a
+ 396+ 6D53 32 39 C0         ld   (transition_active), a
+ 397+ 6D56 3E 01            ld   a, 1
+ 398+ 6D58 32 0F C0         ld   (on_ground), a
+ 399+ 6D5B
+ 400+ 6D5B 3E 00            ld   a, RESPAWN_SAFETY_TIME
+ 401+ 6D5D 32 44 C0         ld   (willy_safety_timer), a
+ 402+ 6D60
+ 403+ 6D60 C3 1C 6C         jp   LoadRoomAndRestart
+ 404+ 6D63
+ 405+ 6D63              ;---------------------------------------------------------------------------
+ 406+ 6D63              ; TriggerGameOver
+ 407+ 6D63              ; Schermata di Game Over fedele alla versione originale ZX Spectrum:
+ 408+ 6D63              ; - Mantiene intatto l'HUD nella parte inferiore (righe 16..23)
+ 409+ 6D63              ; - Pulisce l'area di gioco (righe 0..15)
+ 410+ 6D63              ; - Disegna Willy in piedi sul piedistallo (Plinth) al centro dello schermo
+ 411+ 6D63              ; - Il Piede gigante (Monty Python boot) scende dall'alto a 50Hz lasciando
+ 412+ 6D63              ;   il gambale continuo (trouser leg) disegnato dietro di sé
+ 413+ 6D63              ; - Tono sonoro PSG a frequenza crescente durante la discesa
+ 414+ 6D63              ; - Flash ritmico a 4 colori del Paper dello sfondo
+ 415+ 6D63              ; - Impatto sonoro (crunch noise) quando il piede schiaccia Willy sul piedistallo
+ 416+ 6D63              ; - Stampa "GAME" a sinistra e "OVER" a destra del gambale a riga 6
+ 417+ 6D63              ; - Animazione ad arcobaleno scintillante (glistening) sul testo "GAME OVER"
+ 418+ 6D63              ; - Ritorno al Title Screen
+ 419+ 6D63              ;---------------------------------------------------------------------------
+ 420+ 6D63              TriggerGameOver:
+ 421+ 6D63 CD A8 54         call Score_CheckAndUpdateHighScore
+ 422+ 6D66
+ 423+ 6D66                  ; 1. Silenzia Canale B (musica) e Canale C (effetti) del PSG
+ 424+ 6D66 3E 09            ld   a, 9
+ 425+ 6D68 1E 00            ld   e, 0
+ 426+ 6D6A CD 93 00         call WRTPSG
+ 427+ 6D6D 3E 0A            ld   a, 10
+ 428+ 6D6F 1E 00            ld   e, 0
+ 429+ 6D71 CD 93 00         call WRTPSG
+ 430+ 6D74
+ 431+ 6D74                  ; Imposta Mixer PSG: Canale A abilitato a tono, disabilita rumore ($B8 = %10111000)
+ 432+ 6D74 3E 07            ld   a, 7
+ 433+ 6D76 1E B8            ld   e, %10111000
+ 434+ 6D78 CD 93 00         call WRTPSG
+ 435+ 6D7B
+ 436+ 6D7B                  ; Attiva flag di game over
+ 437+ 6D7B 3E 01            ld   a, 1
+ 438+ 6D7D 32 49 C0         ld   (game_over_active), a
+ 439+ 6D80
+ 440+ 6D80                  ; Bordo a nero
+ 441+ 6D80 AF               xor  a
+ 442+ 6D81 CD A7 42         call VDP_SetBorderColor
+ 443+ 6D84
+ 444+ 6D84                  ; 2. Pulisci solo l'area di gioco superiore (righe 0..15, $1000 = 4096 byte)
+ 445+ 6D84                  ;    preservando l'HUD delle stanze e il punteggio nelle righe 16..23
+ 446+ 6D84 21 00 00         ld   hl, VRAM_PGT
+ 447+ 6D87 01 00 10         ld   bc, $1000
+ 448+ 6D8A AF               xor  a
+ 449+ 6D8B CD 56 00         call FILVRM
+ 450+ 6D8E
+ 451+ 6D8E 21 00 20         ld   hl, VRAM_PCT
+ 452+ 6D91 01 00 10         ld   bc, $1000
+ 453+ 6D94 3E F1            ld   a, $F1                ; Bianco su sfondo Nero
+ 454+ 6D96 CD 56 00         call FILVRM
+ 455+ 6D99
+ 456+ 6D99                  ; 3. Disegna il Piedistallo (Plinth) alle righe 14 e 15 (colonne 15 e 16)
+ 457+ 6D99 CD A3 6E         call GameOver_DrawPlinth
+ 458+ 6D9C
+ 459+ 6D9C                  ; 4. Disegna Willy sul piedistallo (Row 12 e 13, X=124, Y=96)
+ 460+ 6D9C 01 7C 60         ld   bc, $607C             ; B = Y = 96, C = X = 124
+ 461+ 6D9F DD 21 4D 71      ld   ix, Willy + (0 * 8)   ; Testa
+ 462+ 6DA3 CD B1 47         call Gfx_DrawPixelSprite8x8
+ 463+ 6DA6 01 7C 68         ld   bc, $687C             ; B = Y = 104, C = X = 124
+ 464+ 6DA9 DD 21 55 71      ld   ix, Willy + (1 * 8)   ; Corpo (frame 0)
+ 465+ 6DAD CD B1 47         call Gfx_DrawPixelSprite8x8
+ 466+ 6DB0
+ 467+ 6DB0                  ; Pausa breve iniziale (~0.4s) prima della discesa del Piede
+ 468+ 6DB0 06 14            ld   b, 20
+ 469+ 6DB2              .go_init_pause:
+ 470+ 6DB2 76               halt
+ 471+ 6DB3 10 FD            djnz .go_init_pause
+ 472+ 6DB5
+ 473+ 6DB5                  ; 5. Discesa del Piede (50 passi, da Y=0 a Y=98 a passi di 2 pixel)
+ 474+ 6DB5 0E 00            ld   c, 0                  ; C = step (0..49)
+ 475+ 6DB7              .boot_descent_loop:
+ 476+ 6DB7 C5               push bc
+ 477+ 6DB8
+ 478+ 6DB8                  ; Calcola Y = C * 2
+ 479+ 6DB8 79               ld   a, c
+ 480+ 6DB9 87               add  a, a
+ 481+ 6DBA 47               ld   b, a                  ; B = curr_y (0..98)
+ 482+ 6DBB
+ 483+ 6DBB                  ; Aggiorna variabile di distanza per compatibilità
+ 484+ 6DBB 79               ld   a, c
+ 485+ 6DBC 87               add  a, a
+ 485+ 6DBD 87             add a, a       ; step * 4
+ 486+ 6DBE 32 59 C0         ld   (game_over_distance), a
+ 487+ 6DC1
+ 488+ 6DC1                  ; Disegna lo sprite del Piede a quota B (senza cancellare sopra)
+ 489+ 6DC1 CD E5 6E         call GameOver_DrawBoot
+ 490+ 6DC4
+ 491+ 6DC4                  ; Suono PSG: tono a pitch crescente sul Canale A
+ 492+ 6DC4                  ; Periodo = 1000 - step * 16 (da 1000 giù a ~216)
+ 493+ 6DC4 79               ld   a, c
+ 494+ 6DC5 6F               ld   l, a
+ 495+ 6DC6 26 00            ld   h, 0
+ 496+ 6DC8 29               add  hl, hl
+ 496+ 6DC9 29             add hl, hl
+ 496+ 6DCA 29             add hl, hl
+ 496+ 6DCB 29             add hl, hl ; HL = step * 16
+ 497+ 6DCC EB               ex   de, hl
+ 498+ 6DCD 21 E8 03         ld   hl, 1000
+ 499+ 6DD0 B7               or   a
+ 500+ 6DD1 ED 52            sbc  hl, de                ; HL = 1000 - step * 16
+ 501+ 6DD3 3E 00            ld   a, 0
+ 502+ 6DD5 5D               ld   e, l
+ 503+ 6DD6 CD 93 00         call WRTPSG
+ 504+ 6DD9 3E 01            ld   a, 1
+ 505+ 6DDB 5C               ld   e, h
+ 506+ 6DDC CD 93 00         call WRTPSG
+ 507+ 6DDF 3E 08            ld   a, 8
+ 508+ 6DE1 1E 0D            ld   e, 13                 ; Volume Canale A
+ 509+ 6DE3 CD 93 00         call WRTPSG
+ 510+ 6DE6
+ 511+ 6DE6                  ; Flash ciclico dei colori dello sfondo (righe 0..15)
+ 512+ 6DE6 79               ld   a, c
+ 513+ 6DE7 E6 03            and  3
+ 514+ 6DE9 5F               ld   e, a
+ 515+ 6DEA 16 00            ld   d, 0
+ 516+ 6DEC 21 92 6F         ld   hl, GameOver_PaperColors
+ 517+ 6DEF 19               add  hl, de
+ 518+ 6DF0 7E               ld   a, (hl)               ; Colore MSX ($F1, $F4, $F8, $FD)
+ 519+ 6DF1 21 00 20         ld   hl, VRAM_PCT
+ 520+ 6DF4 01 00 10         ld   bc, $1000
+ 521+ 6DF7 CD 56 00         call FILVRM
+ 522+ 6DFA
+ 523+ 6DFA                  ; Attendi VBlank a 50Hz
+ 524+ 6DFA 76               halt
+ 525+ 6DFB
+ 526+ 6DFB C1               pop  bc
+ 527+ 6DFC 0C               inc  c
+ 528+ 6DFD 79               ld   a, c
+ 529+ 6DFE FE 32            cp   50                    ; 50 passi completati?
+ 530+ 6E00 38 B5            jr   c, .boot_descent_loop
+ 531+ 6E02
+ 532+ 6E02                  ; 6. Impatto dello schiacciamento (Crunch / Squash sound con flash)
+ 533+ 6E02 CD 2E 6F         call GameOver_PlaySquashSound
+ 534+ 6E05
+ 535+ 6E05                  ; Pausa post-schiacciamento (~0.3s)
+ 536+ 6E05 06 0F            ld   b, 15
+ 537+ 6E07              .post_squash_pause:
+ 538+ 6E07 76               halt
+ 539+ 6E08 10 FD            djnz .post_squash_pause
+ 540+ 6E0A
+ 541+ 6E0A                  ; 7. Stampa "GAME" a sinistra e "OVER" a destra del gambale a riga 6
+ 542+ 6E0A 21 7A 6F         ld   hl, game_over_game_str
+ 543+ 6E0D 06 06            ld   b, 6
+ 544+ 6E0F 0E 0A            ld   c, 10
+ 545+ 6E11 1E 04            ld   e, 4
+ 546+ 6E13 16 F1            ld   d, $F1
+ 547+ 6E15 CD 09 45         call VDP_PrintString
+ 548+ 6E18
+ 549+ 6E18 21 7E 6F         ld   hl, game_over_over_str
+ 550+ 6E1B 06 06            ld   b, 6
+ 551+ 6E1D 0E 12            ld   c, 18
+ 552+ 6E1F 1E 04            ld   e, 4
+ 553+ 6E21 16 F1            ld   d, $F1
+ 554+ 6E23 CD 09 45         call VDP_PrintString
+ 555+ 6E26
+ 556+ 6E26                  ; 8. Effetto luccichio arcobaleno (glistening) sulle lettere di "GAME OVER"
+ 557+ 6E26 1E 78            ld   e, 120                ; 120 frame (~2.4s)
+ 558+ 6E28 16 00            ld   d, 0                  ; Contatore animazione colori
+ 559+ 6E2A              .glisten_frame:
+ 560+ 6E2A D5               push de
+ 561+ 6E2B
+ 562+ 6E2B                  ; Per ciascuna delle 8 lettere (k = 0..7)
+ 563+ 6E2B 06 00            ld   b, 0                  ; B = indice lettera
+ 564+ 6E2D              .letter_col_loop:
+ 565+ 6E2D C5               push bc
+ 566+ 6E2E D5               push de
+ 567+ 6E2F
+ 568+ 6E2F                  ; Leggi colonna per la lettera B
+ 569+ 6E2F 58               ld   e, b
+ 570+ 6E30 16 00            ld   d, 0
+ 571+ 6E32 21 82 6F         ld   hl, GameOver_TextCols
+ 572+ 6E35 19               add  hl, de
+ 573+ 6E36 4E               ld   c, (hl)               ; C = Colonna
+ 574+ 6E37
+ 575+ 6E37                  ; Indice colore = (D_counter + B_letter) & 7
+ 576+ 6E37 D1               pop  de                    ; Ripristina D = counter
+ 577+ 6E38 D5               push de
+ 578+ 6E39 7A               ld   a, d
+ 579+ 6E3A 80               add  a, b
+ 580+ 6E3B E6 07            and  7
+ 581+ 6E3D 6F               ld   l, a
+ 582+ 6E3E 26 00            ld   h, 0
+ 583+ 6E40 11 8A 6F         ld   de, GameOver_RainbowColors
+ 584+ 6E43 19               add  hl, de
+ 585+ 6E44 56               ld   d, (hl)               ; D = Colore MSX
+ 586+ 6E45
+ 587+ 6E45 CD 88 6E         call GameOver_SetCellColorR6
+ 588+ 6E48
+ 589+ 6E48 D1               pop  de
+ 590+ 6E49 C1               pop  bc
+ 591+ 6E4A 04               inc  b
+ 592+ 6E4B 78               ld   a, b
+ 593+ 6E4C FE 08            cp   8
+ 594+ 6E4E 38 DD            jr   c, .letter_col_loop
+ 595+ 6E50
+ 596+ 6E50 76               halt
+ 597+ 6E51
+ 598+ 6E51                  ; Possibilità di uscire premendo ENTER (Row 7, Bit 7) o SPAZIO (Row 8, Bit 0)
+ 599+ 6E51 3E 07            ld   a, 7
+ 600+ 6E53 CD 41 01         call SNSMAT
+ 601+ 6E56 CB 7F            bit  7, a
+ 602+ 6E58 28 10            jr   z, .glisten_skip
+ 603+ 6E5A 3E 08            ld   a, 8
+ 604+ 6E5C CD 41 01         call SNSMAT
+ 605+ 6E5F CB 47            bit  0, a
+ 606+ 6E61 28 07            jr   z, .glisten_skip
+ 607+ 6E63
+ 608+ 6E63 D1               pop  de
+ 609+ 6E64 14               inc  d
+ 610+ 6E65 1D               dec  e
+ 611+ 6E66 20 C2            jr   nz, .glisten_frame
+ 612+ 6E68 18 01            jr   .glisten_done
+ 613+ 6E6A
+ 614+ 6E6A              .glisten_skip:
+ 615+ 6E6A D1               pop  de
+ 616+ 6E6B              .glisten_done:
+ 617+ 6E6B
+ 618+ 6E6B                  ; 9. Silenzia PSG e reset stato audio
+ 619+ 6E6B CD 9F 40         call Audio_Init
+ 620+ 6E6E
+ 621+ 6E6E                  ; 10. Disattiva flag Game Over
+ 622+ 6E6E AF               xor  a
+ 623+ 6E6F 32 49 C0         ld   (game_over_active), a
+ 624+ 6E72
+ 625+ 6E72                  ; 11. Attendi rilascio tasti prima di tornare al titolo
+ 626+ 6E72              .wait_go_keys_release:
+ 627+ 6E72 76               halt
+ 628+ 6E73 3E 07            ld   a, 7
+ 629+ 6E75 CD 41 01         call SNSMAT
+ 630+ 6E78 CB 7F            bit  7, a
+ 631+ 6E7A 28 F6            jr   z, .wait_go_keys_release
+ 632+ 6E7C 3E 08            ld   a, 8
+ 633+ 6E7E CD 41 01         call SNSMAT
+ 634+ 6E81 CB 47            bit  0, a
+ 635+ 6E83 28 ED            jr   z, .wait_go_keys_release
+ 636+ 6E85
+ 637+ 6E85 C3 01 6B         jp   ShowTitleScreen
+ 638+ 6E88
+ 639+ 6E88              ; --- Routine di supporto per Game Over ---
+ 640+ 6E88
+ 641+ 6E88              ; Scrive 8 byte di colore nella riga 6 per la colonna C
+ 642+ 6E88              GameOver_SetCellColorR6:
+ 643+ 6E88 C5               push bc
+ 644+ 6E89 D5               push de
+ 645+ 6E8A E5               push hl
+ 646+ 6E8B 79               ld   a, c
+ 647+ 6E8C 07               rlca
+ 647+ 6E8D 07             rlca
+ 647+ 6E8E 07             rlca         ; * 8: a = (c & 31) << 3
+ 648+ 6E8F E6 F8            and  $F8
+ 649+ 6E91 6F               ld   l, a
+ 650+ 6E92 26 26            ld   h, $26                ; PCT riga 6 base = $2600
+ 651+ 6E94 CD 73 42         call VDP_SetWriteAddress
+ 652+ 6E97 0E 98            ld   c, VDP_DATA
+ 653+ 6E99 06 08            ld   b, 8
+ 654+ 6E9B              .gcc_loop:
+ 655+ 6E9B ED 51            out  (c), d
+ 656+ 6E9D 10 FC            djnz .gcc_loop
+ 657+ 6E9F E1               pop  hl
+ 658+ 6EA0 D1               pop  de
+ 659+ 6EA1 C1               pop  bc
+ 660+ 6EA2 C9               ret
+ 661+ 6EA3
+ 662+ 6EA3              ; Disegna il Piedistallo (Plinth 16x16) su VRAM PGT alle righe 14 e 15 (colonne 15 e 16)
+ 663+ 6EA3              GameOver_DrawPlinth:
+ 664+ 6EA3 E5               push hl
+ 665+ 6EA4 D5               push de
+ 666+ 6EA5 C5               push bc
+ 667+ 6EA6
+ 668+ 6EA6 21 78 0E         ld   hl, $0E78             ; Row 14, Col 15 PGT
+ 669+ 6EA9 CD 73 42         call VDP_SetWriteAddress
+ 670+ 6EAC 21 96 6F         ld   hl, Plinth_R14_C15
+ 671+ 6EAF CD DA 6E         call .w8_bytes
+ 672+ 6EB2
+ 673+ 6EB2 21 80 0E         ld   hl, $0E80             ; Row 14, Col 16 PGT
+ 674+ 6EB5 CD 73 42         call VDP_SetWriteAddress
+ 675+ 6EB8 21 9E 6F         ld   hl, Plinth_R14_C16
+ 676+ 6EBB CD DA 6E         call .w8_bytes
+ 677+ 6EBE
+ 678+ 6EBE 21 78 0F         ld   hl, $0F78             ; Row 15, Col 15 PGT
+ 679+ 6EC1 CD 73 42         call VDP_SetWriteAddress
+ 680+ 6EC4 21 A6 6F         ld   hl, Plinth_R15_C15
+ 681+ 6EC7 CD DA 6E         call .w8_bytes
+ 682+ 6ECA
+ 683+ 6ECA 21 80 0F         ld   hl, $0F80             ; Row 15, Col 16 PGT
+ 684+ 6ECD CD 73 42         call VDP_SetWriteAddress
+ 685+ 6ED0 21 AE 6F         ld   hl, Plinth_R15_C16
+ 686+ 6ED3 CD DA 6E         call .w8_bytes
+ 687+ 6ED6
+ 688+ 6ED6 C1               pop  bc
+ 689+ 6ED7 D1               pop  de
+ 690+ 6ED8 E1               pop  hl
+ 691+ 6ED9 C9               ret
+ 692+ 6EDA
+ 693+ 6EDA              .w8_bytes:
+ 694+ 6EDA 0E 98            ld   c, VDP_DATA
+ 695+ 6EDC 06 08            ld   b, 8
+ 696+ 6EDE              .w8_lp:
+ 697+ 6EDE 7E               ld   a, (hl)
+ 698+ 6EDF ED 79            out  (c), a
+ 699+ 6EE1 23               inc  hl
+ 700+ 6EE2 10 FA            djnz .w8_lp
+ 701+ 6EE4 C9               ret
+ 702+ 6EE5
+ 703+ 6EE5              ; Disegna le 16 scanline del Piede a partire da scanline B = curr_y
+ 704+ 6EE5              GameOver_DrawBoot:
+ 705+ 6EE5 C5               push bc
+ 706+ 6EE6 D5               push de
+ 707+ 6EE7 E5               push hl
+ 708+ 6EE8 DD E5            push ix
+ 709+ 6EEA
+ 710+ 6EEA DD 21 B6 6F      ld   ix, Boot_Graphic
+ 711+ 6EEE 0E 10            ld   c, 16                 ; 16 scanline dello sprite Piede
+ 712+ 6EF0              .boot_scan_loop:
+ 713+ 6EF0 78               ld   a, b                  ; A = scanline_y
+ 714+ 6EF1 DD 56 00         ld   d, (ix+0)             ; D = byte colonna 15
+ 715+ 6EF4 DD 5E 01         ld   e, (ix+1)             ; E = byte colonna 16
+ 716+ 6EF7 CD 08 6F         call GameOver_DrawBootLine
+ 717+ 6EFA DD 23            inc  ix
+ 718+ 6EFC DD 23            inc  ix
+ 719+ 6EFE 04               inc  b                     ; scanline_y++
+ 720+ 6EFF 0D               dec  c
+ 721+ 6F00 20 EE            jr   nz, .boot_scan_loop
+ 722+ 6F02
+ 723+ 6F02 DD E1            pop  ix
+ 724+ 6F04 E1               pop  hl
+ 725+ 6F05 D1               pop  de
+ 726+ 6F06 C1               pop  bc
+ 727+ 6F07 C9               ret
+ 728+ 6F08
+ 729+ 6F08              ; Scrive i due byte di una riga del Piede a scanline A (D su Col 15, E su Col 16)
+ 730+ 6F08              GameOver_DrawBootLine:
+ 731+ 6F08 F5               push af
+ 732+ 6F09 C5               push bc
+ 733+ 6F0A D5               push de
+ 734+ 6F0B E5               push hl
+ 735+ 6F0C
+ 736+ 6F0C 47               ld   b, a                  ; B = scanline_y
+ 737+ 6F0D 0F               rrca
+ 737+ 6F0E 0F             rrca
+ 737+ 6F0F 0F             rrca
+ 738+ 6F10 E6 0F            and  $0F                   ; Row (0..15)
+ 739+ 6F12 67               ld   h, a
+ 740+ 6F13
+ 741+ 6F13 78               ld   a, b
+ 742+ 6F14 E6 07            and  7                     ; Scanline nella cella (0..7)
+ 743+ 6F16 C6 78            add  a, 120                ; 15 * 8 = 120
+ 744+ 6F18 6F               ld   l, a                  ; HL = Row * 256 + 120 + Scanline
+ 745+ 6F19 CD 73 42         call VDP_SetWriteAddress
+ 746+ 6F1C 7A               ld   a, d
+ 747+ 6F1D D3 98            out  (VDP_DATA), a         ; Col 15
+ 748+ 6F1F
+ 749+ 6F1F 7D               ld   a, l
+ 750+ 6F20 C6 08            add  a, 8                  ; 16 * 8 + Scanline = 128 + Scanline
+ 751+ 6F22 6F               ld   l, a
+ 752+ 6F23 CD 73 42         call VDP_SetWriteAddress
+ 753+ 6F26 7B               ld   a, e
+ 754+ 6F27 D3 98            out  (VDP_DATA), a         ; Col 16
+ 755+ 6F29
+ 756+ 6F29 E1               pop  hl
+ 757+ 6F2A D1               pop  de
+ 758+ 6F2B C1               pop  bc
+ 759+ 6F2C F1               pop  af
+ 760+ 6F2D C9               ret
+ 761+ 6F2E
+ 762+ 6F2E              ; Effetto sonoro d'impatto schiacciamento (Noise PSG su Canale A + Flash video)
+ 763+ 6F2E              GameOver_PlaySquashSound:
+ 764+ 6F2E                  ; Mixer: Abilita rumore su Canale A, disabilita tono (%10110110)
+ 765+ 6F2E 3E 07            ld   a, 7
+ 766+ 6F30 1E B6            ld   e, %10110110
+ 767+ 6F32 CD 93 00         call WRTPSG
+ 768+ 6F35
+ 769+ 6F35                  ; Periodo rumore: 22 (suono di impatto profondo)
+ 770+ 6F35 3E 06            ld   a, 6
+ 771+ 6F37 1E 16            ld   e, 22
+ 772+ 6F39 CD 93 00         call WRTPSG
+ 773+ 6F3C
+ 774+ 6F3C                  ; Volume Canale A = 15 (massimo)
+ 775+ 6F3C 3E 08            ld   a, 8
+ 776+ 6F3E 1E 0F            ld   e, 15
+ 777+ 6F40 CD 93 00         call WRTPSG
+ 778+ 6F43
+ 779+ 6F43                  ; Flash a video per impatto visivo (Rosso/Bianco)
+ 780+ 6F43 21 00 20         ld   hl, VRAM_PCT
+ 781+ 6F46 01 00 10         ld   bc, $1000
+ 782+ 6F49 3E 9F            ld   a, $9F
+ 783+ 6F4B CD 56 00         call FILVRM
+ 784+ 6F4E
+ 785+ 6F4E                  ; Mantieni impatto per 8 frame
+ 786+ 6F4E 06 08            ld   b, 8
+ 787+ 6F50              .squash_hold:
+ 788+ 6F50 76               halt
+ 789+ 6F51 10 FD            djnz .squash_hold
+ 790+ 6F53
+ 791+ 6F53                  ; Ripristina sfondo nero ($F1)
+ 792+ 6F53 21 00 20         ld   hl, VRAM_PCT
+ 793+ 6F56 01 00 10         ld   bc, $1000
+ 794+ 6F59 3E F1            ld   a, $F1
+ 795+ 6F5B CD 56 00         call FILVRM
+ 796+ 6F5E
+ 797+ 6F5E                  ; Decadimento volume rumore
+ 798+ 6F5E 06 0C            ld   b, 12
+ 799+ 6F60              .decay_loop:
+ 800+ 6F60 C5               push bc
+ 801+ 6F61 3E 08            ld   a, 8
+ 802+ 6F63 58               ld   e, b
+ 803+ 6F64 CD 93 00         call WRTPSG
+ 804+ 6F67 76               halt
+ 805+ 6F68 C1               pop  bc
+ 806+ 6F69 10 F5            djnz .decay_loop
+ 807+ 6F6B
+ 808+ 6F6B                  ; Muta Canale A e ripristina mixer
+ 809+ 6F6B 3E 08            ld   a, 8
+ 810+ 6F6D 1E 00            ld   e, 0
+ 811+ 6F6F CD 93 00         call WRTPSG
+ 812+ 6F72 3E 07            ld   a, 7
+ 813+ 6F74 1E B8            ld   e, %10111000
+ 814+ 6F76 CD 93 00         call WRTPSG
+ 815+ 6F79 C9               ret
+ 816+ 6F7A
+ 817+ 6F7A              ; --- Tabelle Dati Grafici e Colori Game Over ---
+ 818+ 6F7A
+ 819+ 6F7A              game_over_game_str:
+ 820+ 6F7A 47 41 4D 45      db "GAME"
+ 821+ 6F7E
+ 822+ 6F7E              game_over_over_str:
+ 823+ 6F7E 4F 56 45 52      db "OVER"
+ 824+ 6F82
+ 825+ 6F82              GameOver_TextCols:
+ 826+ 6F82 0A 0B 0C 0D      db 10, 11, 12, 13, 18, 19, 20, 21
+ 826+ 6F86 12 13 14 15
+ 827+ 6F8A
+ 828+ 6F8A              GameOver_RainbowColors:
+ 829+ 6F8A B1               db $B1  ; Giallo brillante
+ 830+ 6F8B 71               db $71  ; Ciano brillante
+ 831+ 6F8C 31               db $31  ; Verde brillante
+ 832+ 6F8D D1               db $D1  ; Magenta brillante
+ 833+ 6F8E 91               db $91  ; Rosso brillante
+ 834+ 6F8F 51               db $51  ; Blu chiaro
+ 835+ 6F90 F1               db $F1  ; Bianco
+ 836+ 6F91 A1               db $A1  ; Giallo scuro
+ 837+ 6F92
+ 838+ 6F92              GameOver_PaperColors:
+ 839+ 6F92 F1               db $F1  ; Bianco su Nero
+ 840+ 6F93 F4               db $F4  ; Bianco su Blu scuro
+ 841+ 6F94 F8               db $F8  ; Bianco su Rosso medio
+ 842+ 6F95 FD               db $FD  ; Bianco su Magenta
+ 843+ 6F96
+ 844+ 6F96              ; Dati grafici del Piedistallo (Plinth, 16x16, decompresso per le 4 celle)
+ 845+ 6F96              Plinth_R14_C15:
+ 846+ 6F96 FF 72 8A AA      db $FF, $72, $8A, $AA, $4A, $12, $22, $2A
+ 846+ 6F9A 4A 12 22 2A
+ 847+ 6F9E              Plinth_R14_C16:
+ 848+ 6F9E FF 4E 51 55      db $FF, $4E, $51, $55, $52, $48, $44, $54
+ 848+ 6FA2 52 48 44 54
+ 849+ 6FA6              Plinth_R15_C15:
+ 850+ 6FA6 2A 2A 2A 2A      db $2A, $2A, $2A, $2A, $2A, $2A, $2A, $2A
+ 850+ 6FAA 2A 2A 2A 2A
+ 851+ 6FAE              Plinth_R15_C16:
+ 852+ 6FAE 54 54 54 54      db $54, $54, $54, $54, $54, $54, $54, $54
+ 852+ 6FB2 54 54 54 54
+ 853+ 6FB6
+ 854+ 6FB6              ; Dati grafici del Piede gigante (Monty Python boot, 16x16, 32 byte - da routine originale 47840)
+ 855+ 6FB6              Boot_Graphic:
+ 856+ 6FB6 2A C0 35 40      db $2A, $C0, $35, $40, $3F, $C0, $09, $00
+ 856+ 6FBA 3F C0 09 00
+ 857+ 6FBE 09 00 1F 80      db $09, $00, $1F, $80, $10, $80, $10, $80
+ 857+ 6FC2 10 80 10 80
+ 858+ 6FC6 11 80 22 40      db $11, $80, $22, $40, $20, $B8, $59, $24
+ 858+ 6FCA 20 B8 59 24
+ 859+ 6FCE 44 42 44 02      db $44, $42, $44, $02, $44, $02, $FF, $FF
+ 859+ 6FD2 44 02 FF FF
+ 860+ 6FD6
+ 861+ 6FD6              ;---------------------------------------------------------------------------
+ 862+ 6FD6              ; TriggerVictory
+ 863+ 6FD6              ; Schermata di Vittoria
+ 864+ 6FD6              ;---------------------------------------------------------------------------
+ 865+ 6FD6              TriggerVictory:
+ 866+ 6FD6                  ; Silenzia PSG e interrompe la musica di sottofondo
+ 867+ 6FD6 CD 9F 40         call Audio_Init
+ 868+ 6FD9
+ 869+ 6FD9 CD A8 54         call Score_CheckAndUpdateHighScore
+ 870+ 6FDC CD 89 42         call VDP_ClearScreenBlack
+ 871+ 6FDF
+ 872+ 6FDF                  ; Bordo a nero
+ 873+ 6FDF AF               xor  a
+ 874+ 6FE0 CD A7 42         call VDP_SetBorderColor
+ 875+ 6FE3
+ 876+ 6FE3 21 AD 6A         ld   hl, victory_str_1
+ 877+ 6FE6 06 06            ld   b, 6
+ 878+ 6FE8 0E 02            ld   c, 2
+ 879+ 6FEA 1E 1C            ld   e, 28
+ 880+ 6FEC 16 B1            ld   d, $B1                ; Giallo brillante
+ 881+ 6FEE CD 09 45         call VDP_PrintString
+ 882+ 6FF1
+ 883+ 6FF1 21 C9 6A         ld   hl, victory_str_2
+ 884+ 6FF4 06 08            ld   b, 8
+ 885+ 6FF6 0E 02            ld   c, 2
+ 886+ 6FF8 1E 1C            ld   e, 28
+ 887+ 6FFA 16 71            ld   d, $71                ; Cyan brillante
+ 888+ 6FFC CD 09 45         call VDP_PrintString
+ 889+ 6FFF
+ 890+ 6FFF 21 E5 6A         ld   hl, victory_str_3
+ 891+ 7002 06 0A            ld   b, 10
+ 892+ 7004 0E 02            ld   c, 2
+ 893+ 7006 1E 1C            ld   e, 28
+ 894+ 7008 16 31            ld   d, $31                ; Verde brillante
+ 895+ 700A CD 09 45         call VDP_PrintString
+ 896+ 700D
+ 897+ 700D                  ; Attendi rilascio preventivo dei tasti ENTER (Row 7, Bit 7) e SPAZIO (Row 8, Bit 0)
+ 898+ 700D              .wait_init_rel:
+ 899+ 700D 76               halt
+ 900+ 700E 3E 07            ld   a, 7
+ 901+ 7010 CD 41 01         call SNSMAT
+ 902+ 7013 CB 7F            bit  7, a
+ 903+ 7015 28 F6            jr   z, .wait_init_rel
+ 904+ 7017 3E 08            ld   a, 8
+ 905+ 7019 CD 41 01         call SNSMAT
+ 906+ 701C CB 47            bit  0, a
+ 907+ 701E 28 ED            jr   z, .wait_init_rel
+ 908+ 7020
+ 909+ 7020                  ; Mostra la schermata e attendi pressione di un tasto o timeout (~10s a 50Hz)
+ 910+ 7020 01 F4 01         ld   bc, 500
+ 911+ 7023              .wait_victory:
+ 912+ 7023 76               halt
+ 913+ 7024
+ 914+ 7024                  ; Controlla ENTER
+ 915+ 7024 3E 07            ld   a, 7
+ 916+ 7026 CD 41 01         call SNSMAT
+ 917+ 7029 CB 7F            bit  7, a
+ 918+ 702B 28 10            jr   z, .victory_key_pressed
+ 919+ 702D
+ 920+ 702D                  ; Controlla SPAZIO
+ 921+ 702D 3E 08            ld   a, 8
+ 922+ 702F CD 41 01         call SNSMAT
+ 923+ 7032 CB 47            bit  0, a
+ 924+ 7034 28 07            jr   z, .victory_key_pressed
+ 925+ 7036
+ 926+ 7036 0B               dec  bc
+ 927+ 7037 78               ld   a, b
+ 928+ 7038 B1               or   c
+ 929+ 7039 20 E8            jr   nz, .wait_victory
+ 930+ 703B 18 13            jr   .victory_done
+ 931+ 703D
+ 932+ 703D              .victory_key_pressed:
+ 933+ 703D                  ; Attendi rilascio tasti prima di tornare al titolo
+ 934+ 703D              .wait_victory_rel:
+ 935+ 703D 76               halt
+ 936+ 703E 3E 07            ld   a, 7
+ 937+ 7040 CD 41 01         call SNSMAT
+ 938+ 7043 CB 7F            bit  7, a
+ 939+ 7045 28 F6            jr   z, .wait_victory_rel
+ 940+ 7047 3E 08            ld   a, 8
+ 941+ 7049 CD 41 01         call SNSMAT
+ 942+ 704C CB 47            bit  0, a
+ 943+ 704E 28 ED            jr   z, .wait_victory_rel
+ 944+ 7050
+ 945+ 7050              .victory_done:
+ 946+ 7050 C3 01 6B         jp   ShowTitleScreen
+ 947+ 7053
+ 948+ 7053              ;---------------------------------------------------------------------------
+ 949+ 7053              ; CheckPortalTransition
+ 950+ 7053              ; Controlla se Willy collide con il portale dopo aver raccolto tutti gli item
+ 951+ 7053              ; Output: Carry Set se transizione attiva
+ 952+ 7053              ;---------------------------------------------------------------------------
+ 953+ 7053              CheckPortalTransition:
+ 954+ 7053 C5               push bc
+ 955+ 7054 D5               push de
+ 956+ 7055 E5               push hl
+ 957+ 7056
+ 958+ 7056 CD D9 54         call CheckAllItemsCollected
+ 959+ 7059 30 2B            jr   nc, .no_portal
+ 960+ 705B
+ 961+ 705B                  ; PortalX in E, PortalY in D
+ 962+ 705B 3A 58 C0         ld   a, (portal_col)
+ 963+ 705E 87               add  a, a
+ 963+ 705F 87             add a, a
+ 963+ 7060 87             add a, a
+ 964+ 7061 5F               ld   e, a
+ 965+ 7062
+ 966+ 7062 3A 57 C0         ld   a, (portal_row)
+ 967+ 7065 87               add  a, a
+ 967+ 7066 87             add a, a
+ 967+ 7067 87             add a, a
+ 968+ 7068 57               ld   d, a
+ 969+ 7069
+ 970+ 7069 ED 4B 00 C0      ld   bc, (PlayerPos)       ; C = WillyX, B = WillyY
+ 971+ 706D
+ 972+ 706D                  ; |WillyX - PortalX| < 12
+ 973+ 706D 7B               ld   a, e
+ 974+ 706E 91               sub  c
+ 975+ 706F 30 02            jr   nc, .x_diff
+ 976+ 7071 ED 44            neg
+ 977+ 7073              .x_diff:
+ 978+ 7073 FE 0C            cp   12
+ 979+ 7075 30 0F            jr   nc, .no_portal
+ 980+ 7077
+ 981+ 7077                  ; |WillyY - PortalY| < 14
+ 982+ 7077 7A               ld   a, d
+ 983+ 7078 90               sub  b
+ 984+ 7079 30 02            jr   nc, .y_diff
+ 985+ 707B ED 44            neg
+ 986+ 707D              .y_diff:
+ 987+ 707D FE 0E            cp   14
+ 988+ 707F 30 05            jr   nc, .no_portal
+ 989+ 7081
+ 990+ 7081 E1               pop  hl
+ 991+ 7082 D1               pop  de
+ 992+ 7083 C1               pop  bc
+ 993+ 7084 37               scf
+ 994+ 7085 C9               ret
+ 995+ 7086
+ 996+ 7086              .no_portal:
+ 997+ 7086 E1               pop  hl
+ 998+ 7087 D1               pop  de
+ 999+ 7088 C1               pop  bc
+1000+ 7089 B7               or   a
+1001+ 708A C9               ret
+1002+ 708B
+1003+ 708B              ;---------------------------------------------------------------------------
+1004+ 708B              ; TriggerPortalTransition
+1005+ 708B              ; Avanzamento alla stanza successiva
+1006+ 708B              ;---------------------------------------------------------------------------
+1007+ 708B              TriggerPortalTransition:
+1008+ 708B CD C3 70         call Air_DepleteCountdown
+1009+ 708E
+1010+ 708E 3A 28 C0         ld   a, (current_room)
+1011+ 7091 3C               inc  a
+1012+ 7092 FE 14            cp   NUM_ROOMS
+1013+ 7094 30 2A            jr   nc, .all_done
+1014+ 7096
+1015+ 7096 32 28 C0         ld   (current_room), a
+1016+ 7099 CD 30 40         call Mapper_SelectRoomBank
+1017+ 709C
+1018+ 709C 5F               ld   e, a
+1019+ 709D 16 00            ld   d, 0
+1020+ 709F 21 D6 71         ld   hl, RoomsListTable
+1021+ 70A2 19               add  hl, de
+1022+ 70A3 19               add  hl, de
+1023+ 70A4 5E               ld   e, (hl)
+1024+ 70A5 23               inc  hl
+1025+ 70A6 56               ld   d, (hl)
+1026+ 70A7 ED 53 33 C0      ld   (room_ptr), de
+1027+ 70AB
+1028+ 70AB AF               xor  a
+1029+ 70AC 32 39 C0         ld   (transition_active), a
+1030+ 70AF 32 0E C0         ld   (velocity_y), a
+1031+ 70B2 32 53 C0         ld   (game_objective_completed), a
+1032+ 70B5 3E 01            ld   a, 1
+1033+ 70B7 32 0F C0         ld   (on_ground), a
+1034+ 70BA
+1035+ 70BA CD 89 42         call VDP_ClearScreenBlack
+1036+ 70BD C3 1C 6C         jp   LoadRoomAndRestart
+1037+ 70C0
+1038+ 70C0              .all_done:
+1039+ 70C0                  IF ENABLE_VICTORY_SCREEN != 0
+1040+ 70C0 C3 D6 6F         jp   TriggerVictory
+1041+ 70C3                  ELSE
+1042+ 70C3 ~                xor  a
+1043+ 70C3 ~                ld   (current_room), a
+1044+ 70C3 ~                call Mapper_SelectRoomBank
+1045+ 70C3 ~                ld   de, (RoomsListTable)
+1046+ 70C3 ~                ld   (room_ptr), de
+1047+ 70C3 ~                xor  a
+1048+ 70C3 ~                ld   (transition_active), a
+1049+ 70C3 ~                ld   (velocity_y), a
+1050+ 70C3 ~                ld   (game_objective_completed), a
+1051+ 70C3 ~                ld   a, 1
+1052+ 70C3 ~                ld   (on_ground), a
+1053+ 70C3 ~                call VDP_ClearScreenBlack
+1054+ 70C3 ~                jp   LoadRoomAndRestart
+1055+ 70C3                  ENDIF
+1056+ 70C3
+1057+ 70C3              ;---------------------------------------------------------------------------
+1058+ 70C3              ; Air_DepleteCountdown
+1059+ 70C3              ; Svuota l'aria residua convertendola in punteggio
+1060+ 70C3              ;---------------------------------------------------------------------------
+1061+ 70C3              Air_DepleteCountdown:
+1062+ 70C3 F5               push af
+1063+ 70C4 C5               push bc
+1064+ 70C5 D5               push de
+1065+ 70C6 E5               push hl
+1066+ 70C7
+1067+ 70C7              .cd_loop:
+1068+ 70C7 3A 5F C0         ld   a, (air_pixels)
+1069+ 70CA B7               or   a
+1070+ 70CB 28 14            jr   z, .cd_done
+1071+ 70CD
+1072+ 70CD 3D               dec  a
+1073+ 70CE 32 5F C0         ld   (air_pixels), a
+1074+ 70D1
+1075+ 70D1 CD 09 4C         call Gfx_UpdateAirBar
+1076+ 70D4 CD 4F 54         call Score_Add1Point
+1077+ 70D7
+1078+ 70D7                  ; Beep audio PSG
+1079+ 70D7 CD 0A 42         call Audio_PlayCollectSound
+1080+ 70DA
+1081+ 70DA                  ; Breve pausa
+1082+ 70DA 06 02            ld   b, 2
+1083+ 70DC              .pause:
+1084+ 70DC 76               halt
+1085+ 70DD 10 FD            djnz .pause
+1086+ 70DF
+1087+ 70DF 18 E6            jr   .cd_loop
+1088+ 70E1
+1089+ 70E1              .cd_done:
+1090+ 70E1 E1               pop  hl
+1091+ 70E2 D1               pop  de
+1092+ 70E3 C1               pop  bc
+1093+ 70E4 F1               pop  af
+1094+ 70E5 C9               ret
+1095+ 70E6
+1096+ 70E6              ;---------------------------------------------------------------------------
+1097+ 70E6              ; ResetFullGameState
+1098+ 70E6              ; Ripristina tutti i dati per una nuova partita
+1099+ 70E6              ;---------------------------------------------------------------------------
+1100+ 70E6              ResetFullGameState:
+1101+ 70E6 CD 89 42         call VDP_ClearScreenBlack
+1102+ 70E9
+1103+ 70E9 3E 07            ld   a, INITIAL_LIVES
+1104+ 70EB 32 0D C0         ld   (willy_lives), a
+1105+ 70EE
+1106+ 70EE AF               xor  a
+1107+ 70EF 32 0A C0         ld   (items_collected), a
+1108+ 70F2 32 06 C0         ld   (body_state), a
+1109+ 70F5 32 1A C0         ld   (w_warp_state), a
+1110+ 70F8 32 1D C0         ld   (w_key_prev), a
+1111+ 70FB 32 1E C0         ld   (enter_key_prev), a
+1112+ 70FE 32 0E C0         ld   (velocity_y), a
+1113+ 7101 32 10 C0         ld   (jump_pressed), a
+1114+ 7104 32 12 C0         ld   (coyote_timer), a
+1115+ 7107 32 15 C0         ld   (jump_frame), a
+1116+ 710A 32 14 C0         ld   (jump_dir), a
+1117+ 710D 32 39 C0         ld   (transition_active), a
+1118+ 7110 32 44 C0         ld   (willy_safety_timer), a
+1119+ 7113 3E FF            ld   a, $FF
+1120+ 7115 32 1F C0         ld   (digit_key_prev), a
+1121+ 7118 3E 01            ld   a, 1
+1122+ 711A 32 18 C0         ld   (q_prev), a
+1123+ 711D 32 19 C0         ld   (a_prev), a
+1124+ 7120 32 0F C0         ld   (on_ground), a
+1125+ 7123 3E 02            ld   a, WILLY_WALK_SPEED
+1126+ 7125 32 37 C0         ld   (player_speed), a
+1127+ 7128 3E 03            ld   a, DEFAULT_AIR_SPEED_PRESET
+1128+ 712A 32 38 C0         ld   (player_air_speed), a
+1129+ 712D
+1130+ 712D                  IF ENABLE_MUSIC != 0
+1131+ 712D AF               xor  a
+1132+ 712E 32 5C C0         ld   (Audio_music_note_idx), a
+1133+ 7131 3E 01            ld   a, 1
+1134+ 7133 32 5D C0         ld   (Audio_music_frame_counter), a
+1135+ 7136                  ENDIF
+1136+ 7136
+1137+ 7136 CD 9A 54         call Score_ResetGameScore
+1138+ 7139 CD 27 52         call ResetItemsTable
+1139+ 713C CD 0F 61         call InitRoomEntryPositions
+1140+ 713F
+1141+ 713F AF               xor  a
+1142+ 7140 32 28 C0         ld   (current_room), a
+1143+ 7143 CD 30 40         call Mapper_SelectRoomBank
+1144+ 7146 21 00 80         ld   hl, CentralCavernLayout
+1145+ 7149 22 33 C0         ld   (room_ptr), hl
+1146+ 714C C9               ret
+1147+ 714D
 # file closed: inc/game.asm
-  38  7151
-  39  7151                  ; Grafica sprite di Willy in Banco 0 (sempre visibile in Pagina 1)
-  40  7151                  include "../data/datasprite.asm"
+  38  714D
+  39  714D                  ; Grafica sprite di Willy in Banco 0 (sempre visibile in Pagina 1)
+  40  714D                  include "../data/datasprite.asm"
 # file opened: data/datasprite.asm
-   1+ 7151
-   2+ 7151
-   3+ 7151
-   4+ 7151              ; -------------------------------------------------------------------
-   5+ 7151              ; Dati grafici (9 caratteri)
-   6+ 7151              ; -------------------------------------------------------------------
-   7+ 7151              Willy:
-   8+ 7151                  ; 8 caratteri per il player
-   9+ 7151 06 3E 7E 34      db %00000110, %00111110, %01111110, %00110100, %00111110, %00111100, %00011000, %00111100
-   9+ 7155 3E 3C 18 3C
-  10+ 7159 7E 7E F7 FB      db %01111110, %01111110, %11110111, %11111011, %00111100, %01110110, %01101110, %01110111
-  10+ 715D 3C 76 6E 77
-  11+ 7161 6E 6E 6E 76      db %01101110, %01101110, %01101110, %01110110, %00111100, %00011000, %00011000, %00011100
-  11+ 7165 3C 18 18 1C
-  12+ 7169 7E 7E F7 FB      db %01111110, %01111110, %11110111, %11111011, %00111100, %11101101, %11000111, %11100110
-  12+ 716D 3C ED C7 E6
-  13+ 7171 60 7C 7E 2C      db %01100000, %01111100, %01111110, %00101100, %01111100, %00111100, %00011000, %00111100
-  13+ 7175 7C 3C 18 3C
-  14+ 7179 7E 7E EF DF      db %01111110, %01111110, %11101111, %11011111, %00111100, %01101110, %01110110, %11101110
-  14+ 717D 3C 6E 76 EE
-  15+ 7181 76 76 76 6E      db %01110110, %01110110, %01110110, %01101110, %00111100, %00011000, %00011000, %00111000
-  15+ 7185 3C 18 18 38
-  16+ 7189 7E 7E EF DF      db %01111110, %01111110, %11101111, %11011111, %00111100, %10110111, %11100011, %01100111
-  16+ 718D 3C B7 E3 67
-  17+ 7191
-  18+ 7191                  ; 9° carattere per i bordi verticali
-  19+ 7191                  ;db %11111111, %10001000, %11111111, %00100010, %11111111, %10001000, %11111111, %00100100
-  20+ 7191
+   1+ 714D
+   2+ 714D
+   3+ 714D
+   4+ 714D              ; -------------------------------------------------------------------
+   5+ 714D              ; Dati grafici (9 caratteri)
+   6+ 714D              ; -------------------------------------------------------------------
+   7+ 714D              Willy:
+   8+ 714D                  ; 8 caratteri per il player
+   9+ 714D 06 3E 7E 34      db %00000110, %00111110, %01111110, %00110100, %00111110, %00111100, %00011000, %00111100
+   9+ 7151 3E 3C 18 3C
+  10+ 7155 7E 7E F7 FB      db %01111110, %01111110, %11110111, %11111011, %00111100, %01110110, %01101110, %01110111
+  10+ 7159 3C 76 6E 77
+  11+ 715D 6E 6E 6E 76      db %01101110, %01101110, %01101110, %01110110, %00111100, %00011000, %00011000, %00011100
+  11+ 7161 3C 18 18 1C
+  12+ 7165 7E 7E F7 FB      db %01111110, %01111110, %11110111, %11111011, %00111100, %11101101, %11000111, %11100110
+  12+ 7169 3C ED C7 E6
+  13+ 716D 60 7C 7E 2C      db %01100000, %01111100, %01111110, %00101100, %01111100, %00111100, %00011000, %00111100
+  13+ 7171 7C 3C 18 3C
+  14+ 7175 7E 7E EF DF      db %01111110, %01111110, %11101111, %11011111, %00111100, %01101110, %01110110, %11101110
+  14+ 7179 3C 6E 76 EE
+  15+ 717D 76 76 76 6E      db %01110110, %01110110, %01110110, %01101110, %00111100, %00011000, %00011000, %00111000
+  15+ 7181 3C 18 18 38
+  16+ 7185 7E 7E EF DF      db %01111110, %01111110, %11101111, %11011111, %00111100, %10110111, %11100011, %01100111
+  16+ 7189 3C B7 E3 67
+  17+ 718D
+  18+ 718D                  ; 9° carattere per i bordi verticali
+  19+ 718D                  ;db %11111111, %10001000, %11111111, %00100010, %11111111, %10001000, %11111111, %00100100
+  20+ 718D
 # file closed: data/datasprite.asm
-  41  7191
-  42  7191              Begin:
-  43  7191 31 00 F3         ld   sp, STACK_POINTER
-  44  7194
-  45  7194                  ; 0. Abilita la cartuccia anche in Pagina 2 ($8000..$BFFF)
-  46  7194                  ;    Il BIOS MSX all'avvio mappa automaticamente solo Pagina 1 ($4000..$7FFF).
-  47  7194 CD 38 01         call RSLREG                ; A = registro slot primari (porta $A8)
-  48  7197 0F               rrca
-  49  7198 0F               rrca
-  50  7199 E6 03            and  3                     ; A = slot primario di Pagina 1 (0..3)
-  51  719B 4F               ld   c, a
-  52  719C 06 00            ld   b, 0
-  53  719E 21 C1 FC         ld   hl, EXPTBL
-  54  71A1 09               add  hl, bc
-  55  71A2 7E               ld   a, (hl)               ; Bit 7 = 1 se lo slot primario e' espanso
-  56  71A3 E6 80            and  $80
-  57  71A5 28 0D            jr   z, .slot_not_exp
-  58  71A7 21 C5 FC         ld   hl, SLTTBL
-  59  71AA 09               add  hl, bc
-  60  71AB 7E               ld   a, (hl)               ; Registro mirror dei secondari
-  61  71AC 0F               rrca
-  62  71AD 0F               rrca
-  63  71AE E6 03            and  3                     ; Subslot di Pagina 1 (0..3)
-  64  71B0 07               rlca
-  65  71B1 07               rlca                       ; Sposta nei bit 2-3
-  66  71B2 F6 80            or   $80                   ; Imposta flag slot espanso (bit 7)
-  67  71B4              .slot_not_exp:
-  68  71B4 B1               or   c                     ; Combina slot primario (bit 0-1) -> A = Slot ID
-  69  71B5 26 80            ld   h, $80                ; HL = $8000 (Pagina 2)
-  70  71B7 CD 24 00         call ENASLT                ; Mappa la cartuccia anche in Pagina 2
-  71  71BA
-  72  71BA                  ; 1. Azzera tutta la memoria variabili in RAM ($C000..$C000+RAM_VARS_SIZE-1)
-  73  71BA 21 00 C0         ld   hl, $C000
-  74  71BD 11 01 C0         ld   de, $C001
-  75  71C0 01 A3 09         ld   bc, RAM_VARS_SIZE - 1
-  76  71C3 AF               xor  a
-  77  71C4 77               ld   (hl), a
-  78  71C5 ED B0            ldir
-  79  71C7
-  80  71C7                  ; 2. Inizializza il mapper ASCII-16 (Pagina 1 -> Banco 0, Pagina 2 -> Banco 1)
-  81  71C7 CD 10 40         call Mapper_Init
-  82  71CA
-  83  71CA                  ; 3. Disabilita il suono del click tastiera
-  84  71CA AF               xor  a
-  85  71CB 32 DB F3         ld   (CLIKSW), a
-  86  71CE
-  87  71CE                  ; 4. Inizializza l'audio PSG (AY-3-8910)
-  88  71CE CD 9F 40         call Audio_Init
-  89  71D1
-  90  71D1                  ; 5. Inizializza il VDP in SCREEN 2 con Name Table lineare 1:1
-  91  71D1 CD 3F 42         call VDP_SetScreen2
-  92  71D4
-  93  71D4                  ; 6. Installa l'hook VBlank su H.TIMI ($FD9F) per il timing a 50Hz
-  94  71D4 CD 4B 40         call InstallVBlankHook
-  95  71D7
-  96  71D7                  ; 7. Mostra la schermata iniziale (Title Screen)
-  97  71D7 C3 1D 6B         jp   ShowTitleScreen
-  98  71DA
-  99  71DA                  ; --- Tabelle Risorse Stanze ---
- 100  71DA                  include "resources.asm"
+  41  718D
+  42  718D              Begin:
+  43  718D 31 00 F3         ld   sp, STACK_POINTER
+  44  7190
+  45  7190                  ; 0. Abilita la cartuccia anche in Pagina 2 ($8000..$BFFF)
+  46  7190                  ;    Il BIOS MSX all'avvio mappa automaticamente solo Pagina 1 ($4000..$7FFF).
+  47  7190 CD 38 01         call RSLREG                ; A = registro slot primari (porta $A8)
+  48  7193 0F               rrca
+  49  7194 0F               rrca
+  50  7195 E6 03            and  3                     ; A = slot primario di Pagina 1 (0..3)
+  51  7197 4F               ld   c, a
+  52  7198 06 00            ld   b, 0
+  53  719A 21 C1 FC         ld   hl, EXPTBL
+  54  719D 09               add  hl, bc
+  55  719E 7E               ld   a, (hl)               ; Bit 7 = 1 se lo slot primario e' espanso
+  56  719F E6 80            and  $80
+  57  71A1 28 0D            jr   z, .slot_not_exp
+  58  71A3 21 C5 FC         ld   hl, SLTTBL
+  59  71A6 09               add  hl, bc
+  60  71A7 7E               ld   a, (hl)               ; Registro mirror dei secondari
+  61  71A8 0F               rrca
+  62  71A9 0F               rrca
+  63  71AA E6 03            and  3                     ; Subslot di Pagina 1 (0..3)
+  64  71AC 07               rlca
+  65  71AD 07               rlca                       ; Sposta nei bit 2-3
+  66  71AE F6 80            or   $80                   ; Imposta flag slot espanso (bit 7)
+  67  71B0              .slot_not_exp:
+  68  71B0 B1               or   c                     ; Combina slot primario (bit 0-1) -> A = Slot ID
+  69  71B1 26 80            ld   h, $80                ; HL = $8000 (Pagina 2)
+  70  71B3 CD 24 00         call ENASLT                ; Mappa la cartuccia anche in Pagina 2
+  71  71B6
+  72  71B6                  ; 1. Azzera tutta la memoria variabili in RAM ($C000..$C000+RAM_VARS_SIZE-1)
+  73  71B6 21 00 C0         ld   hl, $C000
+  74  71B9 11 01 C0         ld   de, $C001
+  75  71BC 01 A3 09         ld   bc, RAM_VARS_SIZE - 1
+  76  71BF AF               xor  a
+  77  71C0 77               ld   (hl), a
+  78  71C1 ED B0            ldir
+  79  71C3
+  80  71C3                  ; 2. Inizializza il mapper ASCII-16 (Pagina 1 -> Banco 0, Pagina 2 -> Banco 1)
+  81  71C3 CD 10 40         call Mapper_Init
+  82  71C6
+  83  71C6                  ; 3. Disabilita il suono del click tastiera
+  84  71C6 AF               xor  a
+  85  71C7 32 DB F3         ld   (CLIKSW), a
+  86  71CA
+  87  71CA                  ; 4. Inizializza l'audio PSG (AY-3-8910)
+  88  71CA CD 9F 40         call Audio_Init
+  89  71CD
+  90  71CD                  ; 5. Inizializza il VDP in SCREEN 2 con Name Table lineare 1:1
+  91  71CD CD 3F 42         call VDP_SetScreen2
+  92  71D0
+  93  71D0                  ; 6. Installa l'hook VBlank su H.TIMI ($FD9F) per il timing a 50Hz
+  94  71D0 CD 4B 40         call InstallVBlankHook
+  95  71D3
+  96  71D3                  ; 7. Mostra la schermata iniziale (Title Screen)
+  97  71D3 C3 01 6B         jp   ShowTitleScreen
+  98  71D6
+  99  71D6                  ; --- Tabelle Risorse Stanze ---
+ 100  71D6                  include "resources.asm"
 # file opened: inc/resources.asm
-   1+ 71DA              ;===========================================================================
-   2+ 71DA              ; resources.asm - Room Tables and Bank Mapping for MSX Manic Miner
-   3+ 71DA              ;===========================================================================
-   4+ 71DA
-   5+ 71DA              RoomsListTable:
-   6+ 71DA 00 80            dw CentralCavernLayout              ; 00
-   7+ 71DC 00 84            dw TheColdRoomLayout                ; 01
-   8+ 71DE 00 88            dw TheMenagerieLayout               ; 02
-   9+ 71E0 00 8C            dw AbandonedUraniumWorkingsLayout   ; 03
-  10+ 71E2 00 90            dw EugeneLairLayout                 ; 04
-  11+ 71E4 00 94            dw ProcessingPlantLayout            ; 05
-  12+ 71E6 00 98            dw TheVatLayout                     ; 06
-  13+ 71E8 00 9C            dw MinerWillymeetstheKongBeastLayout ; 07
-  14+ 71EA 00 A0            dw WackyAmoebatronsLayout           ; 08
-  15+ 71EC 00 A4            dw TheEndorianForestLayout          ; 09
-  16+ 71EE 00 A8            dw AttackoftheMutantTelephonesLayout ; 10
-  17+ 71F0 00 AC            dw ReturnoftheAlienKongBeastLayout  ; 11
-  18+ 71F2 00 B0            dw OreRefineryLayout                ; 12
-  19+ 71F4 00 B4            dw SkylabLandingBayLayout           ; 13
-  20+ 71F6 00 B8            dw TheBanckLayout                   ; 14
-  21+ 71F8 00 BC            dw TheSixteenthCavernLayout         ; 15
-  22+ 71FA 00 80            dw TheWarehouseLayout               ; 16
-  23+ 71FC 00 84            dw AmoebatronsRevengeLayout         ; 17
-  24+ 71FE 00 88            dw SolarPowerGeneratorLayout        ; 18
-  25+ 7200 00 8C            dw TheFinalBarrierLayout            ; 19
-  26+ 7202              RoomsListTableEnd:
-  27+ 7202
-  28+ 7202              RoomsBankTable:
-  29+ 7202 01 01 01 01      db 1, 1, 1, 1, 1, 1, 1, 1           ; Stanze 00..07 in Banco 1
-  29+ 7206 01 01 01 01
-  30+ 720A 01 01 01 01      db 1, 1, 1, 1, 1, 1, 1, 1           ; Stanze 08..15 in Banco 1
-  30+ 720E 01 01 01 01
-  31+ 7212 02 02 02 02      db 2, 2, 2, 2                       ; Stanze 16..19 in Banco 2
-  32+ 7216
+   1+ 71D6              ;===========================================================================
+   2+ 71D6              ; resources.asm - Room Tables and Bank Mapping for MSX Manic Miner
+   3+ 71D6              ;===========================================================================
+   4+ 71D6
+   5+ 71D6              RoomsListTable:
+   6+ 71D6 00 80            dw CentralCavernLayout              ; 00
+   7+ 71D8 00 84            dw TheColdRoomLayout                ; 01
+   8+ 71DA 00 88            dw TheMenagerieLayout               ; 02
+   9+ 71DC 00 8C            dw AbandonedUraniumWorkingsLayout   ; 03
+  10+ 71DE 00 90            dw EugeneLairLayout                 ; 04
+  11+ 71E0 00 94            dw ProcessingPlantLayout            ; 05
+  12+ 71E2 00 98            dw TheVatLayout                     ; 06
+  13+ 71E4 00 9C            dw MinerWillymeetstheKongBeastLayout ; 07
+  14+ 71E6 00 A0            dw WackyAmoebatronsLayout           ; 08
+  15+ 71E8 00 A4            dw TheEndorianForestLayout          ; 09
+  16+ 71EA 00 A8            dw AttackoftheMutantTelephonesLayout ; 10
+  17+ 71EC 00 AC            dw ReturnoftheAlienKongBeastLayout  ; 11
+  18+ 71EE 00 B0            dw OreRefineryLayout                ; 12
+  19+ 71F0 00 B4            dw SkylabLandingBayLayout           ; 13
+  20+ 71F2 00 B8            dw TheBanckLayout                   ; 14
+  21+ 71F4 00 BC            dw TheSixteenthCavernLayout         ; 15
+  22+ 71F6 00 80            dw TheWarehouseLayout               ; 16
+  23+ 71F8 00 84            dw AmoebatronsRevengeLayout         ; 17
+  24+ 71FA 00 88            dw SolarPowerGeneratorLayout        ; 18
+  25+ 71FC 00 8C            dw TheFinalBarrierLayout            ; 19
+  26+ 71FE              RoomsListTableEnd:
+  27+ 71FE
+  28+ 71FE              RoomsBankTable:
+  29+ 71FE 01 01 01 01      db 1, 1, 1, 1, 1, 1, 1, 1           ; Stanze 00..07 in Banco 1
+  29+ 7202 01 01 01 01
+  30+ 7206 01 01 01 01      db 1, 1, 1, 1, 1, 1, 1, 1           ; Stanze 08..15 in Banco 1
+  30+ 720A 01 01 01 01
+  31+ 720E 02 02 02 02      db 2, 2, 2, 2                       ; Stanze 16..19 in Banco 2
+  32+ 7212
 # file closed: inc/resources.asm
- 101  7216
- 102  7216              ; --- Riempimento Banco 0 a 16 KB ($4000..$7FFF) ---
- 103  7216 00 00 00...      ds   $8000 - $
+ 101  7212
+ 102  7212              ; --- Riempimento Banco 0 a 16 KB ($4000..$7FFF) ---
+ 103  7212 00 00 00...      ds   $8000 - $
  104  8000              Bank0_End:
  105  8000
  106  8000              ; ===========================================================================

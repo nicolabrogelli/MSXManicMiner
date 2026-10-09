@@ -13,7 +13,6 @@ title_str_ctrl_2:   db "      ENTER: START GAME     "
 title_str_credit:   db " 2026 8BIT SOFTWARE PROJECT "
 
 game_over_str:      db "       G A M E   O V E R    "
-play_again_str:     db "      CONTINUE? (Y/N)       "
 victory_str_1:      db "      CONGRATULATIONS!      "
 victory_str_2:      db "WILLY HAS ESCAPED THE MINES!"
 victory_str_3:      db "      YOU HAVE WON!         "
@@ -864,8 +863,15 @@ Boot_Graphic:
 ; Schermata di Vittoria
 ;---------------------------------------------------------------------------
 TriggerVictory:
+    ; Silenzia PSG e interrompe la musica di sottofondo
+    call Audio_Init
+
     call Score_CheckAndUpdateHighScore
     call VDP_ClearScreenBlack
+
+    ; Bordo a nero
+    xor  a
+    call VDP_SetBorderColor
 
     ld   hl, victory_str_1
     ld   b, 6
@@ -888,40 +894,55 @@ TriggerVictory:
     ld   d, $31                ; Verde brillante
     call VDP_PrintString
 
-    ld   hl, play_again_str
-    ld   b, 14
-    ld   c, 2
-    ld   e, 28
-    ld   d, $F1                ; Bianco
-    call VDP_PrintString
-
-.wait_choice:
+    ; Attendi rilascio preventivo dei tasti ENTER (Row 7, Bit 7) e SPAZIO (Row 8, Bit 0)
+.wait_init_rel:
     halt
-    ; Controlla Y: Row 5, Bit 6 = 0
-    ld   a, 5
-    call SNSMAT
-    bit  6, a
-    jr   z, .play_again
-
-    ; Controlla N: Row 4, Bit 3 = 0
-    ld   a, 4
-    call SNSMAT
-    bit  3, a
-    jr   z, .quit_title
-
-    ; Controlla ENTER: Row 7, Bit 7 = 0
     ld   a, 7
     call SNSMAT
     bit  7, a
-    jr   z, .play_again
+    jr   z, .wait_init_rel
+    ld   a, 8
+    call SNSMAT
+    bit  0, a
+    jr   z, .wait_init_rel
 
-    jr   .wait_choice
+    ; Mostra la schermata e attendi pressione di un tasto o timeout (~10s a 50Hz)
+    ld   bc, 500
+.wait_victory:
+    halt
 
-.play_again:
-    call ResetFullGameState
-    jp   LoadRoomAndRestart
+    ; Controlla ENTER
+    ld   a, 7
+    call SNSMAT
+    bit  7, a
+    jr   z, .victory_key_pressed
 
-.quit_title:
+    ; Controlla SPAZIO
+    ld   a, 8
+    call SNSMAT
+    bit  0, a
+    jr   z, .victory_key_pressed
+
+    dec  bc
+    ld   a, b
+    or   c
+    jr   nz, .wait_victory
+    jr   .victory_done
+
+.victory_key_pressed:
+    ; Attendi rilascio tasti prima di tornare al titolo
+.wait_victory_rel:
+    halt
+    ld   a, 7
+    call SNSMAT
+    bit  7, a
+    jr   z, .wait_victory_rel
+    ld   a, 8
+    call SNSMAT
+    bit  0, a
+    jr   z, .wait_victory_rel
+
+.victory_done:
     jp   ShowTitleScreen
 
 ;---------------------------------------------------------------------------
