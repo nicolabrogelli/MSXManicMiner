@@ -1007,13 +1007,10 @@ Gfx_GetCell8Bytes:
 .c8_p_col_0:
     xor  a                     ; DeltaCol = 0
 .c8_p_got_col:
-    pop  hl                    ; L = DeltaRow (0 o 1)
-    ld   h, 0
-    bit  0, l
-    jr   z, .c8_p_no_row16
-    ld   h, 16
-.c8_p_no_row16:
-    add  a, h                  ; A = DeltaRow * 16 + DeltaCol
+    ld   l, a                  ; L = DeltaCol (0 o 1)
+    pop  af                    ; A = DeltaRow (0 o 1)
+    rlca : rlca : rlca : rlca  ; A = DeltaRow * 16
+    add  a, l                  ; A = DeltaRow * 16 + DeltaCol
     inc  a                     ; + 1 (salta attributo)
     ld   l, a
     ld   h, 0                  ; HL = Offset da OFFSET_PORTAL
