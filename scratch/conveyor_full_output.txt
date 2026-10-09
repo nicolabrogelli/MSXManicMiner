@@ -1,0 +1,21 @@
+=== TEST 1: Conveyor dragging Willy without input ===
+T1 Start                 : X=120 Y= 56 on_ground=1 vy=  0 jd=0 jp=0 cid=0 cc=0
+T1 After 0.2s            : X=114 Y= 56 on_ground=1 vy=  0 jd=0 jp=0 cid=0 cc=1
+
+=== TEST 2: Vertical Jump on Conveyor (Space only) ===
+T2 Init                  : X=120 Y= 56 on_ground=1 vy=  0 jd=0 jp=0 cid=0 cc=0
+T2 Frame 1 (jumped)      : X=112 Y= 51 on_ground=0 vy=  5 jd=0 jp=0 cid=0 cc=0
+T2 Mid-air               : X=112 Y= 40 on_ground=0 vy=  3 jd=0 jp=0 cid=0 cc=0
+T2 Landed & Dragged      : X=112 Y= 37 on_ground=0 vy=255 jd=0 jp=0 cid=0 cc=0
+
+=== TEST 3: Jump Right against Conveyor (Space + P) ===
+T3 Init                  : X=120 Y= 56 on_ground=1 vy=  0 jd=0 jp=0 cid=0 cc=0
+T3 Frame 1 (jumped)      : X=122 Y= 51 on_ground=0 vy=  5 jd=2 jp=0 cid=2 cc=0
+T3 Mid-air               : X=131 Y= 40 on_ground=0 vy=  3 jd=2 jp=0 cid=0 cc=0
+T3 Landed                : X=158 Y= 48 on_ground=1 vy=  0 jd=0 jp=0 cid=0 cc=0
+
+=== TEST 4: Jump Left with Conveyor (Space + O) ===
+T4 Init                  : X=120 Y= 56 on_ground=1 vy=  0 jd=0 jp=0 cid=0 cc=0
+T4 Frame 1 (jumped)      : X=120 Y= 56 on_ground=1 vy=  0 jd=0 jp=0 cid=0 cc=0
+T4 Mid-air               : X=120 Y= 56 on_ground=1 vy=  0 jd=0 jp=0 cid=0 cc=0
+T4 Landed                : X=120 Y= 56 on_ground=1 vy=  0 jd=0 jp=0 cid=0 cc=0

@@ -1,0 +1,9 @@
+=== TEST: Willy on Conveyor, pressing ONLY Space (Jump) ===
+Init on conveyor         : X=120 Y= 56 on_ground=1 vy=  0 jd=0 jp=0 cid=0 cc=0
+Frame 1 (Space down)     : X=120 Y= 51 on_ground=0 vy=  5 jd=0 jp=0 cid=0 cc=0
+Frame 2                  : X=120 Y= 47 on_ground=0 vy=  4 jd=0 jp=0 cid=0 cc=0
+Frame 3                  : X=120 Y= 43 on_ground=0 vy=  4 jd=0 jp=0 cid=0 cc=0
+Frame 4                  : X=120 Y= 43 on_ground=0 vy=  4 jd=0 jp=0 cid=0 cc=0
+Frame 5                  : X=120 Y= 40 on_ground=0 vy=  3 jd=0 jp=0 cid=0 cc=0
+Mid-jump                 : X=120 Y= 36 on_ground=0 vy=  1 jd=0 jp=0 cid=0 cc=0
+Landed                   : X=120 Y= 44 on_ground=0 vy=253 jd=0 jp=0 cid=0 cc=0

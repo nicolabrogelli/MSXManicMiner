@@ -1,0 +1,4 @@
+T4 Init                  : X=120 Y= 56 on_ground=1 vy=  0 jd=0 jp=0 cid=0 cc=0
+T4 Frame 1 (jumped)      : X=118 Y= 51 on_ground=0 vy=  5 jd=1 jp=0 cid=1 cc=1
+T4 Mid-air               : X=109 Y= 40 on_ground=0 vy=  3 jd=1 jp=0 cid=0 cc=0
+T4 Landed                : X= 82 Y= 48 on_ground=0 vy=252 jd=1 jp=0 cid=0 cc=0

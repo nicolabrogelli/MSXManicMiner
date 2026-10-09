@@ -52,6 +52,16 @@ MovePlayer:
     jp   movePlayer_left
 
 .on_conveyor_ground:
+    ; Se jump_pressed è attivo e non c'è input direzionale (bit 0 = 0 e bit 1 = 0 in D),
+    ; Willy inizia un salto verticale verso l'alto: non muovere orizzontalmente!
+    ld   a, (jump_pressed)
+    or   a
+    jr   z, .conv_check_dir
+    ld   a, d
+    and  3                     ; bit 0 = Sinistra, bit 1 = Destra
+    ret  z                     ; Nessun tasto direzionale: salto verticale, resta fermo!
+
+.conv_check_dir:
     ld   a, (conveyor_dir)
     or   a
     jr   nz, .conv_right
@@ -71,7 +81,6 @@ MovePlayer:
     ld   (conveyor_caught), a
     ld   a, 1
     ld   (direction), a
-    ld   (current_input_dir), a
     ld   ix, flags
     set  0, (ix)
     ld   bc, (PlayerPos)
@@ -93,7 +102,6 @@ MovePlayer:
     ld   (conveyor_caught), a
     ld   a, 2
     ld   (direction), a
-    ld   (current_input_dir), a
     ld   ix, flags
     set  0, (ix)
     ld   bc, (PlayerPos)
