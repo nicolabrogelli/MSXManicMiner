@@ -82,9 +82,9 @@ TheEndorianForestLayout:
 	DEFW 23681	;Location in the attribute buffer at 23552: (4,1) (see 32876)
 	DEFB 0	;Jumping animation counter (see 32878)
 	
-	DEFB 0	;Direction (left)
-	DEFW 28691	;Location in the screen buffer at 28672: (0,19)
-	DEFB 1	;Length
+	DEFB 0	;Direction (unused)
+	DEFW 0	;Location (unused)
+	DEFB 0	;Length (0 = no conveyor)
 	
 	DEFB 2	;Border colour
 	

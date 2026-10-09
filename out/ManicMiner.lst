@@ -14305,9 +14305,9 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   82++A66C 81 5C        	DEFW 23681	;Location in the attribute buffer at 23552: (4,1) (see 32876)
   83++A66E 00           	DEFB 0	;Jumping animation counter (see 32878)
   84++A66F
-  85++A66F 00           	DEFB 0	;Direction (left)
-  86++A670 13 70        	DEFW 28691	;Location in the screen buffer at 28672: (0,19)
-  87++A672 01           	DEFB 1	;Length
+  85++A66F 00           	DEFB 0	;Direction (unused)
+  86++A670 00 00        	DEFW 0	;Location (unused)
+  87++A672 00           	DEFB 0	;Length (0 = no conveyor)
   88++A673
   89++A673 02           	DEFB 2	;Border colour
   90++A674
