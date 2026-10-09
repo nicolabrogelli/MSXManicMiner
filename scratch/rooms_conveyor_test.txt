@@ -1,0 +1,10 @@
+Menagerie Init                : Room= 2 X= 70 Y= 56 og=1 jd=0 jp=0 | ConvRow= 9 ConvCol= 6 ConvDir=0
+Menagerie After Drag          : Room= 2 X= 60 Y= 56 og=1 jd=0 jp=0 | ConvRow= 9 ConvCol= 6 ConvDir=0
+Menagerie Jump Frame 1        : Room= 2 X= 60 Y= 51 og=0 jd=0 jp=0 | ConvRow= 9 ConvCol= 6 ConvDir=0
+Menagerie Mid-Jump            : Room= 2 X= 60 Y= 40 og=0 jd=0 jp=0 | ConvRow= 9 ConvCol= 6 ConvDir=0
+Menagerie Landed              : Room= 2 X= 60 Y= 36 og=0 jd=0 jp=0 | ConvRow= 9 ConvCol= 6 ConvDir=0
+Uranium Init                  : Room= 3 X= 16 Y= 64 og=1 jd=0 jp=0 | ConvRow=10 ConvCol= 1 ConvDir=1
+Uranium After Drag            : Room= 3 X= 28 Y= 64 og=1 jd=0 jp=0 | ConvRow=10 ConvCol= 1 ConvDir=1
+Uranium Jump Frame 1          : Room= 3 X= 28 Y= 64 og=1 jd=0 jp=0 | ConvRow=10 ConvCol= 1 ConvDir=1
+Uranium Mid-Jump              : Room= 3 X= 32 Y= 69 og=0 jd=0 jp=0 | ConvRow=10 ConvCol= 1 ConvDir=1
+Uranium Landed                : Room= 3 X= 32 Y=104 og=1 jd=0 jp=0 | ConvRow=10 ConvCol= 1 ConvDir=1

@@ -134,7 +134,7 @@ AbandonedUraniumWorkingsWillyAppearanceAndPosition:
 ;The next four bytes are copied to 32879 and specify the direction, location and length of the conveyor.
 AbandonedUraniumWorkingsConveyorData:
 	DEFB 1			;Direction (right)
-	DEFW 30817		;Location in the screen buffer at 28672: (11,1) -> Layout Row 10, Col 1
+	DEFW 30785		;Location in the screen buffer at 28672: (10,1)
 	DEFB 3			;Length
 	
 AbandonedUraniumWorkingsBorderColor:

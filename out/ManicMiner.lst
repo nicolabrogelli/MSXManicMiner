@@ -11853,8 +11853,8 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  133++8A6F
  134++8A6F              ;The next four bytes are copied to 32879 and specify the direction, location and length of the conveyor.
  135++8A6F              TheMenagerieConveyorData:
- 136++8A6F 01           	DEFB 1			;Direction (right)
- 137++8A70 46 78        	DEFW 30790		;Location in the screen buffer at 28672: (10,6) -> Layout Row 9, Col 6
+ 136++8A6F 00           	DEFB 0			;Direction (left)
+ 137++8A70 26 78        	DEFW 30758		;Location in the screen buffer at 28672: (9,6)
  138++8A72 06           	DEFB 6			;Length
  139++8A73
  140++8A73              TheMenagerieBorderColor:
@@ -12256,7 +12256,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  134++8E6F              ;The next four bytes are copied to 32879 and specify the direction, location and length of the conveyor.
  135++8E6F              AbandonedUraniumWorkingsConveyorData:
  136++8E6F 01           	DEFB 1			;Direction (right)
- 137++8E70 61 78        	DEFW 30817		;Location in the screen buffer at 28672: (11,1) -> Layout Row 10, Col 1
+ 137++8E70 41 78        	DEFW 30785		;Location in the screen buffer at 28672: (10,1)
  138++8E72 03           	DEFB 3			;Length
  139++8E73
  140++8E73              AbandonedUraniumWorkingsBorderColor:
