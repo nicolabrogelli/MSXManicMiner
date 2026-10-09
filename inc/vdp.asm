@@ -1060,36 +1060,31 @@ Gfx_GetCell8Bytes:
     or   a
     jr   z, .c8_crumble_intact
 
-    ; Cella in sgretolamento: fallback su scanline
-    push bc
-    push de
+    cp   8
+    jp   nc, .c8_zero          ; Se Stage >= 8, riempi a 0 (8 byte)
+
+    ; Stage è 1..7:
+    ; Le prime Stage scanline sono vuote (0), le rimanenti (8 - Stage)
+    ; scanline contengono i primi (8 - Stage) byte del bitmap di Tile 2.
+    ld   b, a                  ; B = Stage (numero di scanline cancellate)
+    neg                        ; A = -Stage
+    add  a, 8                  ; A = 8 - Stage (numero di scanline da copiare)
+    ld   c, a                  ; C = 8 - Stage
+    ld   hl, (room_tile_table + 4) ; HL = puntatore bitmap Tile 2
     xor  a
-    ld   (sprite_shift), a     ; usa sprite_shift come contatore linea temporaneo (0..7)
-.c8_crumble_loop:
-    push bc
-    push de
-    ld   a, c
-    rlca : rlca : rlca        ; Col * 8
-    ld   e, a
-    ld   a, b                  ; Row
-    rlca : rlca : rlca        ; Row * 8
-    ld   hl, sprite_shift
-    add  a, (hl)
-    ld   d, a                  ; D = Y pixel
-    ld   a, e                  ; A = X pixel
-    call Gfx_GetBackgroundByte
-    pop  de
-    pop  bc
+.c8_crumb_zeros:
     ld   (de), a
     inc  de
-    ld   hl, sprite_shift
-    inc  (hl)
+    djnz .c8_crumb_zeros
+
+    ld   b, c                  ; B = 8 - Stage
+.c8_crumb_copy:
     ld   a, (hl)
-    cp   8
-    jr   c, .c8_crumble_loop
-    pop  de
-    pop  bc
-    jr   .c8_done
+    ld   (de), a
+    inc  hl
+    inc  de
+    djnz .c8_crumb_copy
+    jp   .c8_done
 
 .c8_crumble_intact:
     ld   a, 2
