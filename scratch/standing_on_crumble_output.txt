@@ -1,0 +1,9 @@
+=== TEST: Willy standing ON crumbling tile, jumps ===
+Init                : X= 16 Y=104 on_ground=1 vy=  0 jd=0 jp=0 jprev=0
+Standing            : X= 16 Y=104 on_ground=1 vy=  0 jd=0 jp=0 jprev=0
+Frame 1             : X= 18 Y= 99 on_ground=0 vy=  5 jd=2 jp=0 jprev=1
+Frame 2             : X= 18 Y= 99 on_ground=0 vy=  5 jd=2 jp=0 jprev=1
+Frame 3             : X= 21 Y= 95 on_ground=0 vy=  4 jd=2 jp=0 jprev=1
+Frame 4             : X= 24 Y= 91 on_ground=0 vy=  4 jd=2 jp=0 jprev=1
+Mid-jump            : X= 36 Y= 84 on_ground=0 vy=  1 jd=2 jp=0 jprev=1
+Landed              : X= 48 Y= 88 on_ground=1 vy=  0 jd=0 jp=0 jprev=0

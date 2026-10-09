@@ -1,0 +1,5 @@
+=== START Central Cavern ===
+Pos: X=16, Y=104
+At Left Wall: X=8, Y=104, on_ground=1
+After Jump at Wall: X=8, Y=86, vy=2, jp=0, on_ground=0
+After Jump+Right from wall: X=8, Y=85

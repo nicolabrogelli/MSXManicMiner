@@ -1,0 +1,19 @@
+=== SCENARIO A: Jump + Right while touching WALL ===
+A Init              : X= 32 Y=104 on_ground=1 vy=  0 jd=0 jp=0 jprev=0
+A Frame 1           : X= 32 Y= 99 on_ground=0 vy=  5 jd=2 jp=0 jprev=1
+A Frame 2           : X= 35 Y= 95 on_ground=0 vy=  4 jd=2 jp=0 jprev=1
+A Frame 3           : X= 38 Y= 91 on_ground=0 vy=  4 jd=2 jp=0 jprev=1
+A Frame 4           : X= 41 Y= 88 on_ground=0 vy=  3 jd=2 jp=0 jprev=1
+A Frame 5           : X= 41 Y= 88 on_ground=0 vy=  3 jd=2 jp=0 jprev=1
+A Mid-jump          : X= 53 Y= 84 on_ground=0 vy=  0 jd=2 jp=0 jprev=1
+A Landed            : X= 62 Y= 88 on_ground=1 vy=  0 jd=0 jp=0 jprev=0
+
+=== SCENARIO B: Jump + Right while touching CRUMBLING ===
+B Init              : X=112 Y=104 on_ground=1 vy=  0 jd=0 jp=0 jprev=0
+B Frame 1           : X=114 Y= 99 on_ground=0 vy=  5 jd=2 jp=0 jprev=1
+B Frame 2           : X=117 Y= 95 on_ground=0 vy=  4 jd=2 jp=0 jprev=1
+B Frame 3           : X=120 Y= 91 on_ground=0 vy=  4 jd=2 jp=0 jprev=1
+B Frame 4           : X=120 Y= 91 on_ground=0 vy=  4 jd=2 jp=0 jprev=1
+B Frame 5           : X=123 Y= 88 on_ground=0 vy=  3 jd=2 jp=0 jprev=1
+B Mid-jump          : X=132 Y= 84 on_ground=0 vy=  1 jd=2 jp=0 jprev=1
+B Landed            : X=144 Y= 88 on_ground=1 vy=  0 jd=0 jp=0 jprev=0

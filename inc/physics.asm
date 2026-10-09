@@ -1221,6 +1221,12 @@ CheckWillyWallCollision:
     jr   c, .collision
     
     ; 3. Punto inferiore: (X, Y + 15)
+    ; Se Willy è in aria (on_ground == 0), non controlla i piedi per permettere
+    ; di scavalcare gli ostacoli alti 1 tile senza azzerare jump_dir.
+    ld   a, (on_ground)
+    or   a
+    jr   z, .no_feet_air
+
     pop  bc
     push bc
     ld   a, b
@@ -1228,7 +1234,8 @@ CheckWillyWallCollision:
     ld   b, a
     call CheckWallCell
     jr   c, .collision
-    
+
+.no_feet_air:
     pop  bc
     or   a                 ; Reset carry (nessuna collisione)
     ret

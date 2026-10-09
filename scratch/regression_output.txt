@@ -1,0 +1,17 @@
+=== REGRESSION 1: Ground walk collision against wall ===
+Reg1 Init                : X= 30 Y=104 on_ground=1 vy=  0 jd=0 jp=0
+Reg1 After Walk Right    : X= 32 Y=104 on_ground=1 vy=  0 jd=0 jp=0
+PASS: Ground walk blocked by wall (X=32 <= 32)
+
+=== REGRESSION 2: Jump against TALL WALL (2 tiles high) ===
+Reg2 Init                : X= 32 Y=104 on_ground=1 vy=  0 jd=0 jp=0
+Reg2 Frame 2             : X= 32 Y= 95 on_ground=0 vy=  4 jd=0 jp=0
+Reg2 Mid-jump            : X= 32 Y= 85 on_ground=0 vy=  1 jd=0 jp=0
+Reg2 Landed              : X= 32 Y= 89 on_ground=0 vy=254 jd=0 jp=0
+PASS: Jump stopped by tall wall (X=32 <= 32)
+
+=== REGRESSION 3: Head hitting ceiling ===
+Reg3 Init                : X= 16 Y=104 on_ground=1 vy=  0 jd=0 jp=0
+Reg3 Bonk Check          : X= 16 Y= 96 on_ground=0 vy=  0 jd=0 jp=0
+Reg3 Landed              : X= 16 Y=104 on_ground=1 vy=  0 jd=0 jp=0
+PASS: Ceiling collision executed

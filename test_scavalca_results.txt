@@ -1,0 +1,6 @@
+=== Positioned in front of obstacle ===
+Pos: X=88, Y=80, on_ground=1
+Frame +1: X=93, Y=71, on_ground=0, vy=4, jump_dir=2, jp=0
+Frame +2: X=96, Y=67, on_ground=0, vy=4, jump_dir=2
+Frame +3: X=102, Y=62, on_ground=0, vy=2, jump_dir=2
+End of jump: X=117, Y=61, on_ground=0
