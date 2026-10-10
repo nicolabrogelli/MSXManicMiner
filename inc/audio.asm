@@ -7,13 +7,33 @@
 
 ;---------------------------------------------------------------------------
 ; Audio_Init
-; Inizializza il PSG AY-3-8910 per MSX1
+; Inizializza il PSG AY-3-8910 per MSX1 e silenzia tutti i canali
 ;---------------------------------------------------------------------------
 Audio_Init:
+    push af
+    push de
+
     ; Mixer (Reg 7): Canale A, B e C tono attivo, rumore disattivato ($B8 = %10111000)
     ld   a, 7
     ld   e, %10111000
     call WRTPSG
+
+    pop  de
+    pop  af
+    call Audio_SilenceAll
+    ret
+
+;---------------------------------------------------------------------------
+; Audio_SilenceAll
+; Silenzia immediatamente tutti i canali del PSG (Volume A, B, C = 0)
+; e azzera tutti gli stati/timer di salto, raccolta e musica.
+; Preserva tutti i registri CPU.
+;---------------------------------------------------------------------------
+Audio_SilenceAll:
+    push af
+    push bc
+    push de
+    push hl
 
     ; Volume Canale A = 0 (Muto)
     ld   a, 8
@@ -38,6 +58,11 @@ Audio_Init:
     ld   (Audio_music_note_idx), a
     ld   a, 1
     ld   (Audio_music_frame_counter), a
+
+    pop  hl
+    pop  de
+    pop  bc
+    pop  af
     ret
 
 ;---------------------------------------------------------------------------

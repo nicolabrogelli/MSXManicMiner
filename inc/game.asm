@@ -184,6 +184,9 @@ ShowTitleScreen:
 LoadRoomAndRestart:
     ld   sp, STACK_POINTER
 
+    ; Inizializza l'audio e assicura il silenzio assoluto durante il caricamento a schermo nero
+    call Audio_Init
+
     ld   a, (current_room)
     call Mapper_SelectRoomBank
 
@@ -369,6 +372,9 @@ willy_dies:
 .death_impact_pause:
     halt
     djnz .death_impact_pause
+
+    ; Silenzia tutti i canali audio prima dello schermo nero di morte
+    call Audio_SilenceAll
 
     call VDP_ClearScreenBlack
 
@@ -1005,7 +1011,13 @@ CheckPortalTransition:
 ; Avanzamento alla stanza successiva
 ;---------------------------------------------------------------------------
 TriggerPortalTransition:
+    ; Arresta immediatamente musica e salto appena si tocca il portale
+    call Audio_SilenceAll
+
     call Air_DepleteCountdown
+
+    ; Arresta completamente ogni suono (incluso l'ultimo beep dell'aria su Canale C)
+    call Audio_SilenceAll
 
     ld   a, (current_room)
     inc  a
@@ -1039,6 +1051,7 @@ TriggerPortalTransition:
     IF ENABLE_VICTORY_SCREEN != 0
     jp   TriggerVictory
     ELSE
+    call Audio_SilenceAll
     xor  a
     ld   (current_room), a
     call Mapper_SelectRoomBank
