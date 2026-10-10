@@ -1,0 +1,14 @@
+=== TEST 1: 3-TILE HIGH UNREACHABLE WALL (HEIGHT 24px) ===
+T1 Init                       : X= 48 Y= 88 on_ground=1 vy=  0 jf= 0 jd=0
+T1 Finished                   : X= 56 Y= 88 on_ground=1 vy=  0 jf= 0 jd=0
+PASS: Willy did NOT snap onto unreachable Row 10 (Y=88 != 64)!
+
+=== TEST 2: LEGITIMATE JUMP TO 2-TILE ELEVATION ===
+T2 Init                       : X= 16 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Finished                   : X= 42 Y= 88 on_ground=1 vy=  0 jf= 0 jd=0
+PASS: Legitimate landing on Row 13 platform succeeded (Y=88, on_ground=1)!
+
+=== TEST 3: NORMAL FLAT JUMP ===
+T3 Init                       : X= 48 Y= 88 on_ground=1 vy=  0 jf= 0 jd=0
+T3 Finished                   : X= 84 Y= 88 on_ground=1 vy=  0 jf= 0 jd=0
+PASS: Flat jump landed at X=84 (exactly 36px reach), Y=88, on_ground=1!

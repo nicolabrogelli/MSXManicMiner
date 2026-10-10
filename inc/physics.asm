@@ -81,6 +81,12 @@ Phys_CheckSolid:
     or   a
     sbc  hl, de
     jr   z, .solid
+
+    ld   hl, (room_ptr)
+    ld   de, SkylabLandingBayLayout
+    or   a
+    sbc  hl, de
+    jr   z, .solid
     
 .not_solid:
     pop  bc
@@ -404,6 +410,8 @@ Phys_ApplyGravity:
     ld   (coyote_timer), a ; Inizializza tempo coyote per consentire il salto da bordo!
     ld   a, (PlayerPos+1)  ; A = PlayerY
     ld   (jump_start_y), a ; Salva la quota Y di inizio caduta per i controlli di provenienza rampa
+    ld   a, 18
+    ld   (jump_frame), a   ; Inizia direttamente come caduta libera (non salto)
     jp   .in_air
     
 .still_on_ground:
@@ -444,168 +452,105 @@ Phys_ApplyGravity:
     jp   .in_air
 
 .in_air:
-    ; --- CONTROLLO PAUSA ALL'APICE DEL SALTO VERTICALE ---
-    ld   a, (jump_dir)
-    or   a
-    jr   nz, .normal_in_air      ; Se non è salto verticale (jump_dir != 0), continua normalmente
-
-    ld   a, (velocity_y)
-    or   a
-    jr   nz, .normal_in_air      ; Se non è all'apice (velocity_y != 0), continua salita o discesa
-
-    ld   a, (jump_apex_pause_timer)
-    or   a
-    jr   z, .normal_in_air      ; Se la pausa all'apice è esaurita (o 0), inizia la discesa normalmente
-
-    ; Siamo all'apice del salto verticale con pausa attiva:
-    ; decrementa il timer e mantieni Willy fermo all'apice (velocity_y = 0, Y invariato)
-    dec  a
-    ld   (jump_apex_pause_timer), a
-    jp   .end
-
-.normal_in_air:
-    ; Incrementa jump_frame per mantenere coerente la gravità frazionaria del salto
+    ; Verifica se Willy è all'interno della parabola di salto (jump_frame < 18)
     ld   a, (jump_frame)
-    inc  a
-    ld   (jump_frame), a
-    
-    ; Leggi il preset della gravità
-    ld   b, a                  ; Salva jump_frame in B
-    ld   a, (room_gravity_preset)
-    
-    ; Controlla il preset
-    or   a                     ; cp 0 (Gravità 0.5)
-    jr   z, .grav_0_5
-    dec  a                     ; cp 1 (Gravità 0.75 - Standard)
-    jr   z, .grav_0_75
-    dec  a                     ; cp 2 (Gravità 1.0)
-    jr   z, .grav_1_0
-    dec  a                     ; cp 3 (Gravità 0.25)
-    jr   z, .grav_0_25
-    dec  a                     ; cp 4 (Gravità 0.0)
-    jr   z, .skip_gravity
-    dec  a                     ; cp 5 (Gravità 0.875 - Intermedia tra 0.75 e 1.0)
-    jr   z, .grav_0_85
-    dec  a                     ; cp 6 (Gravità 0.625 - Intermedia tra 0.5 e 0.75)
-    jr   z, .grav_0_65
-    
-    ; Default a 0.75 se valore sconosciuto
-    jr   .grav_0_75
+    cp   18
+    jr   nc, .free_fall
 
-.grav_0_5:
-    ld   a, b                  ; Ripristina jump_frame
-    and  1
-    jr   nz, .skip_gravity     ; Salta se bit 0 è impostato (media 0.5)
-    jr   .apply_gravity
+    ; --- FISICA DEL SALTO ORIGINALE MSX 1984 (18 FRAME) ---
+    ; Formula originale Cameron Else (ROM MSX 1984 offset 95F4h):
+    ; Delta Y = (jump_frame >> 1) - 4
+    ; Frame 0-1:  -4 px (salita)
+    ; Frame 2-3:  -3 px (salita)
+    ; Frame 4-5:  -2 px (salita)
+    ; Frame 6-7:  -1 px (salita)
+    ; Frame 8-9:   0 px (apice naturale di 2 frame)
+    ; Frame 10-11: +1 px (discesa)
+    ; Frame 12-13: +2 px (discesa)
+    ; Frame 14-15: +3 px (discesa)
+    ; Frame 16-17: +4 px (discesa)
+    srl  a                     ; A = jump_frame / 2 (0..8)
+    sub  4                     ; A = -4..+4 (Delta Y in pixel signed)
+    ld   d, a                  ; D = Delta Y
 
-.grav_0_75:
-    ld   a, b                  ; Ripristina jump_frame
-    and  3
-    cp   3
-    jr   z, .skip_gravity      ; Salta se frame è 3 (media 0.75)
-    jr   .apply_gravity
+    ; Incrementa jump_frame
+    ld   hl, jump_frame
+    inc  (hl)
 
-.grav_0_85:
-    ld   a, b                  ; Ripristina jump_frame
-    and  7
-    cp   5
-    jr   z, .skip_gravity      ; Salta se frame % 8 è 5 (media 0.875 -> altezza ~23.5px con Salto 6)
-    jr   .apply_gravity
+    ; Aggiorna velocity_y (signed, positivo verso l'alto per audio/compatibilità)
+    xor  a
+    sub  d
+    ld   (velocity_y), a
 
-.grav_0_65:
-    ld   a, b                  ; Ripristina jump_frame
-    and  7
-    cp   3
-    jr   z, .skip_gravity
-    cp   7
-    jr   z, .skip_gravity      ; Salta se frame % 8 è 3 o 7 (media 0.75 alternata)
-    jr   .apply_gravity
+    ; Calcola new_Y: PlayerY = PlayerY + Delta Y
+    ld   bc, (PlayerPos)
+    ld   a, b
+    add  a, d
+    ld   b, a                  ; B = new PlayerY
 
-.grav_0_25:
-    ld   a, b                  ; Ripristina jump_frame
-    and  3
-    cp   3
-    jr   nz, .skip_gravity     ; Salta se frame non è 3 (media 0.25)
-    jr   .apply_gravity
+    ; Se Delta Y < 0 (bit 7 = 1), Willy sta salendo: controlla collisioni soffitto
+    ld   a, d
+    bit  7, a
+    jr   nz, .jumping_up
 
-.grav_1_0:
-    ; Non saltare mai la gravità
-    jr   .apply_gravity
+    ; Se Delta Y == 0 (apice), non controllare atterraggi né soffitto
+    or   a
+    jp   z, .save_pos
 
-.apply_gravity:
-    ld   a, (velocity_y)
-    sub  1
-    jr   .clamp_fall_speed
-    
-.skip_gravity:
-    ld   a, (velocity_y)
-    
-.clamp_fall_speed:
-    ; Controlla se positivo per evitare bug con cp signed
-    bit 7, a
-    jr  z, .store_vel
-    
-    cp  -MAX_FALL_SPEED   ; -12
-    jr  nc, .store_vel
-    ld  a, -MAX_FALL_SPEED
+    ; Se Delta Y > 0, Willy sta scendendo: controlla atterraggi
+    jp   .falling_checks
 
-.store_vel:
-    ld  (velocity_y), a
+.free_fall:
+    ; --- CADUTA LIBERA (OLTRE IL 18° FRAME O DA BORDO SENZA SALTO) ---
+    ; In caduta libera Willy scende a 4 pixel per frame (costante originale)
+    ld   d, 4
+    ld   a, -4
+    ld   (velocity_y), a
 
-    ; Applica movimento verticale: PlayerY = PlayerY - velocity_y
-    ld  bc, (PlayerPos)
-    ld  d, a              ; D = velocity_y (signed)
-    ld  a, b              ; A = PlayerY
-    sub d                 ; A = PlayerY - velocity_y
-    ld  b, a              ; B = new PlayerY
+    ld   bc, (PlayerPos)
+    ld   a, b
+    add  a, d
+    ld   b, a                  ; B = new PlayerY
+    jp   .falling_checks
 
-    ld  a, (velocity_y)
-    bit 7, a              ; Se negativo, bit 7 = 1
-    jr  nz, .falling_checks
-    or  a                 ; Se zero
-    jr  z, .falling_checks
-    
-    ; Se stiamo salendo, controlla la collisione della testa con il soffitto (muri Wall)
-    ; In questo punto, bc contiene: C = PlayerX, B = new PlayerY
+.jumping_up:
+    ; Willy sale: controlla collisione della testa con soffitto (Wall)
+    ; B = new PlayerY, C = PlayerX
     push bc
-    
-    ; Controlla se la testa a sinistra (PlayerX, new_Y) colpisce un Wall
-    call CheckWallCell
+
+    call CheckWallCell         ; Testa a sinistra (PlayerX, new_Y)
     jr   c, .ceiling_collision
-    
-    ; Controlla se la testa a destra (PlayerX + 7, new_Y) colpisce un Wall
+
     ld   a, c
     add  a, 7
-    ld   c, a              ; C = PlayerX + 7
-    call CheckWallCell
+    ld   c, a                  ; C = PlayerX + 7
+    call CheckWallCell         ; Testa a destra (PlayerX + 7, new_Y)
     jr   c, .ceiling_collision
-    
+
     pop  bc
-    jp   .no_collision_checks
-    
+    jp   .save_pos
+
 .ceiling_collision:
-    pop  bc                 ; Ripristina bc originale (C = PlayerX, B = new PlayerY)
-    
-    ; Calcola la coordinata Y clampata appena sotto il soffitto.
-    ; Il muro colpito è a riga r = new_Y / 8.
-    ; Il limite Y consentito è riga r + 1, cioè Y = (r + 1) * 8.
-    ld   a, b              ; A = new_Y
+    pop  bc                    ; Ripristina BC (C = PlayerX, B = new_Y)
+
+    ; Calcola Y clampato appena sotto il soffitto: Y = (r + 1) * 8
+    ld   a, b
     srl  a
     srl  a
-    srl  a                 ; A = r (0..15)
-    inc  a                 ; r + 1
-    add  a, a              ; *2
-    add  a, a              ; *4
-    add  a, a              ; *8 (Y clampato)
-    
-    ld   b, a              ; B = Y clampato
-    
-    ; Ferma la velocità verso l'alto (inizia la caduta)
+    srl  a                     ; A = r (0..15)
+    inc  a                     ; r + 1
+    add  a, a
+    add  a, a
+    add  a, a                  ; Y clampato
+    ld   b, a
+
+    ; Inizia subito la fase di discesa al frame 10 (dove Delta Y = +1)
+    ld   a, 10
+    ld   (jump_frame), a
     xor  a
     ld   (velocity_y), a
-    ld   (jump_apex_pause_timer), a
     jp   .save_pos
-    
+
 .falling_checks:
     ; --- CONTROLLO ATTERRAGGIO SU RAMPA ---
     push bc
@@ -701,14 +646,15 @@ Phys_ApplyGravity:
 
 .check_floor_collision:
     ; --- CONTROLLO COLLISIONE CON IL TERRENO DURANTE LA CADUTA ---
-    ; Controlliamo solo al piede effettivo (Y + 16) per evitare che Willy atterri su blocchi orizzontali di lato
+    ; BC ha C = PlayerX, B = new_Y
     ld   a, b
     add  a, 16
     cp   128
     jr   c, .y_ok_fall
     ld   a, 127
 .y_ok_fall:
-    ld   b, a              ; B = Nuovo Y + 16 (clampato)
+    push bc                 ; Salva BC con B = new_Y
+    ld   b, a               ; B = new_Y + 16 (clampato)
     
     ; Controlla se il piede sinistro tocca solido a Y + 16
     call Phys_CheckSolid
@@ -717,15 +663,16 @@ Phys_ApplyGravity:
     ; Controlla se il piede destro tocca solido a Y + 16
     ld   a, c
     add  a, 7
-    ld   c, a              ; C = PlayerX + 7
+    ld   c, a               ; C = PlayerX + 7
     call Phys_CheckSolid
     jr   c, .check_landing
     
     ; Nessun atterraggio
-    jr   .no_collision_checks
+    pop  bc                 ; Ripristina BC con B = new_Y
+    jp   .save_pos
 
 .check_landing:
-    ; Abbiamo toccato una cella solida durante la caduta!
+    ; Abbiamo toccato una cella solida durante la caduta (B = new_Y + 16)!
     ld   a, b
     srl  a
     srl  a
@@ -735,20 +682,23 @@ Phys_ApplyGravity:
     add  a, a              ; *2
     add  a, a              ; *4
     add  a, a              ; *8
-    add  a, 3              ; Tolleranza di 3 pixel sulla superficie superiore della tile
-    ld   d, a              ; D = r * 8 + 3 (limite per l'aggancio della superficie)
+    ld   d, a              ; D = r * 8 (superficie superiore esatta della tile)
     
     ; Posizione precedente dei piedi: Vecchio Y + 16
     ld   a, (PlayerPos+1)  ; A = Vecchio Y
     add  a, 16             ; A = Vecchio Y + 16
     
-    cp   d                 ; Confronta Vecchio Y + 16 con (r * 8 + 3)
-    jr   z, .do_landing    ; Se == (entro i primi 3px dalla superficie), atterra
-    jr   c, .do_landing    ; Se < (era sopra la superficie prima di cadere), atterra
+    cp   d                 ; Confronta Vecchio Y + 16 con (r * 8)
+    jr   z, .do_landing    ; Se == r * 8 (era a pelo della superficie prima di cadere), atterra
+    jr   c, .do_landing    ; Se < r * 8 (era SOPRA la superficie prima di cadere), atterra
     
-    jr   .no_collision_checks ; Se era nella metà inferiore della tile (proveniva da sotto), NON atterrare!
+    ; Se Vecchio Y + 16 > r * 8: prima di cadere i piedi erano già SOTTO la superficie superiore!
+    ; Willy si trova contro il fianco del blocco: NON deve essere risucchiato sopra!
+    pop  bc                ; Ripristina BC con B = new_Y
+    jp   .save_pos         ; Continua la caduta senza atterrare
 
 .do_landing:
+    pop  bc                 ; Rimuove BC dallo stack
     ; Atterra sulla riga di layout E!
     ld   a, e
     add  a, a              ; *2
@@ -788,14 +738,6 @@ Phys_ApplyGravity:
 
 .safe_floor_landing:
     jp   .end
-    
-.no_collision_checks:
-    ld   a, (velocity_y)
-    ld   d, a                  ; Ripristina D = velocity_y (evita corruzione se proveniamo da .check_landing)
-    ld   bc, (PlayerPos)
-    ld   a, b
-    sub  d                 ; A = Nuovo Y (calcolato in .store_vel)
-    ld   b, a              ; B = Nuovo Y
     
 .save_pos:
     ld   a, b

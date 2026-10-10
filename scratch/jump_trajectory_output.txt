@@ -1,0 +1,57 @@
+=== TEST 1: VERTICAL JUMP ===
+T1 Init        : X=100 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T1 Frame 1     : X=100 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T1 Frame 2     : X=100 Y=100 on_ground=0 vy=  4 jf= 1 jd=0
+T1 Frame 3     : X=100 Y=100 on_ground=0 vy=  4 jf= 1 jd=0
+T1 Frame 4     : X=100 Y=100 on_ground=0 vy=  4 jf= 1 jd=0
+T1 Frame 5     : X=100 Y=100 on_ground=0 vy=  4 jf= 1 jd=0
+T1 Frame 6     : X=100 Y=100 on_ground=0 vy=  4 jf= 1 jd=0
+T1 Frame 7     : X=100 Y=100 on_ground=0 vy=  4 jf= 1 jd=0
+T1 Frame 8     : X=100 Y=100 on_ground=0 vy=  4 jf= 1 jd=0
+T1 Frame 9     : X=100 Y=100 on_ground=0 vy=  4 jf= 1 jd=0
+T1 Frame 10    : X=100 Y=100 on_ground=0 vy=  4 jf= 1 jd=0
+T1 Frame 11    : X=100 Y=100 on_ground=0 vy=  4 jf= 1 jd=0
+T1 Frame 12    : X=100 Y=100 on_ground=0 vy=  4 jf= 1 jd=0
+T1 Frame 13    : X=100 Y=100 on_ground=0 vy=  4 jf= 1 jd=0
+T1 Frame 14    : X=100 Y=100 on_ground=0 vy=  4 jf= 1 jd=0
+T1 Frame 15    : X=100 Y=100 on_ground=0 vy=  4 jf= 1 jd=0
+T1 Frame 16    : X=100 Y=100 on_ground=0 vy=  4 jf= 1 jd=0
+T1 Frame 17    : X=100 Y=100 on_ground=0 vy=  4 jf= 1 jd=0
+T1 Frame 18    : X=100 Y=100 on_ground=0 vy=  4 jf= 1 jd=0
+T1 Frame 19    : X=100 Y=100 on_ground=0 vy=  4 jf= 1 jd=0
+T1 Frame 20    : X=100 Y=100 on_ground=0 vy=  4 jf= 1 jd=0
+T1 Frame 21    : X=100 Y=100 on_ground=0 vy=  4 jf= 1 jd=0
+T1 Frame 22    : X=100 Y=100 on_ground=0 vy=  4 jf= 1 jd=0
+T1 Frame 23    : X=100 Y=100 on_ground=0 vy=  4 jf= 1 jd=0
+T1 Frame 24    : X=100 Y=100 on_ground=0 vy=  4 jf= 1 jd=0
+T1 Frame 25    : X=100 Y=100 on_ground=0 vy=  4 jf= 1 jd=0
+
+=== TEST 2: DIRECTIONAL JUMP RIGHT ===
+T2 Init        : X=100 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Frame 1     : X=100 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Frame 2     : X=100 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Frame 3     : X=100 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Frame 4     : X=100 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Frame 5     : X=100 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Frame 6     : X=100 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Frame 7     : X=100 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Frame 8     : X=100 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Frame 9     : X=100 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Frame 10    : X=100 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Frame 11    : X=100 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Frame 12    : X=100 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Frame 13    : X=100 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Frame 14    : X=100 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Frame 15    : X=100 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Frame 16    : X=100 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Frame 17    : X=100 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Frame 18    : X= 16 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Frame 19    : X= 16 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Frame 20    : X= 16 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Frame 21    : X= 16 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Frame 22    : X= 16 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Frame 23    : X= 16 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Frame 24    : X= 16 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+T2 Frame 25    : X= 16 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+
+=== TEST 3: SKYLAB LANDING BAY (TILE 7 SOLID TEST) ===

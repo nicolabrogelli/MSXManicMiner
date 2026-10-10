@@ -44,7 +44,7 @@ DEFAULT_GRAVITY_PRESET EQU 1
 ; Valore di default globale utilizzato se nella stanza corrente il byte
 ; di configurazione (offset 731, OFFSET_AIR_SPEED) è impostato a 0.
     IFNDEF DEFAULT_AIR_SPEED_PRESET
-DEFAULT_AIR_SPEED_PRESET EQU 3
+DEFAULT_AIR_SPEED_PRESET EQU 2
     ENDIF
 
 JUMP_AIR_SPEED_PRESET: EQU DEFAULT_AIR_SPEED_PRESET
@@ -112,7 +112,7 @@ JUMP_BUFFER_FRAMES EQU 5
 ; Valore di default globale utilizzato se nella stanza corrente il byte
 ; di configurazione (offset 628, OFFSET_APEX_PAUSE) è impostato a 0.
     IFNDEF VERTICAL_JUMP_APEX_PAUSE
-VERTICAL_JUMP_APEX_PAUSE EQU 3
+VERTICAL_JUMP_APEX_PAUSE EQU 0
     ENDIF
 
 ; --- Velocità di Consumo dell'Aria (Air Depletion Rate) ---

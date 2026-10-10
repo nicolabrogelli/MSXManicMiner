@@ -1,0 +1,15 @@
+=== TEST 1: VERTICAL JUMP ===
+VJump Init               : X= 16 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+VJump Finished           : X= 16 Y=104 on_ground=1 vy=  0 jf= 0 jd=0
+PASS: Vertical jump landed perfectly at start position (X=16, Y=104, on_ground=1)
+
+=== TEST 2: DIRECTIONAL JUMP RIGHT ===
+DJump Init               : X= 48 Y= 88 on_ground=1 vy=  0 jf= 0 jd=0
+DJump Finished           : X= 84 Y= 88 on_ground=1 vy=  0 jf= 0 jd=0
+Distance travelled: 36 pixels
+PASS: Directional jump landed at X=84 (exactly +36 pixels!), Y=88, on_ground=1
+
+=== TEST 3: OBSTACLE JUMP ===
+ObsJump Init             : X= 48 Y= 88 on_ground=1 vy=  0 jf= 0 jd=0
+ObsJump Finished         : X= 84 Y= 88 on_ground=1 vy=  0 jf= 0 jd=0
+PASS: Willy jumped cleanly over obstacle! Landed at X=84 (48+36), Y=88
