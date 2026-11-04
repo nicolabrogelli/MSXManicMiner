@@ -1,4 +1,4 @@
-warning[backslash]: File name contains \, use / instead (\ fails on most of the supported platforms): C:\Users\87003101\Documents\Progetti\asm\MSX-MANICMINER/src/main.asm
+warning[backslash]: File name contains \, use / instead (\ fails on most of the supported platforms): C:\Users\nicol\Documents\Progetti\asm\MSXManicMiner/src/main.asm
 # file opened: src/main.asm
    1  0000              ;===========================================================================
    2  0000              ; main.asm - Manic Miner for MSX1
@@ -18293,6 +18293,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
    3+ 4000              ; Located at 0xC000 (RAM area)
    4+ 4000              ;===========================================================================
    5+ 4000
+inc/vars.asm(6): warning[fileorg]: ORG does not pad output file to reach target address, bytes skipped: -32768
    6+ 4000                  ORG $C000
    7+ C000
    8+ C000              ; --- Posizioni Player ---
