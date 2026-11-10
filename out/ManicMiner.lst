@@ -18871,394 +18871,419 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
    1++8400              ;===========================================================================
    2++8400              ; Lost01_CrystalGrotto.asm
    3++8400              ;
-   4++8400              ; Manic Miner Room 00: Central Cavern (1024 Bytes total)
+   4++8400              ; Lost in the Mine - Stanza 01: Crystal Grotto (1024 Bytes totali esatti)
    5++8400              ;
-   6++8400              ; Lost01_CrystalGrottoLayout            Size 512 Byte, Start Byte   0 (Offset 0)
-   7++8400              ; Lost01_CrystalGrottoTile              Size  32 Byte, Start Byte 512 (Offset 512)
-   8++8400              ; Lost01_CrystalGrottoBackground        Size   9 Byte, Start Byte 544 (Offset 544)
-   9++8400              ; Lost01_CrystalGrottoFloor             Size   9 Byte, Start Byte 553 (Offset 553)
-  10++8400              ; Lost01_CrystalGrottoCrumblingFloor    Size   9 Byte, Start Byte 562 (Offset 562)
-  11++8400              ; Lost01_CrystalGrottoWall              Size   9 Byte, Start Byte 571 (Offset 571)
-  12++8400              ; Lost01_CrystalGrottoConveyor          Size   9 Byte, Start Byte 580 (Offset 580)
-  13++8400              ; Lost01_CrystalGrottoNasty1            Size   9 Byte, Start Byte 589 (Offset 589)
-  14++8400              ; Lost01_CrystalGrottoNasty2            Size   9 Byte, Start Byte 598 (Offset 598)
-  15++8400              ; Lost01_CrystalGrottoExtra             Size   9 Byte, Start Byte 607 (Offset 607)
-  16++8400              ; Lost01_CrystalGrottoWillyPos          Size   7 Byte, Start Byte 616 (Offset 616)
-  17++8400              ; Lost01_CrystalGrottoConveyorData      Size   4 Byte, Start Byte 623 (Offset 623)
-  18++8400              ; Lost01_CrystalGrottoBorderColor       Size   1 Byte, Start Byte 627 (Offset 627)
-  19++8400              ; Lost01_CrystalGrottoApexPause         Size   1 Byte, Start Byte 628 (Offset 628)
-  20++8400              ; Lost01_CrystalGrottoItems             Size  26 Byte, Start Byte 629 (Offset 629)
-  21++8400              ; Lost01_CrystalGrottoPortal            Size  37 Byte, Start Byte 655 (Offset 655)
-  22++8400              ; Lost01_CrystalGrottoItemGraphic       Size   8 Byte, Start Byte 692 (Offset 692)
-  23++8400              ; Lost01_CrystalGrottoInitialAir        Size   1 Byte, Start Byte 700 (Offset 700)
-  24++8400              ; Lost01_CrystalGrottoGameClock         Size   1 Byte, Start Byte 701 (Offset 701)
-  25++8400              ; Lost01_CrystalGrottoHGuardians        Size  29 Byte, Start Byte 702 (Offset 702)
-  26++8400              ; Lost01_CrystalGrottoAirSpeed          Size   1 Byte, Start Byte 731 (Offset 731)
-  27++8400              ; Lost01_CrystalGrottoUnused2           Size   1 Byte, Start Byte 732 (Offset 732)
-  28++8400              ; Lost01_CrystalGrottoVGuardians        Size   1 Byte, Start Byte 733 (Offset 733)
-  29++8400              ; Lost01_CrystalGrottoUnused3           Size   2 Byte, Start Byte 734 (Offset 734)
-  30++8400              ; Lost01_CrystalGrottoGraphicElement    Size  32 Byte, Start Byte 736 (Offset 736)
-  31++8400              ; Lost01_CrystalGrottoGraphicGuardian   Size 256 Byte, Start Byte 768 (Offset 768)
-  32++8400              ;
-  33++8400              ;===========================================================================
-  34++8400
-  35++8400              ; Room layout for Room 0 (Central Cavern)
-  36++8400              ; The first 512 bytes are the attributes that define the layout of the cavern.
-  37++8400              Lost01_CrystalGrottoLayout:
-  38++8400 16 00 00 00  	DEFB 22,0,0,0,0,0,0,0	; Attributes
-  38++8404 00 00 00 00
-  39++8408 00 00 00 05  	DEFB 0,0,0,5,0,0,0,0
-  39++840C 00 00 00 00
-  40++8410 05 00 00 00  	DEFB 5,0,0,0,0,0,0,0
-  40++8414 00 00 00 00
-  41++8418 00 00 00 00  	DEFB 0,0,0,0,0,0,0,22
-  41++841C 00 00 00 16
-  42++8420 16 00 00 00  	DEFB 22,0,0,0,0,0,0,0
+   6++8400              ; Lost01_CrystalGrottoLayout            Size 512 Byte, Offset   0
+   7++8400              ; Lost01_CrystalGrottoTile              Size  32 Byte, Offset 512
+   8++8400              ; Lost01_CrystalGrottoBackground        Size   9 Byte, Offset 544
+   9++8400              ; Lost01_CrystalGrottoFloor             Size   9 Byte, Offset 553
+  10++8400              ; Lost01_CrystalGrottoCrumblingFloor    Size   9 Byte, Offset 562
+  11++8400              ; Lost01_CrystalGrottoWall              Size   9 Byte, Offset 571
+  12++8400              ; Lost01_CrystalGrottoConveyor          Size   9 Byte, Offset 580
+  13++8400              ; Lost01_CrystalGrottoNasty1            Size   9 Byte, Offset 589
+  14++8400              ; Lost01_CrystalGrottoNasty2            Size   9 Byte, Offset 598
+  15++8400              ; Lost01_CrystalGrottoExtra             Size   9 Byte, Offset 607
+  16++8400              ; Lost01_CrystalGrottoWillyAppearanceAndPosition Size 7 Byte, Offset 616
+  17++8400              ; Lost01_CrystalGrottoConveyorData      Size   4 Byte, Offset 623
+  18++8400              ; Lost01_CrystalGrottoBorderColor       Size   1 Byte, Offset 627
+  19++8400              ; Lost01_CrystalGrottoApexPause         Size   1 Byte, Offset 628
+  20++8400              ; Lost01_CrystalGrottoLocationColorItems Size 26 Byte, Offset 629
+  21++8400              ; Lost01_CrystalGrottoPortal            Size  37 Byte, Offset 655
+  22++8400              ; Lost01_CrystalGrottoItemGraphic       Size   8 Byte, Offset 692
+  23++8400              ; Lost01_CrystalGrottoInitialAir        Size   1 Byte, Offset 700
+  24++8400              ; Lost01_CrystalGrottoGameClock         Size   1 Byte, Offset 701
+  25++8400              ; Lost01_CrystalGrottoHorizontalGuardians Size 29 Byte, Offset 702
+  26++8400              ; Lost01_CrystalGrottoAirSpeed          Size   1 Byte, Offset 731
+  27++8400              ; Lost01_CrystalGrottoUnused2           Size   1 Byte, Offset 732
+  28++8400              ; Lost01_CrystalGrottoVGuardians        Size   1 Byte, Offset 733
+  29++8400              ; Lost01_CrystalGrottoUnused3           Size   2 Byte, Offset 734
+  30++8400              ; Lost01_CrystalGrottoGraphicElement    Size  32 Byte, Offset 736
+  31++8400              ; Lost01_CrystalGrottoGraphicGuardian   Size 256 Byte, Offset 768
+  32++8400              ;===========================================================================
+  33++8400
+  34++8400              	; Matrice di Layout 16x32 (512 Byte)
+  35++8400              Lost01_CrystalGrottoLayout:
+  36++8400              	; Riga 0
+  37++8400 4F 4F 4F 4F  	DEFB 79,79,79,79,79,79,79,79
+  37++8404 4F 4F 4F 4F
+  38++8408 47 4F 4F 4F  	DEFB 71,79,79,79,79,79,71,79
+  38++840C 4F 4F 47 4F
+  39++8410 4F 4F 4F 4F  	DEFB 79,79,79,79,71,79,79,79
+  39++8414 47 4F 4F 4F
+  40++8418 4F 4F 4F 4F  	DEFB 79,79,79,79,79,79,79,79
+  40++841C 4F 4F 4F 4F
+  41++8420              	; Riga 1
+  42++8420 4F 00 00 00  	DEFB 79,0,0,0,0,0,0,0
   42++8424 00 00 00 00
   43++8428 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
   43++842C 00 00 00 00
   44++8430 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
   44++8434 00 00 00 00
-  45++8438 00 00 00 00  	DEFB 0,0,0,0,0,0,0,22
-  45++843C 00 00 00 16
-  46++8440 16 00 00 00  	DEFB 22,0,0,0,0,0,0,0
-  46++8444 00 00 00 00
-  47++8448 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  47++844C 00 00 00 00
-  48++8450 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  48++8454 00 00 00 00
-  49++8458 00 00 00 00  	DEFB 0,0,0,0,0,0,0,22
-  49++845C 00 00 00 16
-  50++8460 16 00 00 00  	DEFB 22,0,0,0,0,0,0,0
-  50++8464 00 00 00 00
-  51++8468 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  51++846C 00 00 00 00
-  52++8470 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  52++8474 00 00 00 00
-  53++8478 00 00 00 00  	DEFB 0,0,0,0,0,0,0,22
-  53++847C 00 00 00 16
-  54++8480 16 00 00 00  	DEFB 22,0,0,0,0,0,0,0
-  54++8484 00 00 00 00
-  55++8488 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  55++848C 00 00 00 00
-  56++8490 00 00 00 00  	DEFB 0,0,0,0,0,0,0,68
-  56++8494 00 00 00 44
-  57++8498 00 00 00 44  	DEFB 0,0,0,68,0,0,0,22
-  57++849C 00 00 00 16
-  58++84A0 16 42 42 42  	DEFB 22,66,66,66,66,66,66,66
-  58++84A4 42 42 42 42
-  59++84A8 42 42 42 42  	DEFB 66,66,66,66,66,66,2,2
-  59++84AC 42 42 02 02
-  60++84B0 02 02 42 02  	DEFB 2,2,66,2,2,2,2,66
-  60++84B4 02 02 02 42
-  61++84B8 42 42 42 42  	DEFB 66,66,66,66,66,66,66,22
-  61++84BC 42 42 42 16
-  62++84C0 16 00 00 00  	DEFB 22,0,0,0,0,0,0,0
-  62++84C4 00 00 00 00
-  63++84C8 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  63++84CC 00 00 00 00
-  64++84D0 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  64++84D4 00 00 00 00
-  65++84D8 00 00 00 00  	DEFB 0,0,0,0,0,0,0,22
-  65++84DC 00 00 00 16
-  66++84E0 16 42 42 42  	DEFB 22,66,66,66,0,0,0,0
-  66++84E4 00 00 00 00
-  67++84E8 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  67++84EC 00 00 00 00
-  68++84F0 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  68++84F4 00 00 00 00
-  69++84F8 00 00 00 00  	DEFB 0,0,0,0,0,0,0,22
-  69++84FC 00 00 00 16
-  70++8500 16 00 00 00  	DEFB 22,0,0,0,0,0,0,0
-  70++8504 00 00 00 00
-  71++8508 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  71++850C 00 00 00 00
-  72++8510 00 16 16 16  	DEFB 0,22,22,22,0,68,0,0
-  72++8514 00 44 00 00
-  73++8518 00 00 00 00  	DEFB 0,0,0,0,0,0,0,22
-  73++851C 00 00 00 16
-  74++8520 16 42 42 42  	DEFB 22,66,66,66,66,0,0,0
-  74++8524 42 00 00 00
-  75++8528 04 04 04 04  	DEFB 4,4,4,4,4,4,4,4
-  75++852C 04 04 04 04
-  76++8530 04 04 04 04  	DEFB 4,4,4,4,4,4,4,4
-  76++8534 04 04 04 04
-  77++8538 04 04 04 04  	DEFB 4,4,4,4,0,0,0,22
-  77++853C 00 00 00 16
-  78++8540 16 00 00 00  	DEFB 22,0,0,0,0,0,0,0
-  78++8544 00 00 00 00
-  79++8548 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  79++854C 00 00 00 00
-  80++8550 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  80++8554 00 00 00 00
-  81++8558 00 00 00 00  	DEFB 0,0,0,0,0,66,66,22
-  81++855C 00 42 42 16
-  82++8560 16 00 00 00  	DEFB 22,0,0,0,0,0,0,0
-  82++8564 00 00 00 00
-  83++8568 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  83++856C 00 00 00 00
-  84++8570 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  84++8574 00 00 00 00
-  85++8578 00 00 00 00  	DEFB 0,0,0,0,0,0,0,22
-  85++857C 00 00 00 16
-  86++8580 16 00 00 00  	DEFB 22,0,0,0,0,0,0,0
-  86++8584 00 00 00 00
-  87++8588 00 00 00 00  	DEFB 0,0,0,0,68,0,0,0
-  87++858C 44 00 00 00
-  88++8590 00 00 00 00  	DEFB 0,0,0,0,22,22,22,2
-  88++8594 16 16 16 02
-  89++8598 02 02 02 02  	DEFB 2,2,2,2,66,66,66,22
-  89++859C 42 42 42 16
-  90++85A0 16 00 00 00  	DEFB 22,0,0,0,0,66,66,66
-  90++85A4 00 42 42 42
-  91++85A8 42 42 42 42  	DEFB 66,66,66,66,66,66,66,66
-  91++85AC 42 42 42 42
-  92++85B0 42 42 42 42  	DEFB 66,66,66,66,0,0,0,0
-  92++85B4 00 00 00 00
-  93++85B8 00 00 00 00  	DEFB 0,0,0,0,0,0,0,22
-  93++85BC 00 00 00 16
-  94++85C0 16 00 00 00  	DEFB 22,0,0,0,0,0,0,0
-  94++85C4 00 00 00 00
-  95++85C8 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  95++85CC 00 00 00 00
-  96++85D0 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  96++85D4 00 00 00 00
-  97++85D8 00 00 00 00  	DEFB 0,0,0,0,0,0,0,22
-  97++85DC 00 00 00 16
-  98++85E0 16 42 42 42  	DEFB 22,66,66,66,66,66,66,66
-  98++85E4 42 42 42 42
-  99++85E8 42 42 42 42  	DEFB 66,66,66,66,66,66,66,66
-  99++85EC 42 42 42 42
- 100++85F0 42 42 42 42  	DEFB 66,66,66,66,66,66,66,66
- 100++85F4 42 42 42 42
- 101++85F8 42 42 42 42  	DEFB 66,66,66,66,66,66,66,22
- 101++85FC 42 42 42 16
- 102++8600
- 103++8600              ;The next 72 bytes  specify the room name.
- 104++8600              Lost01_CrystalGrottoTile:
- 105++8600 20 20 20 20      	DEFM "         Crystal Grotto         "	    ;Room name
- 105++8604 20 20 20 20
- 105++8608 20 43 72 79
- 105++860C 73 74 61 6C
- 105++8610 20 47 72 6F
- 105++8614 74 74 6F 20
- 105++8618 20 20 20 20
- 105++861C 20 20 20 20
- 106++8620
- 107++8620              ; The next 72 bytes contain the attributes and graphic data for the tiles used to build the cavern.
- 108++8620              Lost01_CrystalGrottoBackground:
- 109++8620 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0,0
- 109++8624 00 00 00 00
- 109++8628 00
- 110++8629              Lost01_CrystalGrottoFloor:
- 111++8629 42 FF FF DB  	DEFB 66,255,255,219,110,197,64,0,0
- 111++862D 6E C5 40 00
- 111++8631 00
- 112++8632              Lost01_CrystalGrottoCrumblingFloor:
- 113++8632 02 FF DB A5  	DEFB 2,255,219,165,36,82,32,8,0
- 113++8636 24 52 20 08
- 113++863A 00
- 114++863B              Lost01_CrystalGrottoWall:
- 115++863B 16 22 FF 88  	DEFB 22,34,255,136,255,34,255,136,255
- 115++863F FF 22 FF 88
- 115++8643 FF
- 116++8644              Lost01_CrystalGrottoConveyor:
- 117++8644 04 F0 66 F0  	DEFB 4,240,102,240,102,0,153,255,0
- 117++8648 66 00 99 FF
- 117++864C 00
- 118++864D              Lost01_CrystalGrottoNasty1:
- 119++864D 44 44 28 94  	DEFB 68,68,40,148,81,53,214,88,16
- 119++8651 51 35 D6 58
- 119++8655 10
- 120++8656              Lost01_CrystalGrottoNasty2:
- 121++8656 05 FF FE 7E  	DEFB 5,255,254,126,124,76,76,8,8
- 121++865A 7C 4C 4C 08
- 121++865E 08
- 122++865F              Lost01_CrystalGrottoExtra:
- 123++865F 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0,0
- 123++8663 00 00 00 00
- 123++8667 00
- 124++8668
- 125++8668              ; The next seven bytes specify Miner Willy's initial location and appearance in the cavern.
- 126++8668              Lost01_CrystalGrottoWillyAppearanceAndPosition:
- 127++8668 D0           	DEFB 208		;Pixel y-coordinate * 2 (see 32872)
- 128++8669 00           	DEFB 0			;Animation frame (see 32873)
- 129++866A 00           	DEFB 0			;Direction and movement flags: facing right (see 32874)
- 130++866B 00           	DEFB 0			;Airborne status indicator (see 32875)
- 131++866C A2 5D        	DEFW 23970		;Location in the attribute buffer at 23552: (13,2) (see 32876)
- 132++866E 00           	DEFB 0			;Jumping animation counter (see 32878)
- 133++866F
- 134++866F              ;The next four bytes are copied to 32879 and specify the direction, location and length of the conveyor.
- 135++866F              Lost01_CrystalGrottoConveyorData:
- 136++866F 00           	DEFB 0			;Direction (left)
- 137++8670 28 78        	DEFW 30760		;Location in the screen buffer at 28672: (9,8)
- 138++8672 14           	DEFB 20			;Length
- 139++8673
- 140++8673              Lost01_CrystalGrottoBorderColor:
- 141++8673 02           	DEFB 2			;Border Color
- 142++8674
- 143++8674              Lost01_CrystalGrottoApexPause:
- 144++8674 00           	DEFB 0			;Vertical Jump Apex Pause (0 = default VERTICAL_JUMP_APEX_PAUSE)
- 145++8675
- 146++8675              ;The next 25 bytes specify the location and initial colour of the items in the cavern.
- 147++8675              Lost01_CrystalGrottoLocationColorItems:
- 148++8675 03           	DEFB 3			;Item 1 at (0,9)
- 149++8676 09 5C        	DEFW 23561
- 150++8678 60           	DEFB 96
- 151++8679 FF           	DEFB 255
- 152++867A 04           	DEFB 4			;Item 2 at (0,29)
- 153++867B 1D 5C        	DEFW 23581
- 154++867D 60           	DEFB 96
- 155++867E FF           	DEFB 255
- 156++867F 05           	DEFB 5			;Item 3 at (1,16)
- 157++8680 30 5C        	DEFW 23600
- 158++8682 60           	DEFB 96
- 159++8683 FF           	DEFB 255
- 160++8684 06           	DEFB 6			;Item 4 at (4,24)
- 161++8685 98 5C        	DEFW 23704
- 162++8687 60           	DEFB 96
- 163++8688 FF           	DEFB 255
- 164++8689 03           	DEFB 3			;Item 5 at (6,30)
- 165++868A DE 5C        	DEFW 23774
- 166++868C 60           	DEFB 96
- 167++868D FF           	DEFB 255
- 168++868E FF           	DEFB 255		;Terminator
- 169++868F
- 170++868F              ;The next 37 bytes define the portal graphic and its location.
- 171++868F              Lost01_CrystalGrottoPortal:
- 172++868F 0E           	DEFB 14			;Attribute
- 173++8690 FF FF 92 49  	DEFB 255,255,146,73,182,219,255,255		;Graphic data
- 173++8694 B6 DB FF FF
- 174++8698 92 49 B6 DB  	DEFB 146,73,182,219,255,255,146,73
- 174++869C FF FF 92 49
- 175++86A0 B6 DB FF FF  	DEFB 182,219,255,255,146,73,182,219
- 175++86A4 92 49 B6 DB
- 176++86A8 FF FF 92 49  	DEFB 255,255,146,73,182,219,255,255
- 176++86AC B6 DB FF FF
- 177++86B0 BD 5D        	DEFW 23997								;Location in the attribute buffer at 23552: (13,29)
- 178++86B2 BD 68        	DEFW 26813								;Location in the screen buffer at 24576: (13,29)
- 179++86B4
- 180++86B4
- 181++86B4              ;The next eight bytes are copied to 32948 and define the item graphic.
- 182++86B4              Lost01_CrystalGrottoItemGraphic:
- 183++86B4 30 48 88 90  	DEFB 48,72,136,144,104,4,10,4	;Item graphic data
- 183++86B8 68 04 0A 04
- 184++86BC
- 185++86BC              ;The next byte is  specifies the initial air supply in the cavern.
- 186++86BC              Lost01_CrystalGrottoInitialAir:
- 187++86BC 3F           	DEFB 63		;Air
- 188++86BD
- 189++86BD              ;The next byte initialises the game clock.
- 190++86BD              Lost01_CrystalGrottoGameClock:
- 191++86BD FC           	DEFB 252	;Game clock
- 192++86BE
- 193++86BE              ;The next 28 bytes are copied to 32958 and define the horizontal guardians.
- 194++86BE              Lost01_CrystalGrottoHorizontalGuardians:
- 195++86BE 46           	DEFB 70					;Horizontal guardian 1: y=7, initial x=8, 8<=x<=15, speed=normal
- 196++86BF E8 5C        	DEFW 23784
- 197++86C1 60           	DEFB 96
- 198++86C2 00           	DEFB 0
- 199++86C3 E8           	DEFB 232
- 200++86C4 EF           	DEFB 239
- 201++86C5 FF 00 00 00  	DEFB 255,0,0,0,0,0,0	;Horizontal guardian 2 (unused)
- 201++86C9 00 00 00
- 202++86CC 00 00 00 00  	DEFB 0,0,0,0,0,0,0		;Horizontal guardian 3 (unused)
- 202++86D0 00 00 00
- 203++86D3 00 00 00 00  	DEFB 0,0,0,0,0,0,0		;Horizontal guardian 4 (unused)
- 203++86D7 00 00 00
- 204++86DA FF           	DEFB 255				;Terminator
- 205++86DB
- 206++86DB              Lost01_CrystalGrottoAirSpeed:
- 207++86DB 00           	DEFB 0			;Air speed preset (0 = default DEFAULT_AIR_SPEED_PRESET)
- 208++86DC
- 209++86DC              Lost01_CrystalGrottoUnused2:
- 210++86DC 00           	DEFB 0			;Unused
- 211++86DD
- 212++86DD              ;The next byte is copied to 32989 and indicates that there are no vertical guardians in this cavern.
- 213++86DD              Lost01_CrystalGrottoVGuardians:
- 214++86DD FF           	DEFB 255	;Terminator
- 215++86DE
- 216++86DE              ;The next two bytes are unused.
- 217++86DE              Lost01_CrystalGrottoUnused3:
- 218++86DE 00 00        	DEFB 0,0	;Unused
- 219++86E0
- 220++86E0              ;The next 32 bytes define graphic.
- 221++86E0              Lost01_CrystalGrottoGraphicElement:
- 222++86E0 02 A0 05 43  	DEFB 2,160,5,67,31,228,115,255		;Swordfish graphic data
- 222++86E4 1F E4 73 FF
- 223++86E8 F2 F8 1F 3F  	DEFB 242,248,31,63,255,228,63,195
- 223++86EC FF E4 3F C3
- 224++86F0 00 00 01 00  	DEFB 0,0,1,0,57,252,111,2
- 224++86F4 39 FC 6F 02
- 225++86F8 51 01 7F FE  	DEFB 81,1,127,254,57,252,1,0
- 225++86FC 39 FC 01 00
- 226++8700
- 227++8700              ;The next 256 bytes define the guardian graphics.
- 228++8700              Lost01_CrystalGrottoGraphicGuardian:
- 229++8700 1F 20 39 E0  	DEFB 31,32,57,224,25,224,15,32		;Guardian graphic data
- 229++8704 19 E0 0F 20
- 230++8708 9F 00 5F 80  	DEFB 159,0,95,128,255,192,94,0
- 230++870C FF C0 5E 00
- 231++8710 9F C0 1F 80  	DEFB 159,192,31,128,14,0,31,0
- 231++8714 0E 00 1F 00
- 232++8718 BB A0 71 C0  	DEFB 187,160,113,192,32,128,17,0
- 232++871C 20 80 11 00
- 233++8720 07 C4 0E 7C  	DEFB 7,196,14,124,6,124,35,196
- 233++8724 06 7C 23 C4
- 234++8728 17 C0 17 E0  	DEFB 23,192,23,224,63,240,23,240
- 234++872C 3F F0 17 F0
- 235++8730 17 F0 27 E0  	DEFB 23,240,39,224,3,128,3,128
- 235++8734 03 80 03 80
- 236++8738 06 C0 06 C0  	DEFB 6,192,6,192,28,112,6,192
- 236++873C 1C 70 06 C0
- 237++8740 01 F2 03 9E  	DEFB 1,242,3,158,1,158,0,242
- 237++8744 01 9E 00 F2
- 238++8748 09 F0 05 F8  	DEFB 9,240,5,248,15,252,5,224
- 238++874C 0F FC 05 E0
- 239++8750 09 FC 01 F8  	DEFB 9,252,1,248,0,224,0,224
- 239++8754 00 E0 00 E0
- 240++8758 00 E0 00 E0  	DEFB 0,224,0,224,0,224,1,240
- 240++875C 00 E0 01 F0
- 241++8760 00 7D 00 E7  	DEFB 0,125,0,231,0,103,0,61
- 241++8764 00 67 00 3D
- 242++8768 00 7C 00 7F  	DEFB 0,124,0,127,3,252,0,120
- 242++876C 03 FC 00 78
- 243++8770 00 7C 00 7F  	DEFB 0,124,0,127,0,56,0,56
- 243++8774 00 38 00 38
- 244++8778 00 6C 00 6C  	DEFB 0,108,0,108,1,199,0,108
- 244++877C 01 C7 00 6C
- 245++8780 BE 00 E7 00  	DEFB 190,0,231,0,230,0,188,0
- 245++8784 E6 00 BC 00
- 246++8788 3E 00 FE 00  	DEFB 62,0,254,0,63,192,30,0
- 246++878C 3F C0 1E 00
- 247++8790 3E 00 FE 00  	DEFB 62,0,254,0,28,0,28,0
- 247++8794 1C 00 1C 00
- 248++8798 36 00 36 00  	DEFB 54,0,54,0,227,128,54,0
- 248++879C E3 80 36 00
- 249++87A0 4F 80 79 C0  	DEFB 79,128,121,192,121,128,79,0
- 249++87A4 79 80 4F 00
- 250++87A8 0F 90 1F A0  	DEFB 15,144,31,160,63,240,7,160
- 250++87AC 3F F0 07 A0
- 251++87B0 3F 90 1F 80  	DEFB 63,144,31,128,7,0,7,0
- 251++87B4 07 00 07 00
- 252++87B8 07 00 07 00  	DEFB 7,0,7,0,7,0,15,128
- 252++87BC 07 00 0F 80
- 253++87C0 23 E0 3E 70  	DEFB 35,224,62,112,62,96,35,196
- 253++87C4 3E 60 23 C4
- 254++87C8 03 E8 07 E8  	DEFB 3,232,7,232,15,252,15,232
- 254++87CC 0F FC 0F E8
- 255++87D0 0F E8 07 E4  	DEFB 15,232,7,228,1,192,1,192
- 255++87D4 01 C0 01 C0
- 256++87D8 03 60 03 60  	DEFB 3,96,3,96,14,56,3,96
- 256++87DC 0E 38 03 60
- 257++87E0 04 F8 07 9C  	DEFB 4,248,7,156,7,152,4,240
- 257++87E4 07 98 04 F0
- 258++87E8 00 F9 01 FA  	DEFB 0,249,1,250,3,255,0,122
- 258++87EC 03 FF 00 7A
- 259++87F0 03 F9 01 F8  	DEFB 3,249,1,248,0,112,0,248
- 259++87F4 00 70 00 F8
- 260++87F8 05 DD 03 8E  	DEFB 5,221,3,142,1,4,0,136
- 260++87FC 01 04 00 88
+  45++8438 00 00 00 00  	DEFB 0,0,0,0,0,0,0,79
+  45++843C 00 00 00 4F
+  46++8440              	; Riga 2
+  47++8440 4F 45 45 45  	DEFB 79,69,69,69,69,69,0,0
+  47++8444 45 45 00 00
+  48++8448 00 00 00 45  	DEFB 0,0,0,69,69,69,69,69
+  48++844C 45 45 45 45
+  49++8450 45 00 00 00  	DEFB 69,0,0,0,0,0,0,0
+  49++8454 00 00 00 00
+  50++8458 00 00 45 45  	DEFB 0,0,69,69,69,69,69,79
+  50++845C 45 45 45 4F
+  51++8460              	; Riga 3
+  52++8460 4F 00 00 00  	DEFB 79,0,0,0,0,0,0,0
+  52++8464 00 00 00 00
+  53++8468 00 00 00 00  	DEFB 0,0,0,0,71,0,0,71
+  53++846C 47 00 00 47
+  54++8470 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
+  54++8474 00 00 00 00
+  55++8478 00 00 00 00  	DEFB 0,0,0,0,0,0,0,79
+  55++847C 00 00 00 4F
+  56++8480              	; Riga 4
+  57++8480 4F 00 00 00  	DEFB 79,0,0,0,69,69,69,69
+  57++8484 45 45 45 45
+  58++8488 45 00 00 00  	DEFB 69,0,0,0,0,0,0,0
+  58++848C 00 00 00 00
+  59++8490 00 00 00 00  	DEFB 0,0,0,0,69,69,69,69
+  59++8494 45 45 45 45
+  60++8498 45 00 00 00  	DEFB 69,0,0,0,0,0,0,79
+  60++849C 00 00 00 4F
+  61++84A0              	; Riga 5
+  62++84A0 4F 00 00 00  	DEFB 79,0,0,0,0,0,0,0
+  62++84A4 00 00 00 00
+  63++84A8 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
+  63++84AC 00 00 00 00
+  64++84B0 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
+  64++84B4 00 00 00 00
+  65++84B8 00 00 00 00  	DEFB 0,0,0,0,0,0,0,79
+  65++84BC 00 00 00 4F
+  66++84C0              	; Riga 6
+  67++84C0 4F 00 00 00  	DEFB 79,0,0,0,0,0,69,68
+  67++84C4 00 00 45 44
+  68++84C8 44 44 44 44  	DEFB 68,68,68,68,68,68,68,68
+  68++84CC 44 44 44 44
+  69++84D0 44 44 44 45  	DEFB 68,68,68,69,0,0,0,0
+  69++84D4 00 00 00 00
+  70++84D8 00 00 00 00  	DEFB 0,0,0,0,0,0,0,79
+  70++84DC 00 00 00 4F
+  71++84E0              	; Riga 7
+  72++84E0 4F 45 45 45  	DEFB 79,69,69,69,67,67,67,67
+  72++84E4 43 43 43 43
+  73++84E8 43 45 00 00  	DEFB 67,69,0,0,0,0,0,0
+  73++84EC 00 00 00 00
+  74++84F0 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
+  74++84F4 00 00 00 00
+  75++84F8 00 00 00 00  	DEFB 0,0,0,0,0,0,0,79
+  75++84FC 00 00 00 4F
+  76++8500              	; Riga 8
+  77++8500 4F 00 00 00  	DEFB 79,0,0,0,0,0,0,0
+  77++8504 00 00 00 00
+  78++8508 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
+  78++850C 00 00 00 00
+  79++8510 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
+  79++8514 00 00 00 00
+  80++8518 00 00 00 00  	DEFB 0,0,0,0,0,0,0,79
+  80++851C 00 00 00 4F
+  81++8520              	; Riga 9
+  82++8520 4F 00 00 00  	DEFB 79,0,0,0,0,0,0,69
+  82++8524 00 00 00 45
+  83++8528 45 45 45 45  	DEFB 69,69,69,69,69,69,69,69
+  83++852C 45 45 45 45
+  84++8530 45 45 45 45  	DEFB 69,69,69,69,69,69,69,69
+  84++8534 45 45 45 45
+  85++8538 45 00 00 00  	DEFB 69,0,0,0,0,0,0,79
+  85++853C 00 00 00 4F
+  86++8540              	; Riga 10
+  87++8540 4F 00 00 00  	DEFB 79,0,0,0,0,0,0,0
+  87++8544 00 00 00 00
+  88++8548 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
+  88++854C 00 00 00 00
+  89++8550 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
+  89++8554 00 00 00 00
+  90++8558 00 00 00 00  	DEFB 0,0,0,0,0,0,0,79
+  90++855C 00 00 00 4F
+  91++8560              	; Riga 11
+  92++8560 4F 45 45 45  	DEFB 79,69,69,69,69,69,69,0
+  92++8564 45 45 45 00
+  93++8568 00 00 00 00  	DEFB 0,0,0,0,67,67,67,67
+  93++856C 43 43 43 43
+  94++8570 43 43 00 00  	DEFB 67,67,0,0,0,0,0,69
+  94++8574 00 00 00 45
+  95++8578 45 45 45 45  	DEFB 69,69,69,69,0,0,0,79
+  95++857C 00 00 00 4F
+  96++8580              	; Riga 12
+  97++8580 4F 00 00 00  	DEFB 79,0,0,0,0,0,0,0
+  97++8584 00 00 00 00
+  98++8588 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
+  98++858C 00 00 00 00
+  99++8590 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
+  99++8594 00 00 00 00
+ 100++8598 00 00 00 00  	DEFB 0,0,0,0,0,0,0,79
+ 100++859C 00 00 00 4F
+ 101++85A0              	; Riga 13
+ 102++85A0 4F 45 45 45  	DEFB 79,69,69,69,69,69,0,0
+ 102++85A4 45 45 00 00
+ 103++85A8 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
+ 103++85AC 00 00 00 00
+ 104++85B0 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
+ 104++85B4 00 00 00 00
+ 105++85B8 00 45 45 45  	DEFB 0,69,69,69,69,69,69,79
+ 105++85BC 45 45 45 4F
+ 106++85C0              	; Riga 14
+ 107++85C0 4F 45 45 45  	DEFB 79,69,69,69,69,69,0,0
+ 107++85C4 45 45 00 00
+ 108++85C8 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
+ 108++85CC 00 00 00 00
+ 109++85D0 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
+ 109++85D4 00 00 00 00
+ 110++85D8 00 45 45 45  	DEFB 0,69,69,69,69,69,69,79
+ 110++85DC 45 45 45 4F
+ 111++85E0              	; Riga 15
+ 112++85E0 4F 45 45 45  	DEFB 79,69,69,69,69,69,70,70
+ 112++85E4 45 45 46 46
+ 113++85E8 46 46 46 46  	DEFB 70,70,70,70,70,70,70,70
+ 113++85EC 46 46 46 46
+ 114++85F0 46 46 46 46  	DEFB 70,70,70,70,70,70,70,70
+ 114++85F4 46 46 46 46
+ 115++85F8 46 45 45 45  	DEFB 70,69,69,69,69,69,69,79
+ 115++85FC 45 45 45 4F
+ 116++8600
+ 117++8600              ; 512..543: Nome della stanza (32 caratteri ASCII)
+ 118++8600              Lost01_CrystalGrottoTile:
+ 119++8600 20 20 20 20  	DEFM "         Crystal Grotto         "
+ 119++8604 20 20 20 20
+ 119++8608 20 43 72 79
+ 119++860C 73 74 61 6C
+ 119++8610 20 47 72 6F
+ 119++8614 74 74 6F 20
+ 119++8618 20 20 20 20
+ 119++861C 20 20 20 20
+ 120++8620
+ 121++8620              ; 544..615: Definizione delle 8 Tile (9 byte ciascuna: 1 attributo + 8 byte bitmap)
+ 122++8620              Lost01_CrystalGrottoBackground:
+ 123++8620 00 00 00 00  	DEFB 0, 0,0,0,0,0,0,0,0                 ; Tile 0: Sfondo (Attr 0 Nero)
+ 123++8624 00 00 00 00
+ 123++8628 00
+ 124++8629
+ 125++8629              Lost01_CrystalGrottoFloor:
+ 126++8629 45 FF BD DB  	DEFB 69, 255,189,219,231,219,189,255,0         ; Tile 1: Pavimento di cristallo (Attr 69 = Cyan brillante)
+ 126++862D E7 DB BD FF
+ 126++8631 00
+ 127++8632
+ 128++8632              Lost01_CrystalGrottoCrumblingFloor:
+ 129++8632 43 FF DB A5  	DEFB 67, 255,219,165,90,165,66,36,0       ; Tile 2: Piattaforma fragile (Attr 67 = Magenta brillante)
+ 129++8636 5A A5 42 24
+ 129++863A 00
+ 130++863B
+ 131++863B              Lost01_CrystalGrottoWall:
+ 132++863B 4F AA D5 BA  	DEFB 79, 170,213,186,237,186,87,170,213          ; Tile 3: Parete di geode (Attr 79 = Bianco su Blu scuro)
+ 132++863F ED BA 57 AA
+ 132++8643 D5
+ 133++8644
+ 134++8644              Lost01_CrystalGrottoConveyor:
+ 135++8644 44 E7 7E 3C  	DEFB 68, 231,126,60,24,24,60,126,231      ; Tile 4: Nastro di cristalli (Attr 68 = Verde brillante)
+ 135++8648 18 18 3C 7E
+ 135++864C E7
+ 136++864D
+ 137++864D              Lost01_CrystalGrottoNasty1:
+ 138++864D 46 18 18 3C  	DEFB 70, 24,24,60,60,126,126,255,255        ; Tile 5: Stalagmiti aguzze (Attr 70 = Giallo brillante)
+ 138++8651 3C 7E 7E FF
+ 138++8655 FF
+ 139++8656
+ 140++8656              Lost01_CrystalGrottoNasty2:
+ 141++8656 47 FF FF 7E  	DEFB 71, 255,255,126,126,60,60,24,24        ; Tile 6: Stalattiti pendenti (Attr 71 = Bianco brillante)
+ 141++865A 7E 3C 3C 18
+ 141++865E 18
+ 142++865F
+ 143++865F              Lost01_CrystalGrottoExtra:
+ 144++865F 00 00 00 00  	DEFB 0, 0,0,0,0,0,0,0,0                 ; Tile 7: Extra (Inutilizzato)
+ 144++8663 00 00 00 00
+ 144++8667 00
+ 145++8668
+ 146++8668              ; 616..622: Posizione iniziale e aspetto di Willy (7 byte)
+ 147++8668              ; Spawn su Row 13, Col 2 (Y=104 pixel, Y*2 = 208)
+ 148++8668              Lost01_CrystalGrottoWillyAppearanceAndPosition:
+ 149++8668 D0           	DEFB 208                              ; Y pixel * 2
+ 150++8669 00           	DEFB 0                                ; Animation frame (0)
+ 151++866A 00           	DEFB 0                                ; Direction: 0 = Destra
+ 152++866B 00           	DEFB 0                                ; Airborne status: 0 = a terra
+ 153++866C A2 5D        	DEFW 23970                            ; AttrAddr: 23552 + (13 * 32) + 2 = 23970
+ 154++866E 00           	DEFB 0                                ; Jumping animation counter
+ 155++866F
+ 156++866F              ; 623..626: Configurazione Nastro Trasportatore (4 byte)
+ 157++866F              ; Row 6, Col 7, Lunghezza 12 tile, Direzione 0 (spinge a sinistra verso il ponte)
+ 158++866F              Lost01_CrystalGrottoConveyorData:
+ 159++866F 00           	DEFB 0                                ; Direzione: 0 = Sinistra
+ 160++8670 C7 70        	DEFW 28871                            ; Locazione VRAM Spectrum: Row 6, Col 7
+ 161++8672 0C           	DEFB 12                               ; Lunghezza: 12 blocchi
+ 162++8673
+ 163++8673              ; 627..628: Colore Bordo e Salto Apex (2 byte)
+ 164++8673              Lost01_CrystalGrottoBorderColor:
+ 165++8673 04           	DEFB 4                                ; Colore bordo MSX: 4 (Blu scuro)
+ 166++8674
+ 167++8674              Lost01_CrystalGrottoApexPause:
+ 168++8674 00           	DEFB 0                                ; Apex Pause standard (0)
+ 169++8675
+ 170++8675              ; 629..654: Items Collezionabili (26 byte: fino a 5 item da 5 byte + terminatore $FF)
+ 171++8675              Lost01_CrystalGrottoLocationColorItems:
+ 172++8675 45           	DEFB 69                               ; Item 1: Gemma Cyan alta sinistra (Row 1, Col 4)
+ 173++8676 24 5C        	DEFW 23588                            ; AttrAddr: 23552 + 1*32 + 4 = 23588
+ 174++8678 60 FF        	DEFB 96, 255
+ 175++867A
+ 176++867A 46           	DEFB 70                               ; Item 2: Gemma Gialla alta destra (Row 1, Col 28)
+ 177++867B 3C 5C        	DEFW 23612                            ; AttrAddr: 23552 + 1*32 + 28 = 23612
+ 178++867D 60 FF        	DEFB 96, 255
+ 179++867F
+ 180++867F 43           	DEFB 67                               ; Item 3: Gemma Magenta sopra il nastro (Row 5, Col 16)
+ 181++8680 B0 5C        	DEFW 23728                            ; AttrAddr: 23552 + 5*32 + 16 = 23728
+ 182++8682 60 FF        	DEFB 96, 255
+ 183++8684
+ 184++8684 47           	DEFB 71                               ; Item 4: Gemma Bianca sul ponte fragile (Row 7, Col 6)
+ 185++8685 E6 5C        	DEFW 23782                            ; AttrAddr: 23552 + 7*32 + 6 = 23782
+ 186++8687 60 FF        	DEFB 96, 255
+ 187++8689
+ 188++8689 45           	DEFB 69                               ; Item 5: Gemma Cyan bassa destra (Row 11, Col 25)
+ 189++868A 79 5D        	DEFW 23929                            ; AttrAddr: 23552 + 11*32 + 25 = 23929
+ 190++868C 60 FF        	DEFB 96, 255
+ 191++868E
+ 192++868E FF           	DEFB 255                              ; Terminatore lista item
+ 193++868F
+ 194++868F              ; 655..691: Portale di uscita (37 byte: 1B attr + 32B grafica + 2B attrAddr + 2B scrAddr)
+ 195++868F              ; Portale a Row 13, Col 28
+ 196++868F              Lost01_CrystalGrottoPortal:
+ 197++868F 47           	DEFB 71                               ; Attributo colore: Bianco brillante
+ 198++8690 FF FF 92 49  	DEFB 255,255,146,73,182,219,255,255   ; Frame 0
+ 198++8694 B6 DB FF FF
+ 199++8698 92 49 B6 DB  	DEFB 146,73,182,219,255,255,146,73   ; Frame 1
+ 199++869C FF FF 92 49
+ 200++86A0 B6 DB FF FF  	DEFB 182,219,255,255,146,73,182,219   ; Frame 2
+ 200++86A4 92 49 B6 DB
+ 201++86A8 FF FF 92 49  	DEFB 255,255,146,73,182,219,255,255   ; Frame 3
+ 201++86AC B6 DB FF FF
+ 202++86B0 BC 5D        	DEFW 23996                            ; AttrAddr: 23552 + 13*32 + 28 = 23996
+ 203++86B2 BC 68        	DEFW 26812                            ; ScrAddr: 24576 + 13*256 + 28 = 26812
+ 204++86B4
+ 205++86B4              ; 692..699: Bitmap 8x8 grafica dell'Item (Diamante sfaccettato brillante)
+ 206++86B4              Lost01_CrystalGrottoItemGraphic:
+ 207++86B4 3C 7E FF FF  	DEFB 60, 126, 255, 255, 126, 60, 24, 0
+ 207++86B8 7E 3C 18 00
+ 208++86BC
+ 209++86BC              ; 700..701: Riserva Aria e Game Clock (2 byte)
+ 210++86BC              Lost01_CrystalGrottoInitialAir:
+ 211++86BC 3C           	DEFB 60                               ; Riserva aria: 60 pixel
+ 212++86BD
+ 213++86BD              Lost01_CrystalGrottoGameClock:
+ 214++86BD FC           	DEFB 252                              ; Clock divisore standard
+ 215++86BE
+ 216++86BE              ; 702..730: Guardiani Orizzontali (29 byte: 4 slot da 7 byte + terminatore $FF)
+ 217++86BE              ; Guardiano di Cristallo su Row 8 (cammina su Row 9, da Col 7 a Col 23)
+ 218++86BE              Lost01_CrystalGrottoHorizontalGuardians:
+ 219++86BE 46           	DEFB 70                               ; Guardiano 1: Giallo brillante (70), velocità normale
+ 220++86BF 0A 5D        	DEFW 23818                            ; Start AttrAddr: Row 8, Col 10 (23552 + 8*32 + 10 = 23818)
+ 221++86C1 60           	DEFB 96                               ; Anim mask
+ 222++86C2 00           	DEFB 0                                ; Frame iniziale: 0 (Destra)
+ 223++86C3 07           	DEFB 7                                ; Min Col limit: 7
+ 224++86C4 17           	DEFB 23                               ; Max Col limit: 23
+ 225++86C5
+ 226++86C5 FF 00 00 00  	DEFB 255, 0, 0, 0, 0, 0, 0            ; Guardiano 2 (inutilizzato)
+ 226++86C9 00 00 00
+ 227++86CC 00 00 00 00  	DEFB 0, 0, 0, 0, 0, 0, 0              ; Guardiano 3 (inutilizzato)
+ 227++86D0 00 00 00
+ 228++86D3 00 00 00 00  	DEFB 0, 0, 0, 0, 0, 0, 0              ; Guardiano 4 (inutilizzato)
+ 228++86D7 00 00 00
+ 229++86DA FF           	DEFB 255                              ; Terminatore lista guardiani orizzontali
+ 230++86DB
+ 231++86DB              ; 731..735: Parametri Speciali di Volo e Guardiani Verticali (5 byte)
+ 232++86DB              Lost01_CrystalGrottoAirSpeed:
+ 233++86DB 00           	DEFB 0                                ; Air speed preset standard
+ 234++86DC
+ 235++86DC              Lost01_CrystalGrottoUnused2:
+ 236++86DC 00           	DEFB 0                                ; Riserva
+ 237++86DD
+ 238++86DD              Lost01_CrystalGrottoVGuardians:
+ 239++86DD FF           	DEFB 255                              ; Terminatore: nessun guardiano verticale
+ 240++86DE
+ 241++86DE              Lost01_CrystalGrottoUnused3:
+ 242++86DE 00 00        	DEFB 0, 0                             ; Riserva (2 byte)
+ 243++86E0
+ 244++86E0              ; 736..767: Grafica Extra / Elemento decorativo geode (32 byte)
+ 245++86E0              Lost01_CrystalGrottoGraphicElement:
+ 246++86E0 18 3C 7E FF  	DEFB 24, 60, 126, 255, 255, 126, 60, 24
+ 246++86E4 FF 7E 3C 18
+ 247++86E8 18 3C 7E FF  	DEFB 24, 60, 126, 255, 255, 126, 60, 24
+ 247++86EC FF 7E 3C 18
+ 248++86F0 00 18 3C 7E  	DEFB 0, 24, 60, 126, 126, 60, 24, 0
+ 248++86F4 7E 3C 18 00
+ 249++86F8 00 00 18 3C  	DEFB 0, 0, 24, 60, 60, 24, 0, 0
+ 249++86FC 3C 18 00 00
+ 250++8700
+ 251++8700              ; 768..1023: Sprite del Guardiano di Cristallo (256 byte: 8 frame da 16x16 pixel)
+ 252++8700              Lost01_CrystalGrottoGraphicGuardian:
+ 253++8700 07 E0 0F F0  	DEFB 7,224,15,240,31,248,63,252
+ 253++8704 1F F8 3F FC
+ 254++8708 7E 7E 7D BE  	DEFB 126,126,125,190,251,223,255,255
+ 254++870C FB DF FF FF
+ 255++8710 7F FE 3F FC  	DEFB 127,254,63,252,30,120,36,36
+ 255++8714 1E 78 24 24
+ 256++8718 42 42 81 81  	DEFB 66,66,129,129,129,66,0,36
+ 256++871C 81 42 00 24
+ 257++8720 07 E0 0F F0  	DEFB 7,224,15,240,31,248,63,252
+ 257++8724 1F F8 3F FC
+ 258++8728 7E 7E 7D BE  	DEFB 126,126,125,190,251,223,255,255
+ 258++872C FB DF FF FF
+ 259++8730 7F FE 3F FC  	DEFB 127,254,63,252,30,120,36,36
+ 259++8734 1E 78 24 24
+ 260++8738 42 42 42 81  	DEFB 66,66,66,129,36,129,24,0
+ 260++873C 24 81 18 00
+ 261++8740 07 E0 0F F0  	DEFB 7,224,15,240,31,248,63,252
+ 261++8744 1F F8 3F FC
+ 262++8748 7E 7E 7D BE  	DEFB 126,126,125,190,251,223,255,255
+ 262++874C FB DF FF FF
+ 263++8750 7F FE 3F FC  	DEFB 127,254,63,252,30,120,36,36
+ 263++8754 1E 78 24 24
+ 264++8758 42 42 81 81  	DEFB 66,66,129,129,66,129,36,0
+ 264++875C 42 81 24 00
+ 265++8760 07 E0 0F F0  	DEFB 7,224,15,240,31,248,63,252
+ 265++8764 1F F8 3F FC
+ 266++8768 7E 7E 7D BE  	DEFB 126,126,125,190,251,223,255,255
+ 266++876C FB DF FF FF
+ 267++8770 7F FE 3F FC  	DEFB 127,254,63,252,30,120,36,36
+ 267++8774 1E 78 24 24
+ 268++8778 42 42 81 42  	DEFB 66,66,129,66,129,36,0,24
+ 268++877C 81 24 00 18
+ 269++8780 07 E0 0F F0  	DEFB 7,224,15,240,31,248,63,252
+ 269++8784 1F F8 3F FC
+ 270++8788 7E 7E 7D BE  	DEFB 126,126,125,190,251,223,255,255
+ 270++878C FB DF FF FF
+ 271++8790 7F FE 3F FC  	DEFB 127,254,63,252,30,120,36,36
+ 271++8794 1E 78 24 24
+ 272++8798 42 42 81 81  	DEFB 66,66,129,129,66,129,36,0
+ 272++879C 42 81 24 00
+ 273++87A0 07 E0 0F F0  	DEFB 7,224,15,240,31,248,63,252
+ 273++87A4 1F F8 3F FC
+ 274++87A8 7E 7E 7D BE  	DEFB 126,126,125,190,251,223,255,255
+ 274++87AC FB DF FF FF
+ 275++87B0 7F FE 3F FC  	DEFB 127,254,63,252,30,120,36,36
+ 275++87B4 1E 78 24 24
+ 276++87B8 42 42 81 42  	DEFB 66,66,129,66,129,36,0,24
+ 276++87BC 81 24 00 18
+ 277++87C0 07 E0 0F F0  	DEFB 7,224,15,240,31,248,63,252
+ 277++87C4 1F F8 3F FC
+ 278++87C8 7E 7E 7D BE  	DEFB 126,126,125,190,251,223,255,255
+ 278++87CC FB DF FF FF
+ 279++87D0 7F FE 3F FC  	DEFB 127,254,63,252,30,120,36,36
+ 279++87D4 1E 78 24 24
+ 280++87D8 42 42 81 81  	DEFB 66,66,129,129,129,66,0,36
+ 280++87DC 81 42 00 24
+ 281++87E0 07 E0 0F F0  	DEFB 7,224,15,240,31,248,63,252
+ 281++87E4 1F F8 3F FC
+ 282++87E8 7E 7E 7D BE  	DEFB 126,126,125,190,251,223,255,255
+ 282++87EC FB DF FF FF
+ 283++87F0 7F FE 3F FC  	DEFB 127,254,63,252,30,120,36,36
+ 283++87F4 1E 78 24 24
+ 284++87F8 42 42 42 81  	DEFB 66,66,66,129,36,129,24,0
+ 284++87FC 24 81 18 00
+ 285++8800
 # file closed: rooms_lost/Lost01_CrystalGrotto.asm
    9+ 8800                  include "../rooms_lost/Lost02_DeepMagmaChamber.asm" ; ID 02 ($8800)
 # file opened: rooms_lost/Lost02_DeepMagmaChamber.asm
