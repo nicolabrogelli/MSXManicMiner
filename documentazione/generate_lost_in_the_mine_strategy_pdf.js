@@ -45,7 +45,7 @@ BT
 /F1 7.2 Tf
 0.32 0.38 0.48 rg
 40 816 Td
-(MSX MANIC MINER - PIANO STRATEGICO SET LIVELLI "LOST IN THE MINE") Tj
+(MSX MANIC MINER - PIANO STRATEGICO: 16 STANZE CLASSICHE + 16 STANZE INEDITE) Tj
 ET
 `;
         }
@@ -59,7 +59,7 @@ BT
 /F1 7.2 Tf
 0.32 0.38 0.48 rg
 40 23 Td
-(Architettura MegaROM Z80 / TMS9918A - Documento Strategico e Specifiche di Sviluppo) Tj
+(Architettura MegaROM 64KB ASCII-16 Z80 / TMS9918A - Documento Strategico di Sviluppo) Tj
 508 23 Td
 (Pagina ${pNum}) Tj
 ET
@@ -314,297 +314,232 @@ ET
 }
 
 // ===========================================================================
-// GENERAZIONE DEL DOCUMENTO STRATEGICO
+// GENERAZIONE DEL DOCUMENTO STRATEGICO (SPECIFICA 16 + 16 STANZE)
 // ===========================================================================
 
 function generateStrategyDoc() {
     const doc = new PDFBuilder();
 
     // -----------------------------------------------------------------------
-    // PAGINA 1: Frontespizio e Executive Summary
+    // PAGINA 1: Frontespizio e Architettura Simmetrica 16 + 16
     // -----------------------------------------------------------------------
     doc.addPage();
 
     // Banner Principale
     doc.drawRect(40, doc.cursorY - 60, 515, 62, [0.06, 0.12, 0.24], null);
     doc.drawRect(40, doc.cursorY - 63.5, 515, 3.5, [0.1, 0.58, 0.88], null);
-    doc.drawText("MSX MANIC MINER - PIANO STRATEGICO DI IMPLEMENTAZIONE", 50, doc.cursorY - 22, '/F2', 12.5, [1, 1, 1]);
-    doc.drawText("Progettazione e Integrazione del Set di Livelli Inediti \"Lost in the Mine\"", 50, doc.cursorY - 37, '/F1', 9.5, [0.75, 0.85, 0.98]);
-    doc.drawText("Architettura Cartuccia Dual-Game | Motore Z80 & TMS9918A | Mapper ASCII-16", 50, doc.cursorY - 50, '/F2', 7.5, [0.2, 0.75, 0.95]);
+    doc.drawText("MSX MANIC MINER - PIANO ARCHITETTURALE 16 + 16 STANZE", 50, doc.cursorY - 22, '/F2', 12.5, [1, 1, 1]);
+    doc.drawText("Integrazione Simmetrica: 16 Caverne Classiche MM vs 16 Caverne Inedite Lost in the Cavern", 50, doc.cursorY - 37, '/F1', 9.5, [0.75, 0.85, 0.98]);
+    doc.drawText("Cartuccia MegaROM 64KB ASCII-16 | Banchi Speculari da 16 KB a $8000 | Zero Spreco di Memoria", 50, doc.cursorY - 50, '/F2', 7.5, [0.2, 0.75, 0.95]);
     doc.cursorY -= 76;
 
-    doc.addHeading2("1. Executive Summary & Visione del Progetto");
+    doc.addHeading2("1. L'Intento Progettuale: Due Mondi Paralleli da 16 Stanze");
     doc.addParagraph(
-        "Il progetto evolve Manic Miner per MSX1 in una cartuccia antologica \"2-in-1\". L'utente puo' selezionare direttamente dal menu iniziale tramite i tasti freccia Sinistra e Destra se vivere l'avventura originale (\"Manic Miner\") oppure immergersi in una serie inedita di caverne (\"Lost in the Mine\")."
+        "L'obiettivo confermato e' la creazione di due modalita' di gioco distinte, perfettamente bilanciate e speculari da 16 stanze ciascuna: da un lato le 16 caverne storiche della versione classica di Manic Miner (da Central Cavern fino a The Sixteenth Cavern), dall'altro un set completamente inedito di 16 caverne per 'Lost in The Cavern' (o 'Lost in the Mine')."
     );
     doc.addParagraph(
-        "L'obiettivo fondamentale e' mantenere inalterato e riutilizzare al 100% il robusto motore di gioco Z80 sviluppato (fisica, collisioni pixel-perfect a 25/50 FPS, routine di rendering VDP SCREEN 2 su TMS9918A, gestione audio PSG AY-3-8910 e tabelle di supporto), senza duplicare logica di calcolo ne' appesantire il game loop."
+        "Questa impostazione rappresenta la soluzione architetturale piu' elegante, pulita ed efficiente possibile su architettura Z80 e cartucce MSX MegaROM ASCII-16. 16 stanze da 1024 byte corrispondono esattamente a 16.384 byte (16 KB), ovvero la dimensione nativa di un intero banco hardware swappabile."
     );
 
     doc.addCallout(
-        "Principio Guida di Architettura",
-        "Disaccoppiare totalmente i dati dei livelli dal motore di esecuzione: l'engine deve rimanere puro e agnostico rispetto a 'quale' caverna stia renderizzando. La selezione nel menu determina esclusivamente i puntatori base ai banchi ROM e alle tabelle delle stanze.",
+        "La Bellezza della Simmetria a 16 Stanze",
+        "16 stanze x 1024 Byte = 16.384 Byte (16 KB esatti per banco). Banco 1 accoglie le 16 stanze classiche, Banco 3 accoglie le 16 stanze inedite. Entrambi i banchi si affacciano sulla stessa finestra di memoria Z80 ($8000..$BFFF). Gli indirizzi di memoria di ogni stanza sono IDENTICI in entrambe le modalita'!",
         "tip"
     );
 
-    doc.addHeading2("2. Analisi della Situazione Attuale della Cartuccia ROM");
+    doc.addHeading2("2. Mappa di Memoria della Cartuccia 64 KB Ottimizzata");
     doc.addParagraph(
-        "Attualmente il progetto e' configurato come MegaROM da 64 KB (4 banchi da 16 KB) mappata con lo standard industriale ASCII-16. L'analisi della mappa memoria evidenzia una straordinaria opportunita' di espansione a costo zero:"
+        "Grazie a questa architettura, l'intero progetto resta saldamente racchiuso nei 64 KB standard della cartuccia ASCII-16, con una saturazione della ROM vicina al 100% e zero frammentazione:"
     );
 
-    const memTableHeaders = ["Banco", "Indirizzo Pagina", "Dimensione", "Contenuto Attuale", "Stato Occupazione"];
+    const memTableHeaders = ["Banco", "Indirizzo Pagina", "Dimensione", "Contenuto Assegnato", "Allineamento Z80"];
     const memTableRows = [
-        ["Banco 0", "Pag. 1: $4000..$7FFF", "16 KB (Fisso)", "Header ROM, Driver Mapper, Engine Z80, Physics, VDP, Sprites Willy, Audio, Menu", "Occupati ~12.5 KB (3.7 KB Liberi)"],
-        ["Banco 1", "Pag. 2: $8000..$BFFF", "16 KB (Swappabile)", "Manic Miner: Stanze 00..15 (16 caverne x 1024 byte esatti)", "16.384 Byte (100% Saturo)"],
-        ["Banco 2", "Pag. 2: $8000..$BFFF", "16 KB (Swappabile)", "Manic Miner: Stanze 16..19 (4 KB) + Dati Paesaggio The Final Barrier (2 KB)", "Occupati 6.144 B (10.240 B Liberi!)"],
-        ["Banco 3", "Pag. 2: $8000..$BFFF", "16 KB (Swappabile)", "Banco di riserva (filler di zeri per completare i 64 KB nominali)", "16.384 Byte (100% LIBERO!)"]
+        ["Banco 0", "Pag. 1: $4000..$7FFF", "16 KB (Fisso)", "Header ROM, Driver Mapper, Engine Z80, Physics, VDP SCREEN 2, Sprites Willy, Audio, Menu Selezione", "Residente fisso in Pagina 1"],
+        ["Banco 1", "Pag. 2: $8000..$BFFF", "16 KB (Swappabile)", "MANIC MINER CLASSICO: 16 Stanze storiche (Room 00..15, da Central Cavern a The Sixteenth Cavern)", "Stanza N = $8000 + (N * $0400)"],
+        ["Banco 2", "Pag. 2: $8000..$BFFF", "16 KB (Swappabile)", "Dati Paesaggio The Final Barrier + Riserva grafiche speciali / Schermate di vittoria", "Dati ausiliari e bitmap estese"],
+        ["Banco 3", "Pag. 2: $8000..$BFFF", "16 KB (Swappabile)", "LOST IN THE CAVERN: 16 Stanze inedite (Room 00..15, da The Forgotten Outpost a The Abyssal Rift)", "Stanza N = $8000 + (N * $0400) (SPECULARE!)"]
     ];
     doc.addTable(memTableHeaders, memTableRows, [60, 110, 85, 175, 85]);
 
-    doc.addParagraph(
-        "Dalla tabella sopra emerge chiaramente che nell'attuale formato da 64 KB esistono gia' 26.624 Byte completamente liberi (16 KB in Banco 3 + 10.2 KB in Banco 2), sufficienti ad alloggiare fino a 26 stanze complete da 1024 byte senza modificare la dimensione della ROM!"
-    );
-
     // -----------------------------------------------------------------------
-    // PAGINA 2: Confronto Hardware (64KB vs 128KB)
+    // PAGINA 2: Il Principio dell'Indirizzamento Speculare
     // -----------------------------------------------------------------------
     doc.addPage();
-    doc.addTitle("ANALISI STRATEGICA: 64 KB COMPACT VS 128 KB EXPANDED");
+    doc.addTitle("IL PRINCIPIO DELL'INDIRIZZAMENTO SPECULARE (MIRROR MEMORY)");
 
-    doc.addHeading2("3. Valutazione e Scelta dell'Architettura Hardware");
+    doc.addHeading2("3. Come Funziona l'Indirizzamento Speculare");
     doc.addParagraph(
-        "Per supportare il nuovo set \"Lost in the Mine\" emergono due percorsi architetturali ben distinti. Entrambi sono solidi, ma presentano caratteristiche differenti in termini di eleganza del codice e flessibilita' futura:"
+        "Poiche' sia le 16 stanze classiche (Banco 1) sia le 16 stanze inedite (Banco 3) sono compilate con origine logica a $8000 in Pagina 2, la stanza N (con N da 0 a 15) condivide esattamente lo stesso puntatore a 16 bit in memoria RAM:"
     );
 
-    doc.addHeading3("Opzione A: Cartuccia Standard 64 KB (Zero Modifiche Hardware)");
-    doc.addBullet("Sfrutta il Banco 3 per alloggiare le Stanze 00..15 di Lost in the Mine (16 stanze x 1024 byte = 16.384 byte esatti).");
-    doc.addBullet("Sfrutta lo spazio libero di Banco 2 ($9800..$A7FF) per alloggiare le Stanze 16..19 di Lost in the Mine (4 stanze x 1024 byte = 4.096 byte).");
-    doc.addBullet("Pro: Mantiene la ROM esattamente a 64 KB (65.536 byte). Compatibilita' totale con vecchie flashcard MSX da 64KB e cartucce fisiche a bassa capacita'.");
-    doc.addBullet("Contro: Nel Banco 2 coesistono stanze di entrambe le modalita' e la grafica del paesaggio. Le stanze 16..19 di Lost in the Mine partono da offset $9800 anziche' $8000, richiedendo una tabella puntatori leggermente asimmetrica.");
+    const mirrorTableHeaders = ["ID Stanza", "Indirizzo Z80 in Pagina 2", "Contenuto se Banco 1 (Manic Miner)", "Contenuto se Banco 3 (Lost in The Cavern)"];
+    const mirrorTableRows = [
+        ["Room 00", "$8000..$83FF (1024B)", "Central Cavern", "Lost 00: The Forgotten Outpost (o Caverna Inedita 00)"],
+        ["Room 01", "$8400..$87FF (1024B)", "The Cold Room", "Lost 01: Crystal Grotto"],
+        ["Room 02", "$8800..$8BFF (1024B)", "The Menagerie", "Lost 02: Deep Magma Chamber"],
+        ["Room 03", "$8C00..$8FFF (1024B)", "Abandoned Uranium Workings", "Lost 03: The Flooded Gallery"],
+        ["Room 04", "$9000..$93FF (1024B)", "Eugene's Lair", "Lost 04: Ancient Dwarven Forge"],
+        ["Room 05", "$9400..$97FF (1024B)", "Processing Plant", "Lost 05: The Fungus Labyrinth"],
+        ["Room 06", "$9800..$9BFF (1024B)", "The Vat", "Lost 06: Crumbling Aqueduct"],
+        ["Room 07", "$9C00..$9FFF (1024B)", "Miner Willy meets the Kong Beast", "Lost 07: The Clockwork Core"],
+        ["Room 08", "$A000..$A3FF (1024B)", "Wacky Amoebatrons", "Lost 08: Echoing Catacombs"],
+        ["Room 09", "$A400..$A7FF (1024B)", "The Endorian Forest", "Lost 09: The Lost Laboratory"],
+        ["Room 10", "$A800..$ABFF (1024B)", "Attack of the Mutant Telephones", "Lost 10: Toxic Steam Vents"],
+        ["Room 11", "$AC00..$AFFF (1024B)", "Return of the Alien Kong Beast", "Lost 11: The Subterranean Vault"],
+        ["Room 12", "$B000..$B3FF (1024B)", "Ore Refinery", "Lost 12: Chasm of Despair"],
+        ["Room 13", "$B400..$B7FF (1024B)", "Skylab Landing Bay", "Lost 13: The Emerald Cavern"],
+        ["Room 14", "$B800..$BBFF (1024B)", "The Bank", "Lost 14: Forgotten Train Station"],
+        ["Room 15", "$BC00..$BFFF (1024B)", "The Sixteenth Cavern", "Lost 15: The Abyssal Rift (Finale)"]
+    ];
+    doc.addTable(mirrorTableHeaders, mirrorTableRows, [50, 115, 175, 175]);
 
-    doc.addHeading3("Opzione B: Cartuccia Estesa 128 KB MegaROM (Consigliata per Eccellenza Tecnica)");
-    doc.addBullet("Lo standard ASCII-16 supporta nativamente fino a 8 banchi da 16 KB (128 KB), 16 banchi (256 KB) o piu'. Gli emulatori (OpenMSX, Emulicious, WebMSX) riconoscono automaticamente la dimensione del file .rom.");
-    doc.addBullet("Banco 0: Engine Z80 invariato, Banco 1: MM Stanze 00..15, Banco 2: MM Stanze 16..19 + Landscape.");
-    doc.addBullet("Banco 3: Lost in the Mine Stanze 00..15 (16 stanze pulite da $8000 a $BFFF).");
-    doc.addBullet("Banco 4: Lost in the Mine Stanze 16..19 (4 KB a $8000..$8FFF) + Spazio per nuove grafiche/landscape speciali dedicati.");
-    doc.addBullet("Banchi 5, 6, 7: Riserva per future espansioni, musiche aggiuntive o scene animate.");
-    doc.addBullet("Pro: Massima pulizia e simmetria. Nessuna frammentazione degli offset. Ogni set di 16 stanze mappa linearmente da $8000 a $BFFF con step costante di $0400.");
-
-    doc.addCallout(
-        "Raccomandazione Architetturale",
-        "Si suggerisce di partire strutturando le prime 16 stanze di 'Lost in the Mine' interamente nel BANCO 3 (16 KB). In questo modo, l'implementazione funziona istantaneamente sia nel modello a 64 KB sia nell'eventuale passaggio a 128 KB, rimandando la scelta finale senza alcun impatto negativo sul codice.",
-        "tip"
-    );
-
-    doc.addHeading2("4. Astrazione dell'Engine a Runtime (Zero Overhead)");
+    doc.addHeading2("4. Semplificazione Radicale dell'Engine Z80");
     doc.addParagraph(
-        "Per commutare le modalita' in modo invisibile alle performance di gioco, si adotta il pattern 'Pointer Indirection'. L'engine dispone di puntatori dinamici in RAM che vengono inizializzati al boot o alla pressione di Enter:"
+        "Cosa comporta questo straordinario allineamento per il codice sorgente Z80? Semplificazione massima:"
     );
+    doc.addBullet("Tabelle Puntatori Unificate: La tabella degli indirizzi 'RoomsListTable' resta una sola (16 word: $8000, $8400, $8800...). Nessuna duplicazione di puntatori!");
+    doc.addBullet("Commutazione del Banco a Costo Zero: Il driver Mapper_SelectRoomBank deve unicamente decidere se caricare il Banco 1 o il Banco 3 in base a selected_game_mode:");
 
     doc.addCodeBlock([
-        "; Tabelle dedicate per ciascuna modalita' di gioco (in Banco 0)",
-        "RoomsListTable_ManicMiner:     dw CentralCavernLayout, TheColdRoomLayout, ...",
-        "RoomsBankTable_ManicMiner:     db 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2",
-        "",
-        "RoomsListTable_LostInTheMine:  dw Lost00_CrystalMineLayout, Lost01_DarkShaftLayout, ...",
-        "RoomsBankTable_LostInTheMine:  db 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, ...",
-        "",
-        "; All'avvio della partita (ResetFullGameState):",
-        "    ld   a, (selected_game_mode)",
+        "; Selezione Banco per Pagina 2 ultra-semplificata e fulminea:",
+        "Mapper_SelectRoomBank:",
+        "    ld   a, (selected_game_mode)   ; 0 = Lost in the Cavern, 1 = Manic Miner",
         "    or   a",
-        "    jr   nz, .setup_manic_miner",
-        ".setup_lost_mine:",
-        "    ld   hl, RoomsListTable_LostInTheMine",
-        "    ld   de, RoomsBankTable_LostInTheMine",
-        "    jr   .store_pointers",
-        ".setup_manic_miner:",
-        "    ld   hl, RoomsListTable_ManicMiner",
-        "    ld   de, RoomsBankTable_ManicMiner",
-        ".store_pointers:",
-        "    ld   (active_rooms_list_ptr), hl",
-        "    ld   (active_rooms_bank_ptr), de"
+        "    jr   nz, .load_bank1_classic   ; Se 1 -> Banco 1",
+        ".load_bank3_lost:",
+        "    ld   a, 3                      ; Se 0 -> Banco 3",
+        "    jp   Mapper_SetBankPage2",
+        ".load_bank1_classic:",
+        "    ld   a, 1",
+        "    jp   Mapper_SetBankPage2"
     ]);
 
     // -----------------------------------------------------------------------
-    // PAGINA 3: Anatomia Tecnica della Stanza (1024 Byte)
+    // PAGINA 3: Flusso di Gioco, Sequenza e Vittoria
     // -----------------------------------------------------------------------
     doc.addPage();
-    doc.addTitle("ANATOMIA TECNICA DELLA STANZA (STANDARD 1024 BYTE)");
+    doc.addTitle("SEQUENZA DI GIOCO, PORTALI E CONDIZIONE DI VITTORIA");
 
-    doc.addHeading2("5. Struttura del File Stanza per 'Lost in the Mine'");
+    doc.addHeading2("5. Il Ciclo di Vita delle 16 Stanze");
     doc.addParagraph(
-        "Ciascun livello del nuovo set dovra' rispettare la rigorosa specifica di 1024 byte adottata da Manic Miner. Questa conformita' garantisce che collisioni, animazioni, guardiani e rendering funzionino immediatamente senza ritocchi all'engine:"
+        "Nel set di 16 caverne, il flusso da un livello al successivo e' governato dal portale di uscita. Ciascuna stanza definisce l'ID della stanza di destinazione (da 0 a 15). Quando Willy raccoglie l'ultimo item e tocca il portale lampeggiante:"
     );
+    doc.addBullet("Caverne 00..14: Il portale incrementa current_room di 1 e ricarica la stanza successiva (con transizione visiva istantanea e rigenerazione dell'aria).");
+    doc.addBullet("Caverna 15 (La 16a Caverna): Rappresenta il culmine dell'avventura. Il portale della stanza 15 non conduce a una stanza 16, ma attiva la routine di vittoria TriggerVictory!");
 
-    const roomStructHeaders = ["Offset Byte", "Lunghezza", "Componente", "Funzione e Specifiche MSX"];
-    const roomStructRows = [
-        ["0..511", "512 Byte", "Layout Griglia 16x32", "Matrice attributi video (Tile ID 0..7 e Colori Spectrum convertiti per TMS9918A)"],
-        ["512..543", "32 Byte", "Nome della Caverna", "Stringa ASCII di 32 caratteri centrata mostrata nella status bar a fondo schermo"],
-        ["544..615", "72 Byte", "Tabelle 8 Tile Grafici", "8 tile (8B bitmap + 1B colore ciascuno): Bg, Floor, Crumbling, Wall, Conveyor, Nasty 1, Nasty 2, Extra"],
-        ["616..622", "7 Byte", "Spawn Willy", "Y iniziale (pixel), X iniziale (pixel), direzione (1=SX, 2=DX), frame iniziale camminata"],
-        ["623..626", "4 Byte", "Configurazione Nastro", "Coordinate Conveyor: Riga Y (0..15), Colonna X (0..31), Lunghezza (tile), Direzione"],
-        ["627", "1 Byte", "Border Color", "Colore MSX assegnato al bordo dello schermo (0..15) per la specifica caverna"],
-        ["628", "1 Byte", "Apex Pause", "Pausa all'apice del salto verticale (frame di sospensione per il controllo a mezz'aria)"],
-        ["629..654", "26 Byte", "Items Collezionabili", "Fino a 5 oggetti raccoglibili (5B ciascuno: Y, X, Colore, Flag stato + $FF terminatore)"],
-        ["655..691", "37 Byte", "Portale di Uscita", "Coordinate portale lampeggiante, pattern grafico e ID stanza di destinazione"],
-        ["692..699", "8 Byte", "Grafica Bitmap Item", "Matrice 8x8 pixel in bianco/nero per la forma degli oggetti collezionabili della stanza"],
-        ["700", "1 Byte", "Riserva Aria Iniziale", "Numero di pixel della barra dell'ossigeno all'avvio del livello (tempo limite)"],
-        ["701", "1 Byte", "Game Clock Speed", "Divisore temporale per la velocita' di scorrimento dell'orologio di gioco"],
-        ["702..730", "29 Byte", "Guardiani Orizzontali", "Fino a 4 nemici di pattuglia (7B ciascuno: pos min/max, velocita', direzione, colore + $FF)"],
-        ["731..735", "5 Byte", "Parametri Speciali", "Air speed preset (ampiezza parabola salto), Air deplete rate, flag guardiani verticali"],
-        ["736..767", "32 Byte", "Grafica Extra Stanza", "Elemento grafico secondario o sprite ornamentale speciale per la caverna"],
-        ["768..1023", "256 Byte", "Sprite Nemici (8 frame)", "Grafica dei guardiani: 8 frame da 16x16 pixel (32 byte per frame = 256 byte totali)"]
-    ];
-    doc.addTable(roomStructHeaders, roomStructRows, [55, 60, 120, 280]);
+    doc.addHeading2("6. Schermata di Vittoria Personalizzata");
+    doc.addParagraph(
+        "All'ingresso nel portale della Stanza 15, l'engine puo' differenziare il messaggio finale e la melodia in base a selected_game_mode:"
+    );
+    doc.addBullet("Vittoria Manic Miner Classico: 'CONGRATULATIONS! WILLY HAS ESCAPED THE MINES!' (oppure l'approdo al meritato riposo).");
+    doc.addBullet("Vittoria Lost in The Cavern: 'HEROIC MINER! YOU HAVE CONQUERED THE LOST CAVERNS! WILLY HAS FOUND THE SURFACE!'");
+
+    doc.addHeading2("7. Gestione degli High Score Separati");
+    doc.addParagraph(
+        "Avendo due giochi distinti all'interno della stessa cartuccia, e' fondamentale che i punteggi record non si sovrascrivano:"
+    );
+    doc.addCodeBlock([
+        "; Variabili RAM in vars.asm per High Score indipendenti:",
+        "high_score_manic:       EQU player_score + 3 ; 3 byte BCD per record Manic Miner",
+        "high_score_lost:        EQU high_score_manic + 3 ; 3 byte BCD per record Lost in the Cavern",
+        "",
+        "; All'avvio e al Game Over, visualizza e aggiorna il record corrispondente alla modalita' attiva."
+    ]);
 
     doc.addCallout(
-        "Vincolo di Dimensione Ferreo",
-        "Ogni file di stanza in 'rooms_lost/' DEVE compilare esattamente a 1024 byte. Se un file fosse anche solo di 1 byte piu' lungo o piu' corto, l'allineamento delle stanze successive e i calcoli di indirizzamento dell'engine verrebbero irrimediabilmente corrotti.",
+        "Nomenclatura nel Menu Iniziale",
+        "Nel menu iniziale possiamo visualizzare a tua scelta: 'MODE: < LOST IN THE CAVERN >' oppure 'MODE: < LOST IN THE MINE >'. Entrambe le diciture sono suggestive e si adattano con eleganza alla griglia a 32 colonne.",
+        "tip"
+    );
+
+    // -----------------------------------------------------------------------
+    // PAGINA 4: Specifiche Tecniche e Creazione dei Nuovi Livelli
+    // -----------------------------------------------------------------------
+    doc.addPage();
+    doc.addTitle("SPECIFICHE TECNICHE PER LA CREAZIONE DELLE 16 CAVERNE");
+
+    doc.addHeading2("8. Struttura del File Stanza in 'rooms_lost/'");
+    doc.addParagraph(
+        "Ciascuna delle 16 nuove stanze sara' un file assembly autonomo posizionato nella cartella 'rooms_lost/' (es. 'Lost00_TheCrystalCavern.asm', 'Lost01_TheSunkenShaft.asm', ... fino a 'Lost15_TheAbyssalRift.asm'). Ciascun file compila esattamente a 1024 byte, suddivisi come segue:"
+    );
+
+    const specHeaders = ["Sezione Dati", "Bytes", "Descrizione e Note di Configurazione MSX"];
+    const specRows = [
+        ["Layout Griglia", "512 B", "16 righe x 32 colonne di attributi (Tile ID 0..7 combinato con colore Spectrum per conversione SCREEN 2)"],
+        ["Nome Stanza", "32 B", "Stringa ASCII centrata visualizzata nella status line durante il gioco"],
+        ["Definizione 8 Tile", "72 B", "8 tile grafici (8B bitmap + 1B colore MSX ciascuno): Sfondo, Pavimento, Sgretolabile, Muro, Nastro, Nasty1, Nasty2, Extra"],
+        ["Spawn Willy", "7 B", "Coordinata Y (pixel), Coordinata X (pixel), Direzione iniziale (1=Sinistra, 2=Destra), Frame camminata"],
+        ["Conveyor Data", "4 B", "Riga Y (0..15), Colonna X (0..31), Lunghezza nastro (tile), Direzione scorrimento (1=SX, 2=DX)"],
+        ["Bordo & Apex", "2 B", "Border Color MSX (0..15) e Apex Pause (frame di sospensione controllata all'apice del salto)"],
+        ["Items Collezionabili", "26 B", "Fino a 5 oggetti raccoglibili (5B per item: Y, X, Colore, Flag stato + terminatore $FF)"],
+        ["Portale di Uscita", "37 B", "Coordinate portale, frame animazione e ID della stanza successiva (0..15)"],
+        ["Grafica Item 8x8", "8 B", "Bitmap monocromatica 8x8 per la forma degli oggetti collezionabili della stanza"],
+        ["Aria & Clock", "2 B", "Pixel iniziali riserva d'aria (tempo limite del livello) e divisore velocita' orologio"],
+        ["Guardiani Orizzontali", "29 B", "Fino a 4 nemici di pattuglia orizzontale (7B per nemico: coordinate min/max, velocita', colore + terminatore $FF)"],
+        ["Fisica Speciale", "5 B", "Air speed preset (curva parabola salto), consumo aria, flag guardiani verticali"],
+        ["Grafica Extra", "32 B", "Elemento grafico opzionale o sprite ornamentale speciale"],
+        ["Sprite Nemici", "256 B", "8 frame di animazione 16x16 pixel per i guardiani della stanza (32 byte per frame = 256 byte)"]
+    ];
+    doc.addTable(specHeaders, specRows, [110, 55, 350]);
+
+    doc.addCallout(
+        "Regola d'Oro di Compilazione",
+        "La somma di tutte le 16 stanze incluse in 'inc/rooms_lost_bank3.asm' deve dare ESATTAMENTE 16.384 Byte (16 x 1024). Questo garantisce che il Banco 3 combaci al singolo byte con la memoria fisica della MegaROM.",
         "warn"
     );
 
     // -----------------------------------------------------------------------
-    // PAGINA 4: Filosofia di Design e Temi Caverne
+    // PAGINA 5: Piano di Lavoro Operativo
     // -----------------------------------------------------------------------
     doc.addPage();
-    doc.addTitle("LEVEL DESIGN & AMBIENTAZIONI PER \"LOST IN THE MINE\"");
+    doc.addTitle("PIANO DI LAVORO OPERATIVO STEP-BY-STEP");
 
-    doc.addHeading2("6. Temi Narrativi e Nuove Atmosfere");
+    doc.addHeading2("9. Roadmap di Realizzazione in Fasi");
     doc.addParagraph(
-        "Mentre 'Manic Miner' e' caratterizzato da ambientazioni surreali e umoristiche tipicamente britanniche degli anni '80 (Amoebatrons, Mutant Telephones, Eugene's Lair), 'Lost in the Mine' puo' offrire un'identita' piu' misteriosa, sotterranea e suggestiva, pur mantenendo intatta la giocabilita' classica:"
+        "Avendo definito con precisione l'architettura simmetrica a 16 stanze, il piano di sviluppo si snoda attraverso tappe logiche e sicure:"
     );
 
-    const levelsTableHeaders = ["ID Stanza", "Nome Proposto", "Palette Suggerita", "Nemici Caratteristici / Meccanica Chiave"];
-    const levelsTableRows = [
-        ["Room 00", "The Forgotten Outpost", "Verde Muschio / Cyan", "Pipistrelli robotici. Livello introduttivo con salti di precisione e nastri base."],
-        ["Room 01", "Crystal Grotto", "Magenta / Bianco Brillante", "Riflessi di cristallo. Stalattiti come Nasty tiles e piattaforme sgretolabili."],
-        ["Room 02", "Deep Magma Chamber", "Rosso Scuro / Giallo Caldo", "Fiumi di lava sul fondo. Guardiani di fuoco rapidi e riserva d'aria ridotta."],
-        ["Room 03", "The Flooded Gallery", "Blu Scuro / Cyan", "Piattaforme galleggianti su acqua radioattiva. Cadute proibite (> 40 pixel)."],
-        ["Room 04", "Ancient Dwarven Forge", "Arancio / Grigio Pietra", "Magli e incudini pneumatiche. Percorso intricato con nastri contrapposti."],
-        ["Room 05", "The Fungus Labyrinth", "Verde Acido / Giallo", "Funghi giganti allucinogeni. Pattern di rimbalzo ritmati e nemici verticali."],
-        ["Room 06", "Crumbling Aqueduct", "Azzurro / Bianco", "Elevata concentrazione di pavimenti sgretolabili a caduta progressiva."],
-        ["Room 07", "The Clockwork Core", "Oro / Ottone Scuro", "Ingranaggi semoventi. Richiede tempismo al singolo pixel su nastri veloci."],
-        ["Room 08", "Echoing Catacombs", "Viola Cupo / Nero", "Fantasmi guardiani lenti ma con percorsi sovrapposti e salti ciechi."],
-        ["Room 09", "The Lost Laboratory", "Verde Fosforo / Grigio", "Scintille elettriche, tubi al neon e terminali dismessi come ostacoli Nasty."],
-        ["Room 10", "Toxic Steam Vents", "Giallo Zolfo / Verde", "Geyser di vapore a tempo. Willy deve muoversi a ritmo sincronizzato."],
-        ["Room 11", "The Subterranean Vault", "Oro Lucido / Rosso", "Cassette di sicurezza antiche, chiavi d'oro e guardiani meccanizzati."],
-        ["Room 12", "Chasm of Despair", "Nero / Cyan Ghiaccio", "Un immenso baratro centrale attraversabile solo tramite salti perfetti."],
-        ["Room 13", "The Emerald Cavern", "Verde Smeraldo / Bianco", "Ricca di item da raccogliere, ma disseminata di trappole a spuntoni aguzzi."],
-        ["Room 14", "Forgotten Train Station", "Grigio Ferro / Rosso", "Vagoncini da miniera su rotaie fungono da piattaforme e guardiani veloci."],
-        ["Room 15", "The Abyssal Rift", "Blu Profondo / Viola", "Ultima stanza del Banco 3: prova di maestria su tutte le meccaniche di gioco."]
-    ];
-    doc.addTable(levelsTableHeaders, levelsTableRows, [50, 130, 110, 225]);
-
-    doc.addHeading2("7. Curva di Difficolta' e Calibrazione dell'Aria");
-    doc.addParagraph(
-        "Uno dei segreti del successo di Manic Miner e' l'assoluta equita' della fisica: ogni morte e' causata da un errore del giocatore, mai dall'imprecisione del motore. Per 'Lost in the Mine' si consiglia:"
-    );
-    doc.addBullet("Primi 4 Livelli (00..03): Difficolta' accessibile, consentono al giocatore di prendere confidenza con i nuovi layout senza frustrazione.");
-    doc.addBullet("Livelli Intermedi (04..11): Puzzle platforming complesso: l'ordine di raccolta degli item diventa cruciale per non rimanere bloccati o senza aria.");
-    doc.addBullet("Livelli Avanzati (12..15+): Sfida per veterani: salti millimetrici all'apice della parabola, discese controllate con crumbling floor e guardiani serrati.");
-
-    // -----------------------------------------------------------------------
-    // PAGINA 5: Pipeline di Sviluppo, Tooling e Workflow
-    // -----------------------------------------------------------------------
-    doc.addPage();
-    doc.addTitle("TOOLING, PIPELINE DI SVILUPPO & WORKFLOW");
-
-    doc.addHeading2("8. Organizzazione dei File e Directory di Progetto");
-    doc.addParagraph(
-        "Per garantire la massima pulizia del repository e non toccare ne' rischiare di alterare i file storici di Manic Miner, si propone la seguente struttura a cartelle modulare:"
-    );
-
-    doc.addCodeBlock([
-        "MSXManicMiner/",
-        "  |-- src/main.asm              ; Entry point cartuccia, mappe e include banchi",
-        "  |-- inc/                      ; Engine Z80, vdp, audio, player, physics",
-        "  |    |-- resources.asm        ; Puntatori tabelle stanze Manic Miner & Lost in the Mine",
-        "  |    |-- rooms_bank1.asm      ; Include stanze 00..15 originali (Banco 1)",
-        "  |    |-- rooms_bank2.asm      ; Include stanze 16..19 originali + Landscape (Banco 2)",
-        "  |    `-- rooms_lost_bank3.asm ; NUOVO: Include stanze 00..15 di Lost in the Mine (Banco 3)",
-        "  |-- rooms/                    ; File .asm delle 20 stanze storiche di Manic Miner",
-        "  |-- rooms_lost/               ; NUOVA CARTELLA: File .asm del nuovo set",
-        "  |    |-- Lost00_ForgottenOutpost.asm",
-        "  |    |-- Lost01_CrystalGrotto.asm",
-        "  |    `-- ...",
-        "  `-- tools/                    ; Script di supporto e validazione automatica",
-        "       `-- validate_rooms.js    ; Controlla che ogni stanza sia esattamente di 1024B"
-    ]);
-
-    doc.addHeading2("9. Strumenti Consigliati per la Creazione delle Caverne");
-    doc.addParagraph(
-        "La creazione manuale in assembly di una matrice di 512 byte piu' gli sprite e' lunga e incline a errori. Si raccomanda di utilizzare un flusso semi-automatico:"
-    );
-    doc.addBullet("Editor Visuali Moderni (Manic Miner Room Editors): Esistono editor comunitari (es. Manic Miner Community Editor o Tiled con tileset 8x8) da cui esportare i dati binari o testo.");
-    doc.addBullet("Convertitore Node.js / Python Dedicato: Uno script 'tools/convert_room.js' in grado di leggere un file di testo/JSON o immagine PNG 256x128 pixel e generare automaticamente il file assembly conforme a 1024 byte.");
-    doc.addBullet("Script di Validazione Automatica: Un test di pre-compilazione che verifichi: lunghezza = 1024B, posizione Willy libera da collisioni iniziali, terminatore $FF presente negli item e nei guardiani.");
-
-    doc.addHeading2("10. Testing Isolato e Debug delle Nuove Stanze");
-    doc.addParagraph(
-        "L'engine include gia' potenti funzionalita' di debug configurate nei sorgenti che renderanno il collaudo dei nuovi livelli rapido e piacevole:"
-    );
-    doc.addBullet("Tasti Skip Room (Q e A): Consentono di passare istantaneamente alla stanza successiva o precedente per testare il flusso dei livelli in tempo reale.");
-    doc.addBullet("Teletrasporto Warp (Tasto W): Permette di saltare a qualsiasi livello digitando il codice a 2 cifre.");
-    doc.addBullet("Bande Raster di Collisione (settings.asm): Evidenziano sul bordo dello schermo l'esatto frame in cui avviene una collisione con nemici o rampe.");
-
-    // -----------------------------------------------------------------------
-    // PAGINA 6: Roadmap Operativa in Fasi
-    // -----------------------------------------------------------------------
-    doc.addPage();
-    doc.addTitle("ROADMAP STRATEGICA DI IMPLEMENTAZIONE IN 5 FASI");
-
-    doc.addHeading2("11. Tabella di Marcia Operativa");
-    doc.addParagraph(
-        "Per procedere con metodo scientifico e sicurezza totale, lo sviluppo del nuovo set di livelli verra' articolato nelle seguenti fasi sequenziali:"
-    );
-
-    const roadmapHeaders = ["Fase", "Obiettivo Principale", "Azioni Chiave", "Criterio di Successo (DoD)"];
-    const roadmapRows = [
+    const stepsHeaders = ["Step", "Nome Fase", "Descrizione Attivita'", "Verifica Tecnica"];
+    const stepsRows = [
         [
-            "Fase 1",
-            "Architettura Tabelle & Banco 3",
-            "Configurare Banco 3 in main.asm con include dedicato; introdurre tabelle RoomsListTable_Lost e RoomsBankTable_Lost; collegare selected_game_mode al selettore puntatori.",
-            "Compilazione con 0 errori; entrambe le opzioni del menu caricano regolarmente senza alterare il codice originale."
+            "Step 1",
+            "Banco 3 & Driver Mapper",
+            "Configurazione di Banco 3 in main.asm con include di 'inc/rooms_lost_bank3.asm'. Semplificazione di Mapper_SelectRoomBank per commutare Banco 1 o Banco 3 in base a selected_game_mode.",
+            "Compilazione ROM 64KB con 0 errori; test di switch nel menu."
         ],
         [
-            "Fase 2",
+            "Step 2",
             "Stanza Pilota (Room 00)",
-            "Creare 'rooms_lost/Lost00_ForgottenOutpost.asm' (1024B) con tile e nemici personalizzati; associarla come prima stanza di Lost in the Mine.",
-            "Selezionando 'Lost in the Mine' nel menu, il gioco avvia la nuova caverna; fisica, items e portale funzionano al 100%."
+            "Creazione della cartella 'rooms_lost/' e del primo livello 'Lost00_TheForgottenOutpost.asm'. Inserimento come placeholder iniziale nel Banco 3.",
+            "Avviando 'Lost in The Cavern' dal menu, Willy appare nella nuova caverna con i suoi tile e guardiani dedicati."
         ],
         [
-            "Fase 3",
-            "Produzione Caverne 01..07",
-            "Sviluppo progressivo della prima tranche di caverne (primo terzo di gioco); calibrazione curva di difficolta' e consumo aria.",
-            "I livelli si susseguono regolarmente attraverso i portali; test con tasti Q/A per verifica immediata."
+            "Step 3",
+            "Produzione Livelli 01..07",
+            "Creazione della prima meta' delle caverne (primi 8 livelli). Calibrazione progressiva di difficolta', pavimenti sgretolabili e nastri.",
+            "Navigazione fluida tra le stanze tramite portali e tasti di debug Q/A."
         ],
         [
-            "Fase 4",
-            "Produzione Caverne 08..15",
-            "Completamento delle 16 stanze del Banco 3; introduzione di guardiani avanzati (movimento orizzontale e verticale combinato).",
-            "Il Banco 3 raggiunge esattamente 16.384 byte; playthrough completo delle 16 nuove caverne."
+            "Step 4",
+            "Produzione Livelli 08..15",
+            "Creazione della seconda meta' delle caverne (livelli 8..15). Progettazione del gran finale con 'The Abyssal Rift' alla Stanza 15.",
+            "Il Banco 3 raggiunge esattamente i 16.384 byte nominali."
         ],
         [
-            "Fase 5",
-            "Polishing & Differenziazione Finale",
-            "High score separato in RAM (high_score_lost); schermata di vittoria dedicata; eventuale estensione a 20 caverne o banchi superiori.",
-            "Cartuccia completa rifinita a regola d'arte, pronta per la pubblicazione su community MSX (MSXDev, MSX Resource Center)."
+            "Step 5",
+            "Vittoria & Polishing",
+            "Collegamento del portale della Stanza 15 alla schermata di vittoria; separazione degli High Score in RAM; verifica finale su hardware reale ed emulatori.",
+            "Playthrough completo di entrambe le modalita' da 16 stanze ciascuna."
         ]
     ];
-    doc.addTable(roadmapHeaders, roadmapRows, [55, 115, 210, 135]);
+    doc.addTable(stepsHeaders, stepsRows, [45, 115, 230, 125]);
 
-    doc.addCallout(
-        "Stato Attuale del Codice: Conforme e Pronto",
-        "Come richiesto, il codice sorgente attuale NON e' stato modificato in questa sessione. La variabile 'selected_game_mode' e la selezione con frecce gia' funzionano e sono pronte per accogliere l'attivazione della Fase 1 non appena darai il via libera.",
-        "tip"
-    );
-
-    doc.addHeading2("12. Conclusioni e Prossimi Passi");
+    doc.addHeading2("10. Conclusioni");
     doc.addParagraph(
-        "La creazione di 'Lost in the Mine' rappresenta un'evoluzione straordinaria per questo progetto MSX: trasformare un fedele porting storico in una pubblicazione originale con contenuti esclusivi, sfruttando al massimo le potenzialita' grafiche e audio del TMS9918A e del PSG."
+        "La tua scelta di adottare 16 stanze distinte per ciascuna modalita' e' impeccabile dal punto di vista ingegneristico: sfrutta la natura dell'hardware MSX ASCII-16 nel modo piu' naturale possibile, regalando ai giocatori due avventure complete, bilanciate e distinte in un'unica cartuccia da 64 KB."
     );
     doc.addParagraph(
-        "Quando desideri procedere, possiamo iniziare direttamente con la FASE 1 (predisposizione delle tabelle dinamiche e del Banco 3) per poi creare insieme la prima stanza pilota."
+        "Non appena desideri iniziare, procederemo con lo STEP 1 (impostazione del Banco 3 e del mapper a specchio) per poi passare alla progettazione grafica e logica della Stanza Pilota!"
     );
 
     // Salva il documento PDF

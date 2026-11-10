@@ -243,8 +243,21 @@ Input_CheckCtrl:
 PerformRoomChangeNext:
     ld   a, (current_room)
     inc  a
-    cp   TOTAL_ROOMS
-    jr   c, PerformRoomChangeApply
+    ld   b, a                  ; B = prossimo candidato
+    ld   a, (selected_game_mode)
+    cp   GAME_MODE_LOST_IN_THE_MINE
+    jr   z, .lost_max
+    ld   a, NUM_ROOMS_CLASSIC
+    jr   .chk_next_max
+.lost_max:
+    ld   a, NUM_ROOMS_LOST
+.chk_next_max:
+    cp   b
+    ld   a, b
+    jr   c, .wrap_to_first
+    jr   z, .wrap_to_first
+    jr   PerformRoomChangeApply
+.wrap_to_first:
     xor  a
     jr   PerformRoomChangeApply
 
@@ -252,7 +265,14 @@ PerformRoomChangePrev:
     ld   a, (current_room)
     sub  1
     jr   nc, PerformRoomChangeApply
-    ld   a, TOTAL_ROOMS - 1
+    ld   a, (selected_game_mode)
+    cp   GAME_MODE_LOST_IN_THE_MINE
+    jr   z, .lost_prev_max
+    ld   a, NUM_ROOMS_CLASSIC - 1
+    jr   PerformRoomChangeApply
+.lost_prev_max:
+    ld   a, NUM_ROOMS_LOST - 1
+    jr   PerformRoomChangeApply
 
 PerformRoomChangeApply:
     ld   (current_room), a

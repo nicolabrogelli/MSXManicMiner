@@ -127,10 +127,11 @@ Bank2_End:
 
 ; ===========================================================================
 ; BANCO 3 (16 KB, mappabile in Pagina 2: $8000..$BFFF)
-; Banco di riserva (filler 16KB per completare 64KB MegaROM)
+; Contiene le 16 Stanze inedite di Lost in the Mine ($8000..$BFFF)
 ; ===========================================================================
 Bank3_Start:
     DISP $8000
+    include "rooms_lost_bank3.asm"
     ds   $C000 - $
     ENT
 Bank3_End:

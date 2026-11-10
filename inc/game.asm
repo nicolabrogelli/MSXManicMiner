@@ -1131,9 +1131,22 @@ TriggerPortalTransition:
 
     ld   a, (current_room)
     inc  a
-    cp   NUM_ROOMS
-    jr   nc, .all_done
+    ld   b, a                  ; B = prossimo ID stanza
 
+    ; Controlla se la stanza successiva supera il limite della modalità attiva
+    ld   a, (selected_game_mode)
+    cp   GAME_MODE_LOST_IN_THE_MINE
+    jr   z, .chk_lost_max
+    ld   a, NUM_ROOMS_CLASSIC
+    jr   .chk_limit
+.chk_lost_max:
+    ld   a, NUM_ROOMS_LOST
+.chk_limit:
+    cp   b
+    jr   z, .all_done
+    jr   c, .all_done
+
+    ld   a, b
     ld   (current_room), a
     call Mapper_SelectRoomBank
 
