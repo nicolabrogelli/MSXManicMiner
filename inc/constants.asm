@@ -141,3 +141,8 @@ SWISSARMKIFE:   EQU 38
 BOTTE:          EQU 39
 ONDA:           EQU 40
 PALAZZO:        EQU 41
+
+; --- Modalità di Gioco ---
+GAME_MODE_LOST_IN_THE_MINE: EQU 0
+GAME_MODE_MANIC_MINER:      EQU 1
+

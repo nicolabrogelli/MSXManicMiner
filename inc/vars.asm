@@ -82,8 +82,11 @@ kong_switch_left:       EQU willy_on_ramp + 1
 kong_switch_right:      EQU kong_switch_left + 1
 game_over_active:       EQU kong_switch_right + 1
 
+; --- Modalità di Gioco ---
+selected_game_mode:     EQU game_over_active + 1 ; 0 = Lost in the Mine, 1 = Manic Miner
+
 ; --- Crumbling Floor (Pavimenti Sgretolabili) ---
-crumbling_active_count: EQU game_over_active + 1
+crumbling_active_count: EQU selected_game_mode + 1
 crumbling_anim_timer:   EQU crumbling_active_count + 1
 room_bg_color:          EQU crumbling_anim_timer + 1 ; Colore MSX di Tile 0 (Ink $F, Paper stanza)
 

@@ -6,6 +6,8 @@ title_str_1:        db "   MANIC MINER      "
 title_str_2:        db " THE MSX MINING ADVENTURE  "
 title_str_sep:      db "----------------------------"
 title_str_goal:     db "COLLECT ALL KEYS IN CAVERNS "
+title_str_mode_lost:  db "  MODE: < LOST IN THE MINE >"
+title_str_mode_manic: db "  MODE: <   MANIC MINER    >"
 title_str_start:    db "> > PRESS ENTER TO START < <"
 title_str_ctrl_hdr: db "         CONTROLS:          "
 title_str_ctrl_1:   db " ARROWS: MOVE   SPACE: JUMP "
@@ -74,36 +76,39 @@ ShowTitleScreen:
     ld   d, $31                ; Verde MSX
     call VDP_PrintString
 
+    ; Mostra modalità di gioco iniziale (riga 12)
+    call Title_DrawGameMode
+
     ld   hl, title_str_start
-    ld   b, 12
+    ld   b, 14
     ld   c, 2
     ld   e, 28
     ld   d, $B1                ; Giallo MSX
     call VDP_PrintString
 
     ld   hl, title_str_sep
-    ld   b, 14
+    ld   b, 15
     ld   c, 2
     ld   e, 28
     ld   d, $51
     call VDP_PrintString
 
     ld   hl, title_str_ctrl_hdr
-    ld   b, 15
+    ld   b, 16
     ld   c, 2
     ld   e, 28
     ld   d, $F1                ; Bianco MSX
     call VDP_PrintString
 
     ld   hl, title_str_ctrl_1
-    ld   b, 16
+    ld   b, 17
     ld   c, 2
     ld   e, 28
     ld   d, $B1
     call VDP_PrintString
 
     ld   hl, title_str_ctrl_2
-    ld   b, 17
+    ld   b, 18
     ld   c, 2
     ld   e, 28
     ld   d, $B1
@@ -152,11 +157,14 @@ ShowTitleScreen:
     ; Ridisegna la stringa col nuovo colore
     push bc
     ld   hl, title_str_start
-    ld   b, 12
+    ld   b, 14
     ld   c, 2
     ld   e, 28
     call VDP_PrintString
     pop  bc
+
+    ; Controlla tasti freccia per selezione modalità di gioco
+    call Title_CheckGameModeInput
 
     ; Controlla se ENTER è premuto (Row 7, Bit 7 = 0)
     ld   a, 7
@@ -176,6 +184,108 @@ ShowTitleScreen:
     call VDP_ClearScreenBlack
     call ResetFullGameState
     jp   LoadRoomAndRestart
+
+;---------------------------------------------------------------------------
+; Title_DrawGameMode
+; Disegna la stringa della modalità di gioco selezionata alla riga 12
+;---------------------------------------------------------------------------
+Title_DrawGameMode:
+    push bc
+    push de
+    push hl
+    ld   a, (selected_game_mode)
+    cp   GAME_MODE_MANIC_MINER
+    jr   z, .draw_manic
+    ld   hl, title_str_mode_lost
+    jr   .do_print
+.draw_manic:
+    ld   hl, title_str_mode_manic
+.do_print:
+    ld   b, 12
+    ld   c, 2
+    ld   e, 28
+    ld   d, $F1                ; Bianco MSX
+    call VDP_PrintString
+    pop  hl
+    pop  de
+    pop  bc
+    ret
+
+;---------------------------------------------------------------------------
+; Title_CheckGameModeInput
+; Controlla le frecce Sinistra e Destra (e Joy 1 / tasti O, P) per selezionare
+; la modalità di gioco:
+;   Sinistra -> Lost in the Mine (GAME_MODE_LOST_IN_THE_MINE = 0)
+;   Destra   -> Manic Miner      (GAME_MODE_MANIC_MINER = 1)
+;---------------------------------------------------------------------------
+Title_CheckGameModeInput:
+    push bc
+    push de
+    push hl
+
+    ; 1. Legge Row 8 (Bit 4 = Sinistra, Bit 7 = Destra; 0 = premuto)
+    ld   a, 8
+    call SNSMAT
+    ld   b, a                  ; B = Row 8
+
+    ; Controlla se entrambi i tasti freccia sono premuti contemporaneamente
+    bit  4, b
+    jr   nz, .chk_right_key
+    bit  7, b
+    jr   z, .no_input          ; Entrambi premuti -> ignora per evitare conflitti
+    jr   .select_lost
+
+.chk_right_key:
+    bit  7, b
+    jr   z, .select_manic
+
+    ; 2. Controlla tasti O e P (Row 4: Bit 4 = O, Bit 5 = P)
+    ld   a, 4
+    call SNSMAT
+    bit  4, a
+    jr   z, .select_lost
+    bit  5, a
+    jr   z, .select_manic
+
+    ; 3. Controlla Joystick Porta 1
+    ld   a, 1
+    call GTSTCK                ; A = direzione joystick (0..8)
+    ; Sinistra: 6 <= A <= 8
+    cp   6
+    jr   c, .chk_joy_r
+    cp   9
+    jr   c, .select_lost
+.chk_joy_r:
+    ; Destra: 2 <= A <= 4
+    cp   2
+    jr   c, .no_input
+    cp   5
+    jr   c, .select_manic
+    jr   .no_input
+
+.select_lost:
+    ld   a, (selected_game_mode)
+    cp   GAME_MODE_LOST_IN_THE_MINE
+    jr   z, .done              ; Già selezionato, nessun ridisegno
+    ld   a, GAME_MODE_LOST_IN_THE_MINE
+    ld   (selected_game_mode), a
+    call Title_DrawGameMode
+    jr   .done
+
+.select_manic:
+    ld   a, (selected_game_mode)
+    cp   GAME_MODE_MANIC_MINER
+    jr   z, .done              ; Già selezionato, nessun ridisegno
+    ld   a, GAME_MODE_MANIC_MINER
+    ld   (selected_game_mode), a
+    call Title_DrawGameMode
+
+.no_input:
+.done:
+    pop  hl
+    pop  de
+    pop  bc
+    ret
 
 ;---------------------------------------------------------------------------
 ; LoadRoomAndRestart
