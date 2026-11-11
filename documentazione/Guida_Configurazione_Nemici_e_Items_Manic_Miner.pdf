@@ -1,0 +1,5445 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Length 9401 >>
+stream
+
+0.06 0.13 0.26 rg
+0.08 0.58 0.86 RG
+1.8 w
+40 696 515 104 re
+B
+
+0.08 0.65 0.92 rg
+40 696 515 4.5 re
+f
+
+
+BT
+1 1 1 rg
+/F2 17 Tf
+58 772 Td
+(MANIC MINER MSX - ARCHITETTURA TECNICA) Tj
+ET
+
+
+BT
+0.2 0.82 1 rg
+/F2 10.5 Tf
+58 751 Td
+(Guida alla Configurazione dei Nemici \(Guardiani\) e Posizionamento degli Items) Tj
+ET
+
+
+BT
+0.85 0.9 0.96 rg
+/F1 7.8 Tf
+58 733 Td
+(Case Study Operativo: Analisi e Personalizzazione di 'Lost01_CrystalGrotto.asm') Tj
+ET
+
+
+BT
+0.65 0.78 0.92 rg
+/F1 7.2 Tf
+58 717 Td
+(Piattaforma target: MSX1 \(Z80 @ 3.58 MHz, VDP TMS9918A Screen 2, Struttura Stanza a 1024 Byte\)) Tj
+ET
+
+0.06 0.13 0.26 rg
+40 662 515 22 re
+f
+
+0.08 0.58 0.86 rg
+40 660 515 2 re
+f
+
+
+BT
+1 1 1 rg
+/F2 9.8 Tf
+50 668.5 Td
+(1. Architettura della Memoria Stanza a 1024 Byte) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 652 Td
+(Nel motore di Manic Miner per MSX, ogni caverna e' descritta da un blocco di memoria rigorosamente deterministico di esattamente) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 642.016 Td
+(1024 byte \(1 KB\). Questa struttura conserva la compatibilita' binaria diretta con il formato del gioco originale di Matthew Smith) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 632.0319999999999 Td
+(per ZX Spectrum, consentendo al motore Z80 su MSX di caricare, interpretare e renderizzare la stanza nel processore video TMS9918A) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 622.0479999999999 Td
+(\(SCREEN 2\).) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 610.0639999999999 Td
+(All'interno di questo blocco di 1024 byte, i nemici \(denominati 'Guardiani'\) e gli oggetti collezionabili \(gli 'Items', ovvero le) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 600.0799999999998 Td
+(chiavi/gioielli necessari ad aprire il portale d'uscita\) occupano aree di memoria ad offset fissi. Conoscere l'esatta collocazione) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 590.0959999999998 Td
+(di questi byte e' indispensabile per creare nuove stanze o modificare quelle esistenti senza alterare la dimensione complessiva del) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 580.1119999999997 Td
+(file.) Tj
+ET
+
+0.12 0.2 0.36 rg
+40 556.3279999999997 515 11.8 re
+f
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+44 559.5279999999997 Td
+(Sezione / Etichetta Room) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+194 559.5279999999997 Td
+(Offset) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+249 559.5279999999997 Td
+(Dimensione) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+309 559.5279999999997 Td
+(Ruolo Funzionale e Descrizione nel Motore) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 544.5279999999998 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 547.7279999999997 Td
+(OFFSET_ITEMS) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+194 547.7279999999997 Td
+(629..654) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+249 547.7279999999997 Td
+(26 Byte) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+309 547.7279999999997 Td
+(Tabella degli Items \(fino a 5 item da 5B ciascuno + terminatore $FF\).) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 532.7279999999998 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 535.9279999999998 Td
+(OFFSET_PORTAL) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+194 535.9279999999998 Td
+(655..691) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+249 535.9279999999998 Td
+(37 Byte) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+309 535.9279999999998 Td
+(Definizione del portale di uscita \(colore, grafica animata, indirizzi\).) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 520.9279999999999 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 524.1279999999998 Td
+(OFFSET_ITEM_GRAPHIC) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+194 524.1279999999998 Td
+(692..699) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+249 524.1279999999998 Td
+(8 Byte) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+309 524.1279999999998 Td
+(Bitmap monocromatica 8x8 dell'oggetto collezionabile della caverna.) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 509.1279999999999 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 512.3279999999999 Td
+(OFFSET_INITIAL_AIR / CLOCK) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+194 512.3279999999999 Td
+(700..701) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+249 512.3279999999999 Td
+(2 Byte) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+309 512.3279999999999 Td
+(Riserva d'aria iniziale e divisore di clock del timer.) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 497.32799999999986 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 500.52799999999985 Td
+(OFFSET_H_GUARDIANS) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+194 500.52799999999985 Td
+(702..730) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+249 500.52799999999985 Td
+(29 Byte) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+309 500.52799999999985 Td
+(Guardiani Orizzontali: fino a 4 nemici da 7B ciascuno + terminatore $FF.) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 485.52799999999985 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 488.72799999999984 Td
+(OFFSET_AIR_SPEED / UNUSED) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+194 488.72799999999984 Td
+(731..732) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+249 488.72799999999984 Td
+(2 Byte) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+309 488.72799999999984 Td
+(Preset traiettoria del salto e riserva.) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 473.72799999999984 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 476.9279999999998 Td
+(OFFSET_V_GUARDIANS) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+194 476.9279999999998 Td
+(733..735) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+249 476.9279999999998 Td
+(3 Byte \(min\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+309 476.9279999999998 Td
+(Guardiani Verticali \($FF terminatore se assenti, o record da 7B\).) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 461.9279999999998 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 465.1279999999998 Td
+(OFFSET_EXTRA_GRAPHIC) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+194 465.1279999999998 Td
+(736..767) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+249 465.1279999999998 Td
+(32 Byte) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+309 465.1279999999998 Td
+(Grafica decorativa extra o elementi speciali di caverna.) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 450.1279999999998 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 453.3279999999998 Td
+(OFFSET_GUARDIAN_GRAPHICS) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+194 453.3279999999998 Td
+(768..1023) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+249 453.3279999999998 Td
+(256 Byte) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+309 453.3279999999998 Td
+(Sprite 16x16 dei Guardiani \(8 frame di animazione da 32 byte ciascuno\).) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 433.1279999999998 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 433.1279999999998 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 436.3279999999998 Td
+(1.1 Il Ciclo di Rendering a Due Passate e le Collisioni) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 426.6279999999998 Td
+(Il chip grafico TMS9918A su MSX1 non dispone di piani hardware sprite a 16 colori senza limiti: per garantire la fedelta' visiva al) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 416.64399999999983 Td
+(pixel del classico originale, i guardiani sono renderizzati come sprite a pattern software direttamente nei banchi pattern della) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 406.65999999999985 Td
+(VRAM di SCREEN 2. Il motore esegue ad ogni frame una routine a due passate:) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 394.6759999999999 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 394.6759999999999 Td
+(Passata 1 \(Enemy_EraseRoom\): Cancella i guardiani dalle vecchie posizioni \(Old X, Old Y\) e ripristina i colori di sfondo originali) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 385.07599999999985 Td
+(delle tile.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 373.47599999999983 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 373.47599999999983 Td
+(Passata 2 \(Enemy_DrawRoom\): Traccia i guardiani nelle nuove posizioni \(Current X, Current Y\) applicando la maschera colore.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 361.8759999999998 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 361.8759999999998 Td
+(Rilevamento Collisioni \(CheckEnemyWillyOverlap\): Controlla se la bounding box 16x16 del nemico si interseca con Willy. La tolleranza) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 352.2759999999998 Td
+(di collisione richiede che Willy entri nel raggio orizzontale e verticale del guardiano, provocando la perdita istantanea di una) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 342.67599999999976 Td
+(vita.) Tj
+ET
+
+1 0.96 0.91 rg
+0.88 0.48 0.1 RG
+0.8 w
+40 267.57599999999974 515 63.5 re
+B
+
+0.88 0.48 0.1 rg
+40 267.57599999999974 3.8 63.5 re
+f
+
+
+BT
+0.62 0.28 0 rg
+/F2 7.6 Tf
+49 321.07599999999974 Td
+(Regola Aurea della Dimensione \(1024 Byte Esatti\)) Tj
+ET
+
+
+BT
+0.16 0.16 0.2 rg
+/F1 7.2 Tf
+49 313.07599999999974 Td
+(Qualsiasi modifica a una stanza deve preservare rigidamente la dimensione complessiva di 1024 byte. Se si aggiunge o rimuove un nemico o un) Tj
+ET
+
+
+BT
+0.16 0.16 0.2 rg
+/F1 7.2 Tf
+49 303.85999999999973 Td
+(item, non si deve mai aggiungere o togliere byte dal file: si devono compilare gli slot gia' predisposti \(29 byte per i guardiani) Tj
+ET
+
+
+BT
+0.16 0.16 0.2 rg
+/F1 7.2 Tf
+49 294.6439999999997 Td
+(orizzontali, 26 byte per gli item\) regolando opportunamente i byte terminatori \($FF\).) Tj
+ET
+
+
+0.48 0.54 0.64 RG
+0.5 w
+40 34 m 555 34 l S
+BT
+/F1 7.2 Tf
+0.32 0.38 0.48 rg
+40 23 Td
+(Motore Z80 / TMS9918A Screen 2 - Documentazione Tecnica di Sviluppo) Tj
+508 23 Td
+(Pagina 1) Tj
+ET
+
+endstream
+endobj
+2 0 obj
+<< /Length 10661 >>
+stream
+
+0.48 0.54 0.64 RG
+0.5 w
+40 812 m 555 812 l S
+BT
+/F1 7.2 Tf
+0.32 0.38 0.48 rg
+40 816 Td
+(MANIC MINER MSX - GUIDA ALLA CONFIGURAZIONE DI NEMICI ED ITEMS DA RACCOGLIERE) Tj
+ET
+
+0.06 0.13 0.26 rg
+40 757.89 515 22 re
+f
+
+0.08 0.58 0.86 rg
+40 755.89 515 2 re
+f
+
+
+BT
+1 1 1 rg
+/F2 9.8 Tf
+50 764.39 Td
+(2. I Byte del Nemico: Guardiani Orizzontali \(OFFSET_H_GUARDIANS\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 747.89 Td
+(I guardiani orizzontali sono le creature mobili che pattugliano avanti e indietro una specifica piattaforma o riga della stanza.) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 737.906 Td
+(L'area dei guardiani orizzontali \(offset 702..730\) e' ampia esattamente 29 byte ed e' strutturata per ospitare fino a 4 record da 7) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 727.9219999999999 Td
+(byte ciascuno, seguiti da un byte terminatore 255 \($FF\).) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 702.9379999999999 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 702.9379999999999 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 706.1379999999999 Td
+(2.1 Anatomia Dettagliata dei 7 Byte di un Guardiano Orizzontale) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 696.4379999999999 Td
+(Ogni singolo guardiano e' configurato da una sequenza immutabile di 7 byte consecutivi:) Tj
+ET
+
+0.12 0.2 0.36 rg
+40 672.6539999999999 515 11.8 re
+f
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+44 675.8539999999998 Td
+(Byte) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+89 675.8539999999998 Td
+(Tipo Dato) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+144 675.8539999999998 Td
+(Nome Parametro) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+259 675.8539999999998 Td
+(Descrizione Funzionale e Codifica dei Bit) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 660.8539999999999 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 664.0539999999999 Td
+(Byte 0) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+89 664.0539999999999 Td
+(DEFB) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+144 664.0539999999999 Td
+(Attr / Flags) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+259 664.0539999999999 Td
+(Bit 7 = Velocita' \(0 = normale 1px/frame; 1 = lenta, muove a frame alterni\).
+Bit 6 = Bright \(+64\). Bits 5..3 = Paper \(sfondo\). Bits 2..0 = Ink \(colore dello sprite\).
+Valori speciali: 0 = slot disattivato/saltato; $FF \(255\) = fine lista guardiani.) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 649.054 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 652.2539999999999 Td
+(Byte 1) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+89 652.2539999999999 Td
+(DEFW \(Low\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+144 652.2539999999999 Td
+(AttrAddr Low) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+259 652.2539999999999 Td
+(Byte basso dell'indirizzo base Spectrum di spawn \(23552 + Row*32 + Col\).) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 637.254 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 640.454 Td
+(Byte 2) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+89 640.454 Td
+(DEFW \(High\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+144 640.454 Td
+(AttrAddr High) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+259 640.454 Td
+(Byte alto dell'indirizzo base Spectrum di spawn.) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 625.4540000000001 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 628.654 Td
+(Byte 3) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+89 628.654 Td
+(DEFB) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+144 628.654 Td
+(Anim Mask) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+259 628.654 Td
+(Maschera/fase del ciclo d'animazione \(convenzionalmente 96 o 104 in Manic Miner\).) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 613.6540000000001 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 616.854 Td
+(Byte 4) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+89 616.854 Td
+(DEFB) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+144 616.854 Td
+(Initial Frame / Dir) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+259 616.854 Td
+(Frame iniziale e direzione: 0..3 = muove a DESTRA \(0=primo frame dx\).
+4..7 = muove a SINISTRA \(7=primo frame sx, 4=ultimo frame sx prima dell'inversione\).) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 601.8540000000002 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 605.0540000000001 Td
+(Byte 5) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+89 605.0540000000001 Td
+(DEFB) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+144 605.0540000000001 Td
+(Min Col Limit) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+259 605.0540000000001 Td
+(Colonna minima di pattugliamento \(0..31\). Moltiplicata per 8 dal motore.
+Quando il nemico moving-left raggiunge Min Col con frame 4, inverte la marcia.) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 590.0540000000002 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 593.2540000000001 Td
+(Byte 6) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+89 593.2540000000001 Td
+(DEFB) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+144 593.2540000000001 Td
+(Max Col Limit) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+259 593.2540000000001 Td
+(Colonna massima di pattugliamento \(0..31\). Moltiplicata per 8 dal motore.
+Quando il nemico moving-right raggiunge Max Col con frame 3, inverte la marcia.) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 573.0540000000002 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 573.0540000000002 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 576.2540000000002 Td
+(2.2 Calcolo dell'Indirizzo di Spawn \(AttrAddr\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 566.5540000000002 Td
+(Lo Z80 calcola la posizione iniziale a schermo \(StartX e StartY in pixel\) a partire dalla Word a 16 bit AttrAddr \(Byte 1 e 2\).) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 556.5700000000002 Td
+(L'indirizzo simula il buffer attributi dello ZX Spectrum collocato all'indirizzo base 23552 \($5C00\):) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 544.5860000000001 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 544.5860000000001 Td
+(Formula Diretta \(da Coordinate a Word\): AttrAddr = 23552 + \(Row * 32\) + Col) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 532.9860000000001 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 532.9860000000001 Td
+(Row \(0..15\): Riga verticale della stanza \(blocco 8x8\). Poiche' lo sprite e' alto 16 pixel \(2 blocchi\), Row rappresenta la riga) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 523.3860000000001 Td
+(superiore dello sprite. Pixel Y = Row * 8.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 511.78600000000006 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 511.78600000000006 Td
+(Col \(0..31\): Colonna orizzontale della stanza \(blocco 8x8\). Pixel X = Col * 8.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 500.18600000000004 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 500.18600000000004 Td
+(Formula Inversa: Offset = AttrAddr - 23552; Row = Math.floor\(Offset / 32\); Col = Offset % 32.) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 475.586 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 475.586 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 478.786 Td
+(2.3 Il Ciclo dei Frame e la Logica di Inversione di Marcia \(8D0F\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 469.086 Td
+(Il movimento orizzontale e' gestito mediante un ciclo di 8 frame di animazione 16x16:) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 457.10200000000003 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 457.10200000000003 Td
+(Frame 0..3 \(Verso Destra\): Ad ogni passo il frame incrementa \(0 -> 1 -> 2 -> 3\). Quando raggiunge il frame 3, il motore confronta) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 447.502 Td
+(Current X con Max Col Limit \(Byte 6 * 8\). Se non e' ancora al limite, Current X avanza di 8 pixel \(1 carattere a destra\) e il frame) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 437.902 Td
+(torna a 0. Se invece ha raggiunto Max Col, inverte la marcia impostando frame a 7 e direzione a Sinistra.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 426.30199999999996 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 426.30199999999996 Td
+(Frame 7..4 \(Verso Sinistra\): Ad ogni passo il frame decrementa \(7 -> 6 -> 5 -> 4\). Quando raggiunge il frame 4, il motore confronta) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 416.70199999999994 Td
+(Current X con Min Col Limit \(Byte 5 * 8\). Se non e' ancora al limite, Current X retrocede di 8 pixel \(1 carattere a sinistra\) e il) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 407.1019999999999 Td
+(frame torna a 7. Se ha raggiunto Min Col, inverte la marcia impostando frame a 0 e direzione a Destra.) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 382.5019999999999 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 382.5019999999999 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 385.7019999999999 Td
+(2.4 Analisi del Nemico in 'Lost01_CrystalGrotto.asm') Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 376.0019999999999 Td
+(Esaminiamo il codice effettivo della stanza 01 \(Crystal Grotto\):) Tj
+ET
+
+0.1 0.12 0.16 rg
+0.22 0.26 0.33 RG
+0.8 w
+40 246.51799999999992 515 117.5 re
+B
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 357.0179999999999 Td
+(; 702..730: Guardiani Orizzontali \(29 byte totali\)) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 348.5179999999999 Td
+(Lost01_CrystalGrottoHorizontalGuardians:) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 340.0179999999999 Td
+(    DEFB 70               ; Byte 0: Giallo Brillante \(64+6\), velocita' normale \(Bit 7 = 0\)) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 331.5179999999999 Td
+(    DEFW 23818            ; Byte 1-2: AttrAddr -> 23552 + 8*32 + 10 = 23818 \(Row 8, Col 10\)) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 323.0179999999999 Td
+(    DEFB 96               ; Byte 3: Anim mask standard) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 314.5179999999999 Td
+(    DEFB 0                ; Byte 4: Frame iniziale 0 \(direzione DESTRA\)) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 306.0179999999999 Td
+(    DEFB 7                ; Byte 5: Limite sinistro = Colonna 7 \(56 pixel\)) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 297.5179999999999 Td
+(    DEFB 23               ; Byte 6: Limite destro   = Colonna 23 \(184 pixel\)) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 289.0179999999999 Td
+() Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 280.5179999999999 Td
+(    DEFB 255, 0, 0, 0, 0, 0, 0  ; Slot 2 \(inutilizzato: $FF iniziale blocca il parsing\)) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 272.0179999999999 Td
+(    DEFB 0, 0, 0, 0, 0, 0, 0    ; Slot 3 \(inutilizzato\)) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 263.5179999999999 Td
+(    DEFB 0, 0, 0, 0, 0, 0, 0    ; Slot 4 \(inutilizzato\)) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 255.01799999999992 Td
+(    DEFB 255                    ; Terminatore finale lista \(Offset 730\)) Tj
+ET
+
+
+0.48 0.54 0.64 RG
+0.5 w
+40 34 m 555 34 l S
+BT
+/F1 7.2 Tf
+0.32 0.38 0.48 rg
+40 23 Td
+(Motore Z80 / TMS9918A Screen 2 - Documentazione Tecnica di Sviluppo) Tj
+508 23 Td
+(Pagina 2) Tj
+ET
+
+endstream
+endobj
+3 0 obj
+<< /Length 9514 >>
+stream
+
+0.48 0.54 0.64 RG
+0.5 w
+40 812 m 555 812 l S
+BT
+/F1 7.2 Tf
+0.32 0.38 0.48 rg
+40 816 Td
+(MANIC MINER MSX - GUIDA ALLA CONFIGURAZIONE DI NEMICI ED ITEMS DA RACCOGLIERE) Tj
+ET
+
+0.06 0.13 0.26 rg
+40 757.89 515 22 re
+f
+
+0.08 0.58 0.86 rg
+40 755.89 515 2 re
+f
+
+
+BT
+1 1 1 rg
+/F2 9.8 Tf
+50 764.39 Td
+(3. Gestione di Piu' Nemici nella Stessa Stanza \(Multi-Guardian\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 747.89 Td
+(Una delle domande piu' frequenti nella progettazione dei livelli e': 'Come possiamo inserire piu' di un nemico nella stessa) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 737.906 Td
+(caverna?'. Il motore di Manic Miner gestisce nativamente fino a 4 guardiani orizzontali per stanza, memorizzati in sequenza nei 4) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 727.9219999999999 Td
+(slot dell'array da 29 byte.) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 702.9379999999999 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 702.9379999999999 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 706.1379999999999 Td
+(3.1 Meccanismo di Caricamento nel Motore \(inc/enemy.asm\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 696.4379999999999 Td
+(All'ingresso nella stanza, la routine Enemy_LoadRoom esegue un ciclo da 1 a 4 leggendo i record di 7 byte. Il controllo chiave sul) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 686.4539999999998 Td
+(Byte 0 stabilisce lo stato dello slot:) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 674.4699999999998 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 674.4699999999998 Td
+(Se Byte 0 == $FF \(255\): il parser interrompe immediatamente la scansione dei guardiani orizzontali.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 662.8699999999998 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 662.8699999999998 Td
+(Se Byte 0 == 0: lo slot viene considerato inattivo e saltato, avanzando di 7 byte al prossimo slot.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 651.2699999999998 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 651.2699999999998 Td
+(Se Byte 0 != 0 e != $FF: il guardiano viene attivato e caricato nella tabella RAM ActiveEnemies \(che dispone di 8 slot totali da 11) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 641.6699999999997 Td
+(byte ciascuno, consentendo fino a 4 guardiani orizzontali e 4 verticali simultanei\).) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 617.0699999999997 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 617.0699999999997 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 620.2699999999998 Td
+(3.2 Regole Fondamentali per Stanze con Piu' Nemici) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 610.5699999999997 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 610.5699999999997 Td
+(Grafica Condivisa: Tutti i guardiani orizzontali della stessa caverna condividono lo stesso set di 8 frame di animazione 16x16 \(256) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 600.9699999999997 Td
+(byte situati a OFFSET_GUARDIAN_GRAPHICS, offset 768..1023\). Hanno percio' la stessa silhouette grafica.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 589.3699999999997 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 589.3699999999997 Td
+(Colori Indipendenti: Ciascun guardiano ha il proprio Byte 0, quindi il Nemico 1 puo' essere Giallo \(70\), il Nemico 2 Verde \(68\) e il) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 579.7699999999996 Td
+(Nemico 3 Cyan \(69\).) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 568.1699999999996 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 568.1699999999996 Td
+(Velocita' Indipendenti: Impostando il bit 7 di Byte 0 \(+128\), un nemico puo' muoversi a velocita' dimezzata mentre un altro viaggia a) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 558.5699999999996 Td
+(velocita' normale.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 546.9699999999996 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 546.9699999999996 Td
+(Altezze e Percorsi Indipendenti: Ciascun nemico ha la sua riga \(Row\) e le sue colonne Min Col e Max Col.) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 522.3699999999995 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 522.3699999999995 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 525.5699999999996 Td
+(3.3 Esempio Pratico: Due Nemici in 'Lost01_CrystalGrotto.asm') Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 515.8699999999995 Td
+(Supponiamo di voler aggiungere un secondo nemico: un guardiano Cyan brillante \(69\), lento \(bit 7 attivo: 69+128=197\), posizionato) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 505.88599999999957 Td
+(sulla piattaforma inferiore a Row 12, che pattuglia tra la colonna 2 e la colonna 18, muovendosi inizialmente verso sinistra \(Frame) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 495.9019999999996 Td
+(7\):) Tj
+ET
+
+0.1 0.12 0.16 rg
+0.22 0.26 0.33 RG
+0.8 w
+40 272.9179999999996 515 211 re
+B
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 476.9179999999996 Td
+(; Esempio di configurazione con 2 Guardiani Orizzontali \(29 byte esatti\)) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 468.4179999999996 Td
+(Lost01_CrystalGrottoHorizontalGuardians:) Tj
+ET
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 459.9179999999996 Td
+(    ; --- GUARDIANO 1: Giallo brillante, veloce, riga 8, pattuglia Col 7..23 ---) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 451.4179999999996 Td
+(    DEFB 70               ; Colore Giallo brillante \(70\), velocita' normale) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 442.9179999999996 Td
+(    DEFW 23818            ; Spawn: Row 8, Col 10 \(23552 + 8*32 + 10 = 23818\)) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 434.4179999999996 Td
+(    DEFB 96               ; Anim mask) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 425.9179999999996 Td
+(    DEFB 0                ; Frame 0 \(parte verso DESTRA\)) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 417.4179999999996 Td
+(    DEFB 7                ; Min Col: 7) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 408.9179999999996 Td
+(    DEFB 23               ; Max Col: 23) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 400.4179999999996 Td
+() Tj
+ET
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 391.9179999999996 Td
+(    ; --- GUARDIANO 2: Cyan brillante, LENTO \(+128\), riga 12, pattuglia Col 2..18 ---) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 383.4179999999996 Td
+(    DEFB 197              ; Colore Cyan brillante \(69\) + Lento \(128\) = 197) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 374.9179999999996 Td
+(    DEFW 23938            ; Spawn: Row 12, Col 2 \(23552 + 12*32 + 2 = 23938\)) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 366.4179999999996 Td
+(    DEFB 96               ; Anim mask) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 357.9179999999996 Td
+(    DEFB 7                ; Frame 7 \(parte verso SINISTRA\)) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 349.4179999999996 Td
+(    DEFB 2                ; Min Col: 2) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 340.9179999999996 Td
+(    DEFB 18               ; Max Col: 18) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 332.4179999999996 Td
+() Tj
+ET
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 323.9179999999996 Td
+(    ; --- SLOT 3: Inutilizzato \($FF blocca la scansione\) ---) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 315.4179999999996 Td
+(    DEFB 255, 0, 0, 0, 0, 0, 0) Tj
+ET
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 306.9179999999996 Td
+(    ; --- SLOT 4: Inutilizzato ---) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 298.4179999999996 Td
+(    DEFB 0, 0, 0, 0, 0, 0, 0) Tj
+ET
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 289.9179999999996 Td
+(    ; --- TERMINATORE FINALE \(Byte 29 a offset 730\) ---) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 281.4179999999996 Td
+(    DEFB 255) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 255.9179999999996 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 255.9179999999996 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 259.1179999999996 Td
+(3.4 Esempio di Configurazione con Tre Guardiani) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 249.4179999999996 Td
+(Se volessimo inserire addirittura 3 guardiani nella stanza, compileremmo lo Slot 3 \(es. un guardiano Magenta a Row 4, Col 5..12\) e) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 239.4339999999996 Td
+(imposteremmo il primo byte dello Slot 4 a 255 \($FF\):) Tj
+ET
+
+0.1 0.12 0.16 rg
+0.22 0.26 0.33 RG
+0.8 w
+40 186.4499999999996 515 41 re
+B
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 220.4499999999996 Td
+(    ; Slot 1: Guardiano 1 \(7B\) | Slot 2: Guardiano 2 \(7B\) | Slot 3: Guardiano 3 \(7B\)) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 211.9499999999996 Td
+(    DEFB 67 : DEFW 23685 : DEFB 96, 0, 5, 12   ; Guardiano 3: Magenta, Row 4, Col 5..12) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 203.4499999999996 Td
+(    DEFB 255, 0, 0, 0, 0, 0, 0                 ; Slot 4: Terminatore $FF) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 194.9499999999996 Td
+(    DEFB 255                                   ; Byte 29: Terminatore finale) Tj
+ET
+
+0.92 0.98 0.93 rg
+0.18 0.65 0.28 RG
+0.8 w
+40 128.4499999999996 515 54 re
+B
+
+0.18 0.65 0.28 rg
+40 128.4499999999996 3.8 54 re
+f
+
+
+BT
+0.08 0.42 0.18 rg
+/F2 7.6 Tf
+49 172.4499999999996 Td
+(Attenzione al Terminatore dello Slot Successivo) Tj
+ET
+
+
+BT
+0.16 0.16 0.2 rg
+/F1 7.2 Tf
+49 164.4499999999996 Td
+(Se si definiscono 2 guardiani, lo Slot 3 DEVE iniziare con 255 \($FF\). Se lasciaste 0, 0, 0, 0, 0, 0, 0 lo Z80 salterebbe lo slot senza) Tj
+ET
+
+
+BT
+0.16 0.16 0.2 rg
+/F1 7.2 Tf
+49 155.23399999999958 Td
+(errori, ma se vi fossero valori casuali diversi da 0 e 255 il motore tenterebbe di spawnare un guardiano fantasma in posizioni corrotte!) Tj
+ET
+
+
+0.48 0.54 0.64 RG
+0.5 w
+40 34 m 555 34 l S
+BT
+/F1 7.2 Tf
+0.32 0.38 0.48 rg
+40 23 Td
+(Motore Z80 / TMS9918A Screen 2 - Documentazione Tecnica di Sviluppo) Tj
+508 23 Td
+(Pagina 3) Tj
+ET
+
+endstream
+endobj
+4 0 obj
+<< /Length 10467 >>
+stream
+
+0.48 0.54 0.64 RG
+0.5 w
+40 812 m 555 812 l S
+BT
+/F1 7.2 Tf
+0.32 0.38 0.48 rg
+40 816 Td
+(MANIC MINER MSX - GUIDA ALLA CONFIGURAZIONE DI NEMICI ED ITEMS DA RACCOGLIERE) Tj
+ET
+
+0.06 0.13 0.26 rg
+40 757.89 515 22 re
+f
+
+0.08 0.58 0.86 rg
+40 755.89 515 2 re
+f
+
+
+BT
+1 1 1 rg
+/F2 9.8 Tf
+50 764.39 Td
+(4. Guardiani Verticali \(OFFSET_V_GUARDIANS\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 747.89 Td
+(A differenza dei nemici orizzontali, i guardiani verticali \(come le gocce d'acido, i ragni o i pistoni\) si muovono dall'alto verso) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 737.906 Td
+(il basso e viceversa. Risiedono a partire da OFFSET_V_GUARDIANS \(offset 733\). Se una stanza non contiene guardiani verticali \(come) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 727.9219999999999 Td
+(in Crystal Grotto\), il primo byte e' impostato a 255 \($FF\).) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 715.9379999999999 Td
+(Se presenti, ciascun guardiano verticale occupa 7 byte con una struttura differente rispetto agli orizzontali:) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 703.9539999999998 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 703.9539999999998 Td
+(Byte 0: Colore/Attributo Spectrum.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 692.3539999999998 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 692.3539999999998 Td
+(Byte 1: Graphic index \(frame 0..3 tra le sprite caricate\).) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 680.7539999999998 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 680.7539999999998 Td
+(Byte 2: Y iniziale espressa direttamente in PIXEL \(0..127\).) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 669.1539999999998 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 669.1539999999998 Td
+(Byte 3: X colonna \(0..31\). Pixel X = Col * 8.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 657.5539999999997 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 657.5539999999997 Td
+(Byte 4: Velocita' di passo in pixel per frame \(1 o 2 pixel\).) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 645.9539999999997 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 645.9539999999997 Td
+(Byte 5: Min Limit Y \(limite superiore in pixel\).) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 634.3539999999997 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 634.3539999999997 Td
+(Byte 6: Max Limit Y \(limite inferiore in pixel\).) Tj
+ET
+
+0.06 0.13 0.26 rg
+40 602.7539999999997 515 22 re
+f
+
+0.08 0.58 0.86 rg
+40 600.7539999999997 515 2 re
+f
+
+
+BT
+1 1 1 rg
+/F2 9.8 Tf
+50 609.2539999999997 Td
+(5. Posizionamento degli Items da Raccogliere \(OFFSET_ITEMS\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 592.7539999999997 Td
+(Gli Items sono i collezionabili luminosi \(chiavi, gemme o oggetti\) che Willy deve raccogliere per fare lampeggiare il portale) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 582.7699999999996 Td
+(d'uscita. Sono collocati ad OFFSET_ITEMS \(offset 629..654\). L'intera area e' di 26 byte esatti, consentendo di posizionare fino a 5) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 572.7859999999996 Td
+(item \(5 byte per ciascun item\) piu' 1 byte terminatore \($FF\).) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 547.8019999999996 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 547.8019999999996 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 551.0019999999996 Td
+(5.1 Struttura a 5 Byte di Ciascun Item) Tj
+ET
+
+0.12 0.2 0.36 rg
+40 529.5019999999996 515 11.8 re
+f
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+44 532.7019999999995 Td
+(Offset Relativo) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+114 532.7019999999995 Td
+(Tipo Dato) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+169 532.7019999999995 Td
+(Nome Parametro) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+279 532.7019999999995 Td
+(Descrizione Funzionale nel Motore MSX) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 517.7019999999997 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 520.9019999999996 Td
+(Byte 0) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+114 520.9019999999996 Td
+(DEFB) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+169 520.9019999999996 Td
+(Color Attribute) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+279 520.9019999999996 Td
+(Attributo colore Spectrum/MSX \(es. 69 Cyan, 70 Giallo, 67 Magenta, 71 Bianco\).) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 505.90199999999965 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 509.10199999999963 Td
+(Byte 1) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+114 509.10199999999963 Td
+(DEFW \(Low\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+169 509.10199999999963 Td
+(AttrAddr Low) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+279 509.10199999999963 Td
+(Byte basso indirizzo Spectrum \(23552 + Row*32 + Col\).) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 494.10199999999963 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 497.3019999999996 Td
+(Byte 2) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+114 497.3019999999996 Td
+(DEFW \(High\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+169 497.3019999999996 Td
+(AttrAddr High) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+279 497.3019999999996 Td
+(Byte alto indirizzo Spectrum.) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 482.3019999999996 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 485.5019999999996 Td
+(Byte 3) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+114 485.5019999999996 Td
+(DEFB) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+169 485.5019999999996 Td
+(Anim Mask) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+279 485.5019999999996 Td
+(Maschera d'animazione \(convenzionalmente sempre 96 = %01100000\).) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 470.5019999999996 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 473.7019999999996 Td
+(Byte 4) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+114 473.7019999999996 Td
+(DEFB) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+169 473.7019999999996 Td
+(Initial State) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+279 473.7019999999996 Td
+(Byte di stato \(convenzionalmente sempre 255 = $FF\).) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 453.5019999999996 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 453.5019999999996 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 456.7019999999996 Td
+(5.2 Formula Matematica per il Posizionamento di un Item) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 447.0019999999996 Td
+(Per posizionare un oggetto nella cella desiderata della griglia 32x16:) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 435.01799999999963 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 435.01799999999963 Td
+(Calcolo Indirizzo: AttrAddr = 23552 + \(Row * 32\) + Col) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 423.4179999999996 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 423.4179999999996 Td
+(Dove Row e' la riga da 0 a 15, e Col e' la colonna da 0 a 31.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 411.8179999999996 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 411.8179999999996 Td
+(Coordinate Pixel a Schermo: X = Col * 8, Y = Row * 8. L'oggetto occupa esattamente una cella 8x8 pixel.) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 387.21799999999956 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 387.21799999999956 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 390.41799999999955 Td
+(5.3 Il Meccanismo di Raccolta e Punteggio) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 380.71799999999956 Td
+(Quando Miner Willy entra nella cella occupata da un item:) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 368.7339999999996 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 368.7339999999996 Td
+(La routine Items_CheckWillyCollision verifica la sovrapposizione tra la cella di Willy e la mappa delle chiavi \(items_grid\).) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 357.13399999999956 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 357.13399999999956 Td
+(L'item viene cancellato graficamente dallo schermo MSX ripristinando la tile di sfondo.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 345.53399999999954 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 345.53399999999954 Td
+(L'indice dell'item viene salvato nel buffer di stato della sessione \(item_collected_room\) per evitare che riappaia se Willy perde una) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 335.9339999999995 Td
+(vita.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 324.3339999999995 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 324.3339999999995 Td
+(Vengono accreditati 100 punti sul punteggio del giocatore e viene emesso l'effetto sonoro PSG di raccolta.) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 299.73399999999947 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 299.73399999999947 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 302.93399999999946 Td
+(5.4 Grafica Condivisa dell'Item \(OFFSET_ITEM_GRAPHIC\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 293.23399999999947 Td
+(Tutti gli item di una stessa stanza condividono la medesima matrice grafica monocromatica 8x8 definita a OFFSET_ITEM_GRAPHIC) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 283.2499999999995 Td
+(\(offset 692..699, 8 byte\). In Crystal Grotto, questo definisce un diamante sfaccettato:) Tj
+ET
+
+0.1 0.12 0.16 rg
+0.22 0.26 0.33 RG
+0.8 w
+40 170.7659999999995 515 100.5 re
+B
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 264.2659999999995 Td
+(; 692..699: Bitmap 8x8 grafica dell'Item \(Diamante sfaccettato di cristallo\)) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 255.7659999999995 Td
+(Lost01_CrystalGrottoItemGraphic:) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 247.2659999999995 Td
+(    DEFB  60, 126, 255, 255, 126,  60,  24,   0) Tj
+ET
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 238.7659999999995 Td
+(    ; %00111100 \(60\)  - Bordo superiore     .####.) Tj
+ET
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 230.2659999999995 Td
+(    ; %01111110 \(126\) - Sfaccettatura       ######.) Tj
+ET
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 221.7659999999995 Td
+(    ; %11111111 \(255\) - Centro brillante    ########) Tj
+ET
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 213.2659999999995 Td
+(    ; %11111111 \(255\) - Centro brillante    ########) Tj
+ET
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 204.7659999999995 Td
+(    ; %01111110 \(126\) - Base triangolare    .######.) Tj
+ET
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 196.2659999999995 Td
+(    ; %00111100 \(60\)  - Punta inferiore     ..####..) Tj
+ET
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 187.7659999999995 Td
+(    ; %00011000 \(24\)  - Bagliore            ...##...) Tj
+ET
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 179.2659999999995 Td
+(    ; %00000000 \(0\)   - Spazio vuoto        ........) Tj
+ET
+
+
+0.48 0.54 0.64 RG
+0.5 w
+40 34 m 555 34 l S
+BT
+/F1 7.2 Tf
+0.32 0.38 0.48 rg
+40 23 Td
+(Motore Z80 / TMS9918A Screen 2 - Documentazione Tecnica di Sviluppo) Tj
+508 23 Td
+(Pagina 4) Tj
+ET
+
+endstream
+endobj
+5 0 obj
+<< /Length 10426 >>
+stream
+
+0.48 0.54 0.64 RG
+0.5 w
+40 812 m 555 812 l S
+BT
+/F1 7.2 Tf
+0.32 0.38 0.48 rg
+40 816 Td
+(MANIC MINER MSX - GUIDA ALLA CONFIGURAZIONE DI NEMICI ED ITEMS DA RACCOGLIERE) Tj
+ET
+
+0.06 0.13 0.26 rg
+40 757.89 515 22 re
+f
+
+0.08 0.58 0.86 rg
+40 755.89 515 2 re
+f
+
+
+BT
+1 1 1 rg
+/F2 9.8 Tf
+50 764.39 Td
+(6. Decodifica Completa degli Items in 'Lost01_CrystalGrotto.asm') Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 747.89 Td
+(In Crystal Grotto sono presenti esattamente 5 item collezionabili, distribuiti strategicamente attraverso la caverna per imporre al) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 737.906 Td
+(giocatore un percorso di esplorazione che include salti di precisione, nastri trasportatori e piattaforme friabili.) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 712.9219999999999 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 712.9219999999999 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 716.122 Td
+(6.1 Tabella Sinottica dei 5 Items di Crystal Grotto) Tj
+ET
+
+0.12 0.2 0.36 rg
+40 694.622 515 11.8 re
+f
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+44 697.8219999999999 Td
+(Item #) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+89 697.8219999999999 Td
+(Colore Spectrum) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+164 697.8219999999999 Td
+(AttrAddr) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+219 697.8219999999999 Td
+(Riga \(Row\)) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+269 697.8219999999999 Td
+(Colonna \(Col\)) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+329 697.8219999999999 Td
+(Pixel \(X, Y\)) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+389 697.8219999999999 Td
+(Collocazione nel Livello) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 682.822 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 686.0219999999999 Td
+(Item 1) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+89 686.0219999999999 Td
+(Cyan \(69\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+164 686.0219999999999 Td
+(23588) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+219 686.0219999999999 Td
+(Row 1) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+269 686.0219999999999 Td
+(Col 4) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+329 686.0219999999999 Td
+(X:32, Y:8) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+389 686.0219999999999 Td
+(Gemma in alto a sinistra sopra la prima piattaforma) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 671.022 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 674.222 Td
+(Item 2) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+89 674.222 Td
+(Giallo \(70\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+164 674.222 Td
+(23612) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+219 674.222 Td
+(Row 1) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+269 674.222 Td
+(Col 28) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+329 674.222 Td
+(X:224, Y:8) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+389 674.222 Td
+(Gemma in alto a destra, sopra il corridoio d'uscita) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 659.2220000000001 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 662.422 Td
+(Item 3) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+89 662.422 Td
+(Magenta \(67\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+164 662.422 Td
+(23728) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+219 662.422 Td
+(Row 5) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+269 662.422 Td
+(Col 16) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+329 662.422 Td
+(X:128, Y:40) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+389 662.422 Td
+(Sospesa a mezz'aria sopra il nastro trasportatore) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 647.4220000000001 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 650.6220000000001 Td
+(Item 4) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+89 650.6220000000001 Td
+(Bianco \(71\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+164 650.6220000000001 Td
+(23782) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+219 650.6220000000001 Td
+(Row 7) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+269 650.6220000000001 Td
+(Col 6) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+329 650.6220000000001 Td
+(X:48, Y:56) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+389 650.6220000000001 Td
+(Sul ponte friabile sopra le stalagmiti aguzze) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 635.6220000000002 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 638.8220000000001 Td
+(Item 5) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+89 638.8220000000001 Td
+(Cyan \(69\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+164 638.8220000000001 Td
+(23929) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+219 638.8220000000001 Td
+(Row 11) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+269 638.8220000000001 Td
+(Col 25) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+329 638.8220000000001 Td
+(X:200, Y:88) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+389 638.8220000000001 Td
+(In basso a destra, prima del salto sul portale) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 618.6220000000002 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 618.6220000000002 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 621.8220000000002 Td
+(6.2 Il Codice Assembly Originale di Crystal Grotto) Tj
+ET
+
+0.1 0.12 0.16 rg
+0.22 0.26 0.33 RG
+0.8 w
+40 409.6220000000002 515 202.5 re
+B
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 605.1220000000002 Td
+(; 629..654: Items Collezionabili \(26 byte totali esatti\)) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 596.6220000000002 Td
+(Lost01_CrystalGrottoLocationColorItems:) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 588.1220000000002 Td
+(    DEFB 69           ; Item 1: Cyan brillante) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 579.6220000000002 Td
+(    DEFW 23588        ; AttrAddr: 23552 + 1*32 + 4 = 23588) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 571.1220000000002 Td
+(    DEFB 96, 255      ; Anim mask & Initial state) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 562.6220000000002 Td
+() Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 554.1220000000002 Td
+(    DEFB 70           ; Item 2: Giallo brillante) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 545.6220000000002 Td
+(    DEFW 23612        ; AttrAddr: 23552 + 1*32 + 28 = 23612) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 537.1220000000002 Td
+(    DEFB 96, 255) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 528.6220000000002 Td
+() Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 520.1220000000002 Td
+(    DEFB 67           ; Item 3: Magenta brillante) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 511.6220000000002 Td
+(    DEFW 23728        ; AttrAddr: 23552 + 5*32 + 16 = 23728) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 503.1220000000002 Td
+(    DEFB 96, 255) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 494.6220000000002 Td
+() Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 486.1220000000002 Td
+(    DEFB 71           ; Item 4: Bianco brillante) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 477.6220000000002 Td
+(    DEFW 23782        ; AttrAddr: 23552 + 7*32 + 6 = 23782) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 469.1220000000002 Td
+(    DEFB 96, 255) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 460.6220000000002 Td
+() Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 452.1220000000002 Td
+(    DEFB 69           ; Item 5: Cyan brillante) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 443.6220000000002 Td
+(    DEFW 23929        ; AttrAddr: 23552 + 11*32 + 25 = 23929) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 435.1220000000002 Td
+(    DEFB 96, 255) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 426.6220000000002 Td
+() Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 418.1220000000002 Td
+(    DEFB 255          ; Terminatore lista item \(Byte 26 a offset 654\)) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 392.6220000000002 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 392.6220000000002 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 395.8220000000002 Td
+(6.3 Guida Pratica: Come Spostare o Modificare un Item) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 386.1220000000002 Td
+(Se volessimo spostare l'Item 4 \(attualmente sul ponte friabile a Row 7, Col 6\) sulla nicchia sicura a Row 3, Col 12:) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 374.1380000000002 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 374.1380000000002 Td
+(Calcolo nuovo AttrAddr: 23552 + \(3 * 32\) + 12 = 23552 + 96 + 12 = 23660.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 362.5380000000002 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 362.5380000000002 Td
+(Sostituzione nel codice ASM: cambieremo 'DEFW 23782' in 'DEFW 23660'.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 350.93800000000016 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 350.93800000000016 Td
+(Possiamo anche variarne il colore cambiando il primo byte, ad esempio da 71 \(Bianco\) a 68 \(Verde brillante\).) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 326.33800000000014 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 326.33800000000014 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 329.5380000000001 Td
+(6.4 Come Ridurre il Numero di Items \(Meno di 5\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 319.83800000000014 Td
+(Se desiderate configurare un numero inferiore di item \(ad esempio 3 item anziche' 5\):) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 307.85400000000016 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 307.85400000000016 Td
+(Inserite i 5 byte per ciascuno dei 3 item desiderati \(15 byte totali\).) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 296.25400000000013 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 296.25400000000013 Td
+(Inserite subito il byte terminatore 255 \($FF\) al 16-esimo byte.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 284.6540000000001 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 284.6540000000001 Td
+(Riempite i rimanenti 10 byte con zeri \(DEFB 0,0,0,0,0, 0,0,0,0,0\) per mantenere la dimensione complessiva della sezione rigorosamente) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 275.0540000000001 Td
+(a 26 byte!) Tj
+ET
+
+0.92 0.98 0.93 rg
+0.18 0.65 0.28 RG
+0.8 w
+40 199.95400000000006 515 63.5 re
+B
+
+0.18 0.65 0.28 rg
+40 199.95400000000006 3.8 63.5 re
+f
+
+
+BT
+0.08 0.42 0.18 rg
+/F2 7.6 Tf
+49 253.45400000000006 Td
+(Apertura Automatica del Portale) Tj
+ET
+
+
+BT
+0.16 0.16 0.2 rg
+/F1 7.2 Tf
+49 245.45400000000006 Td
+(Il motore di Manic Miner conta dinamicamente gli item attivi all'inizio del livello \(variabile num_room_items\). Quando Willy raccoglie) Tj
+ET
+
+
+BT
+0.16 0.16 0.2 rg
+/F1 7.2 Tf
+49 236.23800000000006 Td
+(l'ultimo item e num_room_items raggiunge zero, il portale \(OFFSET_PORTAL\) inizia automaticamente la sequenza di lampeggio animato,) Tj
+ET
+
+
+BT
+0.16 0.16 0.2 rg
+/F1 7.2 Tf
+49 227.02200000000005 Td
+(consentendo di completare il livello calpestandone l'area.) Tj
+ET
+
+
+0.48 0.54 0.64 RG
+0.5 w
+40 34 m 555 34 l S
+BT
+/F1 7.2 Tf
+0.32 0.38 0.48 rg
+40 23 Td
+(Motore Z80 / TMS9918A Screen 2 - Documentazione Tecnica di Sviluppo) Tj
+508 23 Td
+(Pagina 5) Tj
+ET
+
+endstream
+endobj
+6 0 obj
+<< /Length 17120 >>
+stream
+
+0.48 0.54 0.64 RG
+0.5 w
+40 812 m 555 812 l S
+BT
+/F1 7.2 Tf
+0.32 0.38 0.48 rg
+40 816 Td
+(MANIC MINER MSX - GUIDA ALLA CONFIGURAZIONE DI NEMICI ED ITEMS DA RACCOGLIERE) Tj
+ET
+
+0.06 0.13 0.26 rg
+40 757.89 515 22 re
+f
+
+0.08 0.58 0.86 rg
+40 755.89 515 2 re
+f
+
+
+BT
+1 1 1 rg
+/F2 9.8 Tf
+50 764.39 Td
+(7. Cheat Sheet e Formulario Rapido di Calcolo) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 734.89 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 734.89 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 738.09 Td
+(7.1 Tabella Indirizzi Base AttrAddr per Ciascuna Riga \(0..15\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 728.39 Td
+(Per calcolare istantaneamente l'indirizzo AttrAddr di un nemico o di un item, sommate la colonna \(Col 0..31\) all'indirizzo base) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 718.406 Td
+(della riga corrispondente:) Tj
+ET
+
+0.12 0.2 0.36 rg
+40 694.622 515 11.8 re
+f
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+44 697.8219999999999 Td
+(Riga \(Row\)) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+104 697.8219999999999 Td
+(Y Pixel) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+154 697.8219999999999 Td
+(Indirizzo Base \(Col 0\)) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+254 697.8219999999999 Td
+(Colonna 8) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+329 697.8219999999999 Td
+(Colonna 16) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+404 697.8219999999999 Td
+(Colonna 24) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+479 697.8219999999999 Td
+(Colonna 31 \(Bordo Dx\)) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 682.822 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 686.0219999999999 Td
+(Row 0) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+104 686.0219999999999 Td
+(Y = 0) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+154 686.0219999999999 Td
+(23552 \($5C00\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+254 686.0219999999999 Td
+(23560) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+329 686.0219999999999 Td
+(23568) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+404 686.0219999999999 Td
+(23576) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+479 686.0219999999999 Td
+(23583) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 671.022 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 674.222 Td
+(Row 1) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+104 674.222 Td
+(Y = 8) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+154 674.222 Td
+(23584 \($5C20\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+254 674.222 Td
+(23592) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+329 674.222 Td
+(23600) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+404 674.222 Td
+(23608) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+479 674.222 Td
+(23615) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 659.2220000000001 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 662.422 Td
+(Row 2) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+104 662.422 Td
+(Y = 16) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+154 662.422 Td
+(23616 \($5C40\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+254 662.422 Td
+(23624) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+329 662.422 Td
+(23632) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+404 662.422 Td
+(23640) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+479 662.422 Td
+(23647) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 647.4220000000001 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 650.6220000000001 Td
+(Row 3) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+104 650.6220000000001 Td
+(Y = 24) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+154 650.6220000000001 Td
+(23648 \($5C60\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+254 650.6220000000001 Td
+(23656) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+329 650.6220000000001 Td
+(23664) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+404 650.6220000000001 Td
+(23672) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+479 650.6220000000001 Td
+(23679) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 635.6220000000002 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 638.8220000000001 Td
+(Row 4) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+104 638.8220000000001 Td
+(Y = 32) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+154 638.8220000000001 Td
+(23680 \($5C80\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+254 638.8220000000001 Td
+(23688) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+329 638.8220000000001 Td
+(23696) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+404 638.8220000000001 Td
+(23704) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+479 638.8220000000001 Td
+(23711) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 623.8220000000002 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 627.0220000000002 Td
+(Row 5) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+104 627.0220000000002 Td
+(Y = 40) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+154 627.0220000000002 Td
+(23712 \($5CA0\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+254 627.0220000000002 Td
+(23720) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+329 627.0220000000002 Td
+(23728) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+404 627.0220000000002 Td
+(23736) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+479 627.0220000000002 Td
+(23743) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 612.0220000000003 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 615.2220000000002 Td
+(Row 6) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+104 615.2220000000002 Td
+(Y = 48) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+154 615.2220000000002 Td
+(23744 \($5CC0\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+254 615.2220000000002 Td
+(23752) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+329 615.2220000000002 Td
+(23760) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+404 615.2220000000002 Td
+(23768) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+479 615.2220000000002 Td
+(23775) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 600.2220000000003 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 603.4220000000003 Td
+(Row 7) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+104 603.4220000000003 Td
+(Y = 56) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+154 603.4220000000003 Td
+(23776 \($5CE0\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+254 603.4220000000003 Td
+(23784) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+329 603.4220000000003 Td
+(23792) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+404 603.4220000000003 Td
+(23800) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+479 603.4220000000003 Td
+(23807) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 588.4220000000004 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 591.6220000000003 Td
+(Row 8) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+104 591.6220000000003 Td
+(Y = 64) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+154 591.6220000000003 Td
+(23808 \($5D00\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+254 591.6220000000003 Td
+(23816) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+329 591.6220000000003 Td
+(23824) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+404 591.6220000000003 Td
+(23832) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+479 591.6220000000003 Td
+(23839) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 576.6220000000004 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 579.8220000000003 Td
+(Row 9) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+104 579.8220000000003 Td
+(Y = 72) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+154 579.8220000000003 Td
+(23840 \($5D20\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+254 579.8220000000003 Td
+(23848) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+329 579.8220000000003 Td
+(23856) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+404 579.8220000000003 Td
+(23864) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+479 579.8220000000003 Td
+(23871) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 564.8220000000005 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 568.0220000000004 Td
+(Row 10) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+104 568.0220000000004 Td
+(Y = 80) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+154 568.0220000000004 Td
+(23872 \($5D40\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+254 568.0220000000004 Td
+(23880) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+329 568.0220000000004 Td
+(23888) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+404 568.0220000000004 Td
+(23896) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+479 568.0220000000004 Td
+(23903) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 553.0220000000005 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 556.2220000000004 Td
+(Row 11) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+104 556.2220000000004 Td
+(Y = 88) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+154 556.2220000000004 Td
+(23904 \($5D60\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+254 556.2220000000004 Td
+(23912) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+329 556.2220000000004 Td
+(23920) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+404 556.2220000000004 Td
+(23928) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+479 556.2220000000004 Td
+(23935) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 541.2220000000005 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 544.4220000000005 Td
+(Row 12) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+104 544.4220000000005 Td
+(Y = 96) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+154 544.4220000000005 Td
+(23936 \($5D80\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+254 544.4220000000005 Td
+(23944) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+329 544.4220000000005 Td
+(23952) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+404 544.4220000000005 Td
+(23960) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+479 544.4220000000005 Td
+(23967) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 529.4220000000006 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 532.6220000000005 Td
+(Row 13) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+104 532.6220000000005 Td
+(Y = 104) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+154 532.6220000000005 Td
+(23968 \($5DA0\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+254 532.6220000000005 Td
+(23976) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+329 532.6220000000005 Td
+(23984) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+404 532.6220000000005 Td
+(23992) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+479 532.6220000000005 Td
+(23999) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 517.6220000000006 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 520.8220000000006 Td
+(Row 14) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+104 520.8220000000006 Td
+(Y = 112) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+154 520.8220000000006 Td
+(24000 \($5DC0\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+254 520.8220000000006 Td
+(24008) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+329 520.8220000000006 Td
+(24016) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+404 520.8220000000006 Td
+(24024) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+479 520.8220000000006 Td
+(24031) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 505.8220000000006 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 509.0220000000006 Td
+(Row 15) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+104 509.0220000000006 Td
+(Y = 120) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+154 509.0220000000006 Td
+(24032 \($5DE0\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+254 509.0220000000006 Td
+(24040) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+329 509.0220000000006 Td
+(24048) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+404 509.0220000000006 Td
+(24056) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+479 509.0220000000006 Td
+(24063) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 488.8220000000006 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 488.8220000000006 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 492.0220000000006 Td
+(7.2 Tabella Codici Colore Spectrum / MSX \(Byte 0\)) Tj
+ET
+
+0.12 0.2 0.36 rg
+40 470.5220000000006 515 11.8 re
+f
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+44 473.7220000000006 Td
+(Colore Base) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+129 473.7220000000006 Td
+(Normale \(Bright 0\)) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+224 473.7220000000006 Td
+(Brillante \(Bright 1\)) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+319 473.7220000000006 Td
+(Lento Veloce \(Bit 7 + Bright 1\)) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+439 473.7220000000006 Td
+(Resa Video MSX TMS9918A) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 458.7220000000006 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 461.9220000000006 Td
+(Blu \(Ink 1\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+129 461.9220000000006 Td
+(1  \($01\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+224 461.9220000000006 Td
+(65 \($41\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+319 461.9220000000006 Td
+(193 \($C1\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+439 461.9220000000006 Td
+(Medium Blue \(TMS Color 4\)) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 446.9220000000006 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 450.1220000000006 Td
+(Rosso \(Ink 2\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+129 450.1220000000006 Td
+(2  \($02\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+224 450.1220000000006 Td
+(66 \($42\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+319 450.1220000000006 Td
+(194 \($C2\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+439 450.1220000000006 Td
+(Medium Red \(TMS Color 6\)) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 435.1220000000006 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 438.32200000000057 Td
+(Magenta \(Ink 3\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+129 438.32200000000057 Td
+(3  \($03\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+224 438.32200000000057 Td
+(67 \($43\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+319 438.32200000000057 Td
+(195 \($C3\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+439 438.32200000000057 Td
+(Magenta \(TMS Color 13\)) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 423.32200000000057 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 426.52200000000056 Td
+(Verde \(Ink 4\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+129 426.52200000000056 Td
+(4  \($04\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+224 426.52200000000056 Td
+(68 \($44\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+319 426.52200000000056 Td
+(196 \($C4\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+439 426.52200000000056 Td
+(Medium Green \(TMS Color 2\)) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 411.52200000000056 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 414.72200000000055 Td
+(Cyan \(Ink 5\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+129 414.72200000000055 Td
+(5  \($05\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+224 414.72200000000055 Td
+(69 \($45\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+319 414.72200000000055 Td
+(197 \($C5\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+439 414.72200000000055 Td
+(Cyan \(TMS Color 7\)) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 399.72200000000055 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 402.92200000000054 Td
+(Giallo \(Ink 6\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+129 402.92200000000054 Td
+(6  \($06\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+224 402.92200000000054 Td
+(70 \($46\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+319 402.92200000000054 Td
+(198 \($C6\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+439 402.92200000000054 Td
+(Light Yellow \(TMS Color 10\)) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 387.92200000000054 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 391.1220000000005 Td
+(Bianco \(Ink 7\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+129 391.1220000000005 Td
+(7  \($07\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+224 391.1220000000005 Td
+(71 \($47\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+319 391.1220000000005 Td
+(199 \($C7\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+439 391.1220000000005 Td
+(White \(TMS Color 15\)) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 370.92200000000054 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 370.92200000000054 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 374.1220000000005 Td
+(7.3 Checklist Operativa di Verifica per il Level Designer) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 364.42200000000054 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 364.42200000000054 Td
+(1. Integrita' dei 1024 Byte: Il file assemblato \(.bin o .asm\) deve risultare esattamente lungo 1024 byte.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 352.8220000000005 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 352.8220000000005 Td
+(2. Limiti Guardiano Coerenti: Assicurarsi che Min Col <= Start Col <= Max Col. Se Start Col fosse esterna ai limiti, il nemico) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 343.2220000000005 Td
+(rimbalzerebbe in modo anomalo o uscirebbe dallo schermo.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 331.62200000000047 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 331.62200000000047 Td
+(3. Allineamento Piattaforma: Ricordarsi che per i Guardiani 16x16, Row e' la riga superiore dello sprite. I piedi camminano sulle) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 322.02200000000045 Td
+(tile a riga Row + 2.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 310.4220000000004 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 310.4220000000004 Td
+(4. Terminatori Corretti: Verificare sempre la presenza di $FF \(255\) a chiusura della lista item \(offset 629..654\) e guardiani \(offset) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 300.8220000000004 Td
+(702..730\).) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 289.2220000000004 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 289.2220000000004 Td
+(5. Raggiungibilita' degli Items: Verificare che ogni item sia raggiungibile con la parabola di salto di Miner Willy \(altezza massima) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 279.62200000000036 Td
+(3 blocchi da 8 pixel, estensione orizzontale di 4 blocchi\).) Tj
+ET
+
+
+0.48 0.54 0.64 RG
+0.5 w
+40 34 m 555 34 l S
+BT
+/F1 7.2 Tf
+0.32 0.38 0.48 rg
+40 23 Td
+(Motore Z80 / TMS9918A Screen 2 - Documentazione Tecnica di Sviluppo) Tj
+508 23 Td
+(Pagina 6) Tj
+ET
+
+endstream
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+8 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+9 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+10 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>
+endobj
+11 0 obj
+<<
+/Type /Page
+/Parent 17 0 R
+/MediaBox [0 0 595.28 841.89]
+/Contents 1 0 R
+/Resources <<
+  /Font <<
+    /F1 7 0 R
+    /F2 8 0 R
+    /F3 9 0 R
+    /F4 10 0 R
+  >>
+>>
+>>
+endobj
+12 0 obj
+<<
+/Type /Page
+/Parent 17 0 R
+/MediaBox [0 0 595.28 841.89]
+/Contents 2 0 R
+/Resources <<
+  /Font <<
+    /F1 7 0 R
+    /F2 8 0 R
+    /F3 9 0 R
+    /F4 10 0 R
+  >>
+>>
+>>
+endobj
+13 0 obj
+<<
+/Type /Page
+/Parent 17 0 R
+/MediaBox [0 0 595.28 841.89]
+/Contents 3 0 R
+/Resources <<
+  /Font <<
+    /F1 7 0 R
+    /F2 8 0 R
+    /F3 9 0 R
+    /F4 10 0 R
+  >>
+>>
+>>
+endobj
+14 0 obj
+<<
+/Type /Page
+/Parent 17 0 R
+/MediaBox [0 0 595.28 841.89]
+/Contents 4 0 R
+/Resources <<
+  /Font <<
+    /F1 7 0 R
+    /F2 8 0 R
+    /F3 9 0 R
+    /F4 10 0 R
+  >>
+>>
+>>
+endobj
+15 0 obj
+<<
+/Type /Page
+/Parent 17 0 R
+/MediaBox [0 0 595.28 841.89]
+/Contents 5 0 R
+/Resources <<
+  /Font <<
+    /F1 7 0 R
+    /F2 8 0 R
+    /F3 9 0 R
+    /F4 10 0 R
+  >>
+>>
+>>
+endobj
+16 0 obj
+<<
+/Type /Page
+/Parent 17 0 R
+/MediaBox [0 0 595.28 841.89]
+/Contents 6 0 R
+/Resources <<
+  /Font <<
+    /F1 7 0 R
+    /F2 8 0 R
+    /F3 9 0 R
+    /F4 10 0 R
+  >>
+>>
+>>
+endobj
+17 0 obj
+<<
+/Type /Pages
+/Kids [11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R]
+/Count 6
+>>
+endobj
+18 0 obj
+<<
+/Type /Catalog
+/Pages 17 0 R
+>>
+endobj
+xref
+0 19
+0000000000 65535 f 
+0000000015 00000 n 
+0000009468 00000 n 
+0000020182 00000 n 
+0000029748 00000 n 
+0000040268 00000 n 
+0000050747 00000 n 
+0000067920 00000 n 
+0000068017 00000 n 
+0000068119 00000 n 
+0000068214 00000 n 
+0000068315 00000 n 
+0000068500 00000 n 
+0000068685 00000 n 
+0000068870 00000 n 
+0000069055 00000 n 
+0000069240 00000 n 
+0000069425 00000 n 
+0000069519 00000 n 
+trailer
+<<
+/Size 19
+/Root 18 0 R
+>>
+startxref
+69570
+%%EOF

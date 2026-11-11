@@ -1,260 +1,275 @@
 ;===========================================================================
-; Lost08_EchoingCatacombs.asm  
+; Lost08_EchoingCatacombs.asm
 ;
-; Manic Miner Room 00: Central Cavern (1024 Bytes total)
+; Lost in the Mine - Stanza 08: Echoing Catacombs (1024 Bytes totali esatti)
 ;
-; Lost08_EchoingCatacombsLayout            Size 512 Byte, Start Byte   0 (Offset 0)
-; Lost08_EchoingCatacombsTile              Size  32 Byte, Start Byte 512 (Offset 512)
-; Lost08_EchoingCatacombsBackground        Size   9 Byte, Start Byte 544 (Offset 544)
-; Lost08_EchoingCatacombsFloor             Size   9 Byte, Start Byte 553 (Offset 553)
-; Lost08_EchoingCatacombsCrumblingFloor    Size   9 Byte, Start Byte 562 (Offset 562)
-; Lost08_EchoingCatacombsWall              Size   9 Byte, Start Byte 571 (Offset 571)
-; Lost08_EchoingCatacombsConveyor          Size   9 Byte, Start Byte 580 (Offset 580)
-; Lost08_EchoingCatacombsNasty1            Size   9 Byte, Start Byte 589 (Offset 589)
-; Lost08_EchoingCatacombsNasty2            Size   9 Byte, Start Byte 598 (Offset 598)
-; Lost08_EchoingCatacombsExtra             Size   9 Byte, Start Byte 607 (Offset 607)
-; Lost08_EchoingCatacombsWillyPos          Size   7 Byte, Start Byte 616 (Offset 616)
-; Lost08_EchoingCatacombsConveyorData      Size   4 Byte, Start Byte 623 (Offset 623)
-; Lost08_EchoingCatacombsBorderColor       Size   1 Byte, Start Byte 627 (Offset 627)
-; Lost08_EchoingCatacombsApexPause         Size   1 Byte, Start Byte 628 (Offset 628)
-; Lost08_EchoingCatacombsItems             Size  26 Byte, Start Byte 629 (Offset 629)
-; Lost08_EchoingCatacombsPortal            Size  37 Byte, Start Byte 655 (Offset 655)
-; Lost08_EchoingCatacombsItemGraphic       Size   8 Byte, Start Byte 692 (Offset 692)
-; Lost08_EchoingCatacombsInitialAir        Size   1 Byte, Start Byte 700 (Offset 700)
-; Lost08_EchoingCatacombsGameClock         Size   1 Byte, Start Byte 701 (Offset 701)
-; Lost08_EchoingCatacombsHGuardians        Size  29 Byte, Start Byte 702 (Offset 702)
-; Lost08_EchoingCatacombsAirSpeed          Size   1 Byte, Start Byte 731 (Offset 731)
-; Lost08_EchoingCatacombsUnused2           Size   1 Byte, Start Byte 732 (Offset 732)
-; Lost08_EchoingCatacombsVGuardians        Size   1 Byte, Start Byte 733 (Offset 733)
-; Lost08_EchoingCatacombsUnused3           Size   2 Byte, Start Byte 734 (Offset 734)
-; Lost08_EchoingCatacombsGraphicElement    Size  32 Byte, Start Byte 736 (Offset 736)
-; Lost08_EchoingCatacombsGraphicGuardian   Size 256 Byte, Start Byte 768 (Offset 768)
-;
+; Lost08_EchoingCatacombsLayout            Size 512 Byte, Offset   0
+; Lost08_EchoingCatacombsTile              Size  32 Byte, Offset 512
+; Lost08_EchoingCatacombsBackground        Size   9 Byte, Offset 544
+; Lost08_EchoingCatacombsFloor             Size   9 Byte, Offset 553
+; Lost08_EchoingCatacombsCrumblingFloor    Size   9 Byte, Offset 562
+; Lost08_EchoingCatacombsWall              Size   9 Byte, Offset 571
+; Lost08_EchoingCatacombsConveyor          Size   9 Byte, Offset 580
+; Lost08_EchoingCatacombsNasty1            Size   9 Byte, Offset 589
+; Lost08_EchoingCatacombsNasty2            Size   9 Byte, Offset 598
+; Lost08_EchoingCatacombsExtra             Size   9 Byte, Offset 607
+; Lost08_EchoingCatacombsWillyAppearanceAndPosition Size 7 Byte, Offset 616
+; Lost08_EchoingCatacombsConveyorData      Size   4 Byte, Offset 623
+; Lost08_EchoingCatacombsBorderColor       Size   1 Byte, Offset 627
+; Lost08_EchoingCatacombsApexPause         Size   1 Byte, Offset 628
+; Lost08_EchoingCatacombsLocationColorItems Size 26 Byte, Offset 629
+; Lost08_EchoingCatacombsPortal            Size  37 Byte, Offset 655
+; Lost08_EchoingCatacombsItemGraphic       Size   8 Byte, Offset 692
+; Lost08_EchoingCatacombsInitialAir        Size   1 Byte, Offset 700
+; Lost08_EchoingCatacombsGameClock         Size   1 Byte, Offset 701
+; Lost08_EchoingCatacombsHorizontalGuardians Size 29 Byte, Offset 702
+; Lost08_EchoingCatacombsAirSpeed          Size   1 Byte, Offset 731
+; Lost08_EchoingCatacombsUnused2           Size   1 Byte, Offset 732
+; Lost08_EchoingCatacombsVGuardians        Size   1 Byte, Offset 733
+; Lost08_EchoingCatacombsUnused3           Size   2 Byte, Offset 734
+; Lost08_EchoingCatacombsGraphicElement    Size  32 Byte, Offset 736
+; Lost08_EchoingCatacombsGraphicGuardian   Size 256 Byte, Offset 768
 ;===========================================================================
 
-; Room layout for Room 0 (Central Cavern)
-; The first 512 bytes are the attributes that define the layout of the cavern.
+	; Matrice di Layout 16x32 (512 Byte)
 Lost08_EchoingCatacombsLayout:
-	DEFB 22,0,0,0,0,0,0,0	; Attributes
-	DEFB 0,0,0,5,0,0,0,0
-	DEFB 5,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,22
+	; Riga 0
+	DEFB 22,22,22,22,22,22,22,22
+	DEFB 22,22,22,22,22,22,22,22
+	DEFB 22,22,22,22,22,22,22,22
+	DEFB 22,22,22,22,22,22,22,22
+	; Riga 1
 	DEFB 22,0,0,0,0,0,0,0
 	DEFB 0,0,0,0,0,0,0,0
 	DEFB 0,0,0,0,0,0,0,0
 	DEFB 0,0,0,0,0,0,0,22
+	; Riga 2
+	DEFB 22,0,71,71,71,71,0,0
+	DEFB 0,0,0,0,71,71,71,71
+	DEFB 0,0,0,71,71,71,71,0
+	DEFB 0,0,0,0,0,71,71,22
+	; Riga 3
+	DEFB 22,0,0,0,0,0,0,0
+	DEFB 22,0,0,0,0,0,0,0
+	DEFB 0,0,0,0,0,0,0,22
+	DEFB 0,0,0,0,0,0,0,22
+	; Riga 4
+	DEFB 22,0,0,0,71,71,71,71
+	DEFB 22,0,71,71,71,71,71,71
+	DEFB 71,71,71,71,71,71,0,22
+	DEFB 71,71,71,71,0,0,0,22
+	; Riga 5
+	DEFB 22,0,0,0,0,0,0,0
+	DEFB 22,0,0,0,0,0,0,0
+	DEFB 0,0,0,0,0,0,0,22
+	DEFB 0,0,0,0,0,0,0,22
+	; Riga 6
+	DEFB 22,0,0,0,0,0,0,0
+	DEFB 22,0,0,71,68,68,68,68
+	DEFB 68,68,68,68,71,0,0,22
+	DEFB 0,0,0,0,0,0,0,22
+	; Riga 7
+	DEFB 22,0,71,71,71,71,0,0
+	DEFB 22,0,0,67,67,67,67,0
+	DEFB 0,67,67,67,67,0,0,22
+	DEFB 0,0,71,71,71,71,71,22
+	; Riga 8
+	DEFB 22,0,0,0,0,0,0,0
+	DEFB 22,0,0,0,0,0,0,0
+	DEFB 0,0,0,0,0,0,0,22
+	DEFB 0,0,0,0,0,0,0,22
+	; Riga 9
+	DEFB 22,0,0,0,71,71,71,71
+	DEFB 71,71,71,71,71,71,71,71
+	DEFB 71,71,71,71,71,71,71,71
+	DEFB 71,71,71,71,0,0,0,22
+	; Riga 10
 	DEFB 22,0,0,0,0,0,0,0
 	DEFB 0,0,0,0,0,0,0,0
 	DEFB 0,0,0,0,0,0,0,0
 	DEFB 0,0,0,0,0,0,0,22
+	; Riga 11
+	DEFB 22,0,71,71,71,71,71,0
+	DEFB 0,0,71,71,71,71,0,0
+	DEFB 0,0,71,71,71,71,0,0
+	DEFB 0,71,71,71,71,71,0,22
+	; Riga 12
 	DEFB 22,0,0,0,0,0,0,0
 	DEFB 0,0,0,0,0,0,0,0
 	DEFB 0,0,0,0,0,0,0,0
 	DEFB 0,0,0,0,0,0,0,22
-	DEFB 22,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,68
-	DEFB 0,0,0,68,0,0,0,22
-	DEFB 22,66,66,66,66,66,66,66
-	DEFB 66,66,66,66,66,66,2,2
-	DEFB 2,2,66,2,2,2,2,66
-	DEFB 66,66,66,66,66,66,66,22
-	DEFB 22,0,0,0,0,0,0,0
+	; Riga 13
+	DEFB 22,0,71,71,71,71,71,71
 	DEFB 0,0,0,0,0,0,0,0
 	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,22
-	DEFB 22,66,66,66,0,0,0,0
+	DEFB 71,71,71,71,71,71,0,22
+	; Riga 14
+	DEFB 22,0,71,71,71,71,71,71
 	DEFB 0,0,0,0,0,0,0,0
 	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,22
-	DEFB 22,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,22,22,22,0,68,0,0
-	DEFB 0,0,0,0,0,0,0,22
-	DEFB 22,66,66,66,66,0,0,0
-	DEFB 4,4,4,4,4,4,4,4
-	DEFB 4,4,4,4,4,4,4,4
-	DEFB 4,4,4,4,0,0,0,22
-	DEFB 22,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,66,66,22
-	DEFB 22,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,22
-	DEFB 22,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,68,0,0,0
-	DEFB 0,0,0,0,22,22,22,2
-	DEFB 2,2,2,2,66,66,66,22
-	DEFB 22,0,0,0,0,66,66,66
-	DEFB 66,66,66,66,66,66,66,66
-	DEFB 66,66,66,66,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,22
-	DEFB 22,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,22
-	DEFB 22,66,66,66,66,66,66,66
-	DEFB 66,66,66,66,66,66,66,66
-	DEFB 66,66,66,66,66,66,66,66
-	DEFB 66,66,66,66,66,66,66,22
+	DEFB 71,71,71,71,71,71,0,22
+	; Riga 15
+	DEFB 22,0,71,71,71,71,71,71
+	DEFB 70,70,70,70,70,70,70,70
+	DEFB 70,70,70,70,70,70,70,70
+	DEFB 71,71,71,71,71,71,0,22
 
-;The next 72 bytes  specify the room name.
+; 512..543: Nome della stanza (32 caratteri ASCII)
 Lost08_EchoingCatacombsTile:
-    	DEFM "       Echoing Catacombs        "	    ;Room name
-		
-; The next 72 bytes contain the attributes and graphic data for the tiles used to build the cavern.
-Lost08_EchoingCatacombsBackground: 
-	DEFB 0,0,0,0,0,0,0,0,0	
-Lost08_EchoingCatacombsFloor:
-	DEFB 66,255,255,219,110,197,64,0,0	
-Lost08_EchoingCatacombsCrumblingFloor:
-	DEFB 2,255,219,165,36,82,32,8,0	 
-Lost08_EchoingCatacombsWall:
-	DEFB 22,34,255,136,255,34,255,136,255	
-Lost08_EchoingCatacombsConveyor:
-	DEFB 4,240,102,240,102,0,153,255,0	
-Lost08_EchoingCatacombsNasty1:	
-	DEFB 68,68,40,148,81,53,214,88,16	
-Lost08_EchoingCatacombsNasty2:
-	DEFB 5,255,254,126,124,76,76,8,8	
-Lost08_EchoingCatacombsExtra:
-	DEFB 0,0,0,0,0,0,0,0,0
+	DEFM "       Echoing Catacombs        "
 
-; The next seven bytes specify Miner Willy's initial location and appearance in the cavern.
+; 544..615: Definizione delle 8 Tile (9 byte ciascuna: 1 attributo + 8 byte bitmap)
+Lost08_EchoingCatacombsBackground:
+	DEFB 0, 0,0,0,0,0,0,0,0
+
+Lost08_EchoingCatacombsFloor:
+	DEFB 71, 255,255,129,129,129,129,255,0
+
+Lost08_EchoingCatacombsCrumblingFloor:
+	DEFB 67, 255,219,165,90,66,36,18,0
+
+Lost08_EchoingCatacombsWall:
+	DEFB 22, 255,129,165,129,153,129,129,255
+
+Lost08_EchoingCatacombsConveyor:
+	DEFB 68, 240,102,240,102,0,153,255,0
+
+Lost08_EchoingCatacombsNasty1:
+	DEFB 70, 36,36,90,90,165,165,255,255
+
+Lost08_EchoingCatacombsNasty2:
+	DEFB 69, 255,126,60,24,0,16,0,0
+
+Lost08_EchoingCatacombsExtra:
+	DEFB 0, 0,0,0,0,0,0,0,0
+
+; 616..622: Posizione iniziale e aspetto di Willy (7 byte)
 Lost08_EchoingCatacombsWillyAppearanceAndPosition:
-	DEFB 208		;Pixel y-coordinate * 2 (see 32872)
-	DEFB 0			;Animation frame (see 32873)
-	DEFB 0			;Direction and movement flags: facing right (see 32874)
-	DEFB 0			;Airborne status indicator (see 32875)
-	DEFW 23970		;Location in the attribute buffer at 23552: (13,2) (see 32876)
-	DEFB 0			;Jumping animation counter (see 32878)
-	
-;The next four bytes are copied to 32879 and specify the direction, location and length of the conveyor.
+	DEFB 208                              ; Y pixel * 2
+	DEFB 0                                ; Animation frame (0)
+	DEFB 0                                ; Direction: 0 = Destra, 1 = Sinistra
+	DEFB 0                                ; Airborne status: 0 = a terra
+	DEFW 23970                            ; AttrAddr
+	DEFB 0                                ; Jumping animation counter
+
+; 623..626: Configurazione Nastro Trasportatore (4 byte)
 Lost08_EchoingCatacombsConveyorData:
-	DEFB 0			;Direction (left)
-	DEFW 30760		;Location in the screen buffer at 28672: (9,8)
-	DEFB 20			;Length
-	
+	DEFB 0                                ; Direzione: 0 = Sinistra, 1 = Destra
+	DEFW 28876                            ; Locazione VRAM Spectrum
+	DEFB 8                               ; Lunghezza blocchi
+
+; 627..628: Colore Bordo e Salto Apex (2 byte)
 Lost08_EchoingCatacombsBorderColor:
-	DEFB 2			;Border Color	
+	DEFB 1                                ; Colore bordo MSX
 
 Lost08_EchoingCatacombsApexPause:
-	DEFB 0			;Vertical Jump Apex Pause (0 = default VERTICAL_JUMP_APEX_PAUSE)
-	
-;The next 25 bytes specify the location and initial colour of the items in the cavern.
+	DEFB 0                                ; Apex Pause standard
+
+; 629..654: Items Collezionabili (26 byte: fino a 5 item da 5 byte + terminatore $FF)
 Lost08_EchoingCatacombsLocationColorItems:
-	DEFB 3			;Item 1 at (0,9)
-	DEFW 23561
-	DEFB 96
-	DEFB 255
-	DEFB 4			;Item 2 at (0,29)
-	DEFW 23581
-	DEFB 96
-	DEFB 255
-	DEFB 5			;Item 3 at (1,16)
-	DEFW 23600
-	DEFB 96
-	DEFB 255
-	DEFB 6			;Item 4 at (4,24)
-	DEFW 23704
-	DEFB 96
-	DEFB 255
-	DEFB 3			;Item 5 at (6,30)
-	DEFW 23774
-	DEFB 96
-	DEFB 255
-	DEFB 255		;Terminator	
-	
-;The next 37 bytes define the portal graphic and its location.
+	DEFB 71								; Item 1 Attr (Row 1, Col 3)
+	DEFW 23587							; AttrAddr
+	DEFB 96, 255
+	DEFB 71								; Item 2 Attr (Row 1, Col 28)
+	DEFW 23612							; AttrAddr
+	DEFB 96, 255
+	DEFB 68								; Item 3 Attr (Row 5, Col 15)
+	DEFW 23727							; AttrAddr
+	DEFB 96, 255
+	DEFB 67								; Item 4 Attr (Row 10, Col 11)
+	DEFW 23883							; AttrAddr
+	DEFB 96, 255
+	DEFB 70								; Item 5 Attr (Row 10, Col 19)
+	DEFW 23891							; AttrAddr
+	DEFB 96, 255
+	DEFB 255								; Terminatore lista item
+
+; 655..691: Portale di uscita (37 byte: 1B attr + 32B grafica + 2B attrAddr + 2B scrAddr)
 Lost08_EchoingCatacombsPortal:
-	DEFB 14			;Attribute
-	DEFB 255,255,146,73,182,219,255,255		;Graphic data
+	DEFB 71                               ; Attributo colore
+	DEFB 255,255,146,73,182,219,255,255
 	DEFB 146,73,182,219,255,255,146,73
 	DEFB 182,219,255,255,146,73,182,219
 	DEFB 255,255,146,73,182,219,255,255
-	DEFW 23997								;Location in the attribute buffer at 23552: (13,29)
-	DEFW 26813								;Location in the screen buffer at 24576: (13,29)
+	DEFW 23996                            ; AttrAddr
+	DEFW 27932                            ; ScrAddr
 
-
-;The next eight bytes are copied to 32948 and define the item graphic.
+; 692..699: Bitmap 8x8 grafica dell'Item
 Lost08_EchoingCatacombsItemGraphic:
-	DEFB 48,72,136,144,104,4,10,4	;Item graphic data
+	DEFB 60, 126, 153, 255, 126, 90, 60, 0
 
-;The next byte is  specifies the initial air supply in the cavern.
+; 700..701: Riserva Aria e Game Clock (2 byte)
 Lost08_EchoingCatacombsInitialAir:
-	DEFB 63		;Air
+	DEFB 60                               ; Riserva aria
 
-;The next byte initialises the game clock.
 Lost08_EchoingCatacombsGameClock:
-	DEFB 252	;Game clock
+	DEFB 252                              ; Clock divisore standard
 
-;The next 28 bytes are copied to 32958 and define the horizontal guardians.
+; 702..730: Guardiani Orizzontali (29 byte: 4 slot da 7 byte + terminatore $FF)
 Lost08_EchoingCatacombsHorizontalGuardians:
-	DEFB 70					;Horizontal guardian 1: y=7, initial x=8, 8<=x<=15, speed=normal
-	DEFW 23784
-	DEFB 96
-	DEFB 0
-	DEFB 232
-	DEFB 239
-	DEFB 255,0,0,0,0,0,0	;Horizontal guardian 2 (unused)
-	DEFB 0,0,0,0,0,0,0		;Horizontal guardian 3 (unused)
-	DEFB 0,0,0,0,0,0,0		;Horizontal guardian 4 (unused)
-	DEFB 255				;Terminator
+	DEFB 71							; Guardiano 1: Attr
+	DEFW 23784							; Start AttrAddr: Row 7, Col 8
+	DEFB 96								; Anim mask
+	DEFB 0								; Frame iniziale
+	DEFB 5								; Min Col limit
+	DEFB 25								; Max Col limit
+	DEFB 255, 0, 0, 0, 0, 0, 0			; Guardiano 2 (inutilizzato)
+	DEFB 0, 0, 0, 0, 0, 0, 0				; Guardiano 3 (inutilizzato)
+	DEFB 0, 0, 0, 0, 0, 0, 0				; Guardiano 4 (inutilizzato)
+	DEFB 255								; Terminatore lista guardiani orizzontali
 
+; 731..735: Parametri Speciali di Volo e Guardiani Verticali (5 byte)
 Lost08_EchoingCatacombsAirSpeed:
-	DEFB 0			;Air speed preset (0 = default DEFAULT_AIR_SPEED_PRESET)
+	DEFB 0                                ; Air speed preset standard
 
 Lost08_EchoingCatacombsUnused2:
-	DEFB 0			;Unused
+	DEFB 0                                ; Riserva
 
-;The next byte is copied to 32989 and indicates that there are no vertical guardians in this cavern.
 Lost08_EchoingCatacombsVGuardians:
-	DEFB 255	;Terminator
+	DEFB 255                              ; Terminatore: nessun guardiano verticale
 
-;The next two bytes are unused.
 Lost08_EchoingCatacombsUnused3:
-	DEFB 0,0	;Unused
+	DEFB 0, 0                             ; Riserva (2 byte)
 
-;The next 32 bytes define graphic.
+; 736..767: Grafica Extra (32 byte)
 Lost08_EchoingCatacombsGraphicElement:
-	DEFB 2,160,5,67,31,228,115,255		;Swordfish graphic data
-	DEFB 242,248,31,63,255,228,63,195
-	DEFB 0,0,1,0,57,252,111,2
-	DEFB 81,1,127,254,57,252,1,0
+	DEFB 24,60,126,255,255,126,60,24
+	DEFB 24,60,126,255,255,126,60,24
+	DEFB 0,24,60,126,126,60,24,0
+	DEFB 0,0,24,60,60,24,0,0
 
-;The next 256 bytes define the guardian graphics.
+; 768..1023: Sprite del Guardiano (256 byte: 8 frame da 16x16 pixel)
 Lost08_EchoingCatacombsGraphicGuardian:
-	DEFB 31,32,57,224,25,224,15,32		;Guardian graphic data
-	DEFB 159,0,95,128,255,192,94,0
-	DEFB 159,192,31,128,14,0,31,0
-	DEFB 187,160,113,192,32,128,17,0
-	DEFB 7,196,14,124,6,124,35,196
-	DEFB 23,192,23,224,63,240,23,240
-	DEFB 23,240,39,224,3,128,3,128
-	DEFB 6,192,6,192,28,112,6,192
-	DEFB 1,242,3,158,1,158,0,242
-	DEFB 9,240,5,248,15,252,5,224
-	DEFB 9,252,1,248,0,224,0,224
-	DEFB 0,224,0,224,0,224,1,240
-	DEFB 0,125,0,231,0,103,0,61
-	DEFB 0,124,0,127,3,252,0,120
-	DEFB 0,124,0,127,0,56,0,56
-	DEFB 0,108,0,108,1,199,0,108
-	DEFB 190,0,231,0,230,0,188,0
-	DEFB 62,0,254,0,63,192,30,0
-	DEFB 62,0,254,0,28,0,28,0
-	DEFB 54,0,54,0,227,128,54,0
-	DEFB 79,128,121,192,121,128,79,0
-	DEFB 15,144,31,160,63,240,7,160
-	DEFB 63,144,31,128,7,0,7,0
-	DEFB 7,0,7,0,7,0,15,128
-	DEFB 35,224,62,112,62,96,35,196
-	DEFB 3,232,7,232,15,252,15,232
-	DEFB 15,232,7,228,1,192,1,192
-	DEFB 3,96,3,96,14,56,3,96
-	DEFB 4,248,7,156,7,152,4,240
-	DEFB 0,249,1,250,3,255,0,122
-	DEFB 3,249,1,248,0,112,0,248
-	DEFB 5,221,3,142,1,4,0,136
+	DEFB 7,224,15,240,9,144,15,240
+	DEFB 7,224,3,192,15,240,31,248
+	DEFB 27,216,3,192,3,192,7,224
+	DEFB 14,112,28,56,56,28,112,14
+	DEFB 7,224,15,240,9,144,15,240
+	DEFB 7,224,3,192,15,240,31,248
+	DEFB 27,216,3,192,3,192,7,224
+	DEFB 14,112,28,56,28,56,28,56
+	DEFB 7,224,15,240,9,144,15,240
+	DEFB 7,224,3,192,15,240,31,248
+	DEFB 27,216,3,192,3,192,7,224
+	DEFB 14,112,28,56,14,112,7,224
+	DEFB 7,224,15,240,9,144,15,240
+	DEFB 7,224,3,192,15,240,31,248
+	DEFB 27,216,3,192,3,192,7,224
+	DEFB 14,112,28,56,28,56,28,56
+	DEFB 7,224,15,240,9,144,15,240
+	DEFB 7,224,3,192,15,240,31,248
+	DEFB 27,216,3,192,3,192,7,224
+	DEFB 14,112,28,56,56,28,112,14
+	DEFB 7,224,15,240,9,144,15,240
+	DEFB 7,224,3,192,15,240,31,248
+	DEFB 27,216,3,192,3,192,7,224
+	DEFB 14,112,28,56,28,56,28,56
+	DEFB 7,224,15,240,9,144,15,240
+	DEFB 7,224,3,192,15,240,31,248
+	DEFB 27,216,3,192,3,192,7,224
+	DEFB 14,112,28,56,14,112,7,224
+	DEFB 7,224,15,240,9,144,15,240
+	DEFB 7,224,3,192,15,240,31,248
+	DEFB 27,216,3,192,3,192,7,224
+	DEFB 14,112,28,56,28,56,28,56
+

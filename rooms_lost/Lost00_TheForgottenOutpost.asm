@@ -1,260 +1,239 @@
 ;===========================================================================
-; Lost00_TheForgottenOutpost.asm  
+; Lost00_TheForgottenOutpost.asm
 ;
-; Manic Miner Room 00: Central Cavern (1024 Bytes total)
+; Lost in the Mine - Stanza 00: The Forgotten Outpost (1024 Bytes totali esatti)
 ;
-; Lost00_TheForgottenOutpostLayout            Size 512 Byte, Start Byte   0 (Offset 0)
-; Lost00_TheForgottenOutpostTile              Size  32 Byte, Start Byte 512 (Offset 512)
-; Lost00_TheForgottenOutpostBackground        Size   9 Byte, Start Byte 544 (Offset 544)
-; Lost00_TheForgottenOutpostFloor             Size   9 Byte, Start Byte 553 (Offset 553)
-; Lost00_TheForgottenOutpostCrumblingFloor    Size   9 Byte, Start Byte 562 (Offset 562)
-; Lost00_TheForgottenOutpostWall              Size   9 Byte, Start Byte 571 (Offset 571)
-; Lost00_TheForgottenOutpostConveyor          Size   9 Byte, Start Byte 580 (Offset 580)
-; Lost00_TheForgottenOutpostNasty1            Size   9 Byte, Start Byte 589 (Offset 589)
-; Lost00_TheForgottenOutpostNasty2            Size   9 Byte, Start Byte 598 (Offset 598)
-; Lost00_TheForgottenOutpostExtra             Size   9 Byte, Start Byte 607 (Offset 607)
-; Lost00_TheForgottenOutpostWillyPos          Size   7 Byte, Start Byte 616 (Offset 616)
-; Lost00_TheForgottenOutpostConveyorData      Size   4 Byte, Start Byte 623 (Offset 623)
-; Lost00_TheForgottenOutpostBorderColor       Size   1 Byte, Start Byte 627 (Offset 627)
-; Lost00_TheForgottenOutpostApexPause         Size   1 Byte, Start Byte 628 (Offset 628)
-; Lost00_TheForgottenOutpostItems             Size  26 Byte, Start Byte 629 (Offset 629)
-; Lost00_TheForgottenOutpostPortal            Size  37 Byte, Start Byte 655 (Offset 655)
-; Lost00_TheForgottenOutpostItemGraphic       Size   8 Byte, Start Byte 692 (Offset 692)
-; Lost00_TheForgottenOutpostInitialAir        Size   1 Byte, Start Byte 700 (Offset 700)
-; Lost00_TheForgottenOutpostGameClock         Size   1 Byte, Start Byte 701 (Offset 701)
-; Lost00_TheForgottenOutpostHGuardians        Size  29 Byte, Start Byte 702 (Offset 702)
-; Lost00_TheForgottenOutpostAirSpeed          Size   1 Byte, Start Byte 731 (Offset 731)
-; Lost00_TheForgottenOutpostUnused2           Size   1 Byte, Start Byte 732 (Offset 732)
-; Lost00_TheForgottenOutpostVGuardians        Size   1 Byte, Start Byte 733 (Offset 733)
-; Lost00_TheForgottenOutpostUnused3           Size   2 Byte, Start Byte 734 (Offset 734)
-; Lost00_TheForgottenOutpostGraphicElement    Size  32 Byte, Start Byte 736 (Offset 736)
-; Lost00_TheForgottenOutpostGraphicGuardian   Size 256 Byte, Start Byte 768 (Offset 768)
-;
+; Lost00_TheForgottenOutpostLayout            Size 512 Byte, Offset   0
+; Lost00_TheForgottenOutpostTile              Size  32 Byte, Offset 512
+; Lost00_TheForgottenOutpostBackground        Size   9 Byte, Offset 544
+; Lost00_TheForgottenOutpostFloor             Size   9 Byte, Offset 553
+; Lost00_TheForgottenOutpostCrumblingFloor    Size   9 Byte, Offset 562
+; Lost00_TheForgottenOutpostWall              Size   9 Byte, Offset 571
+; Lost00_TheForgottenOutpostConveyor          Size   9 Byte, Offset 580
+; Lost00_TheForgottenOutpostNasty1            Size   9 Byte, Offset 589
+; Lost00_TheForgottenOutpostNasty2            Size   9 Byte, Offset 598
+; Lost00_TheForgottenOutpostExtra             Size   9 Byte, Offset 607
+; Lost00_TheForgottenOutpostWillyAppearanceAndPosition Size 7 Byte, Offset 616
+; Lost00_TheForgottenOutpostConveyorData      Size   4 Byte, Offset 623
+; Lost00_TheForgottenOutpostBorderColor       Size   1 Byte, Offset 627
+; Lost00_TheForgottenOutpostApexPause         Size   1 Byte, Offset 628
+; Lost00_TheForgottenOutpostLocationColorItems Size 26 Byte, Offset 629
+; Lost00_TheForgottenOutpostPortal            Size  37 Byte, Offset 655
+; Lost00_TheForgottenOutpostItemGraphic       Size   8 Byte, Offset 692
+; Lost00_TheForgottenOutpostInitialAir        Size   1 Byte, Offset 700
+; Lost00_TheForgottenOutpostGameClock         Size   1 Byte, Offset 701
+; Lost00_TheForgottenOutpostHorizontalGuardians Size 29 Byte, Offset 702
+; Lost00_TheForgottenOutpostAirSpeed          Size   1 Byte, Offset 731
+; Lost00_TheForgottenOutpostUnused2           Size   1 Byte, Offset 732
+; Lost00_TheForgottenOutpostVGuardians        Size   1 Byte, Offset 733
+; Lost00_TheForgottenOutpostUnused3           Size   2 Byte, Offset 734
+; Lost00_TheForgottenOutpostGraphicElement    Size  32 Byte, Offset 736
+; Lost00_TheForgottenOutpostGraphicGuardian   Size 256 Byte, Offset 768
 ;===========================================================================
 
-; Room layout for Room 0 (Central Cavern)
-; The first 512 bytes are the attributes that define the layout of the cavern.
+	; Matrice di Layout 16x32 (512 Byte)
 Lost00_TheForgottenOutpostLayout:
-	DEFB 22,0,0,0,0,0,0,0	; Attributes
-	DEFB 0,0,0,5,0,0,0,0
-	DEFB 5,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,22
-	DEFB 22,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,22
-	DEFB 22,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,22
-	DEFB 22,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,22
-	DEFB 22,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,68
-	DEFB 0,0,0,68,0,0,0,22
-	DEFB 22,66,66,66,66,66,66,66
-	DEFB 66,66,66,66,66,66,2,2
-	DEFB 2,2,66,2,2,2,2,66
-	DEFB 66,66,66,66,66,66,66,22
-	DEFB 22,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,22
-	DEFB 22,66,66,66,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,22
-	DEFB 22,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,22,22,22,0,68,0,0
-	DEFB 0,0,0,0,0,0,0,22
-	DEFB 22,66,66,66,66,0,0,0
-	DEFB 4,4,4,4,4,4,4,4
-	DEFB 4,4,4,4,4,4,4,4
-	DEFB 4,4,4,4,0,0,0,22
-	DEFB 22,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,66,66,22
-	DEFB 22,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,22
-	DEFB 22,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,68,0,0,0
-	DEFB 0,0,0,0,22,22,22,2
-	DEFB 2,2,2,2,66,66,66,22
-	DEFB 22,0,0,0,0,66,66,66
-	DEFB 66,66,66,66,66,66,66,66
-	DEFB 66,66,66,66,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,22
-	DEFB 22,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,22
-	DEFB 22,66,66,66,66,66,66,66
-	DEFB 66,66,66,66,66,66,66,66
-	DEFB 66,66,66,66,66,66,66,66
-	DEFB 66,66,66,66,66,66,66,22
+	; Riga 0
+	;DEFB 22, 22, 22, 22, 22, 22, 22, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 22, 22, 22, 22, 22, 22, 22	; Riga 0
+	;DEFB 22, 0, 0, 0, 22, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 0, 0, 22, 0, 0, 0, 22	; Riga 1
+	;DEFB 22, 0, 0, 0, 70, 0, 0, 22, 0, 0, 0, 0, 0, 0, 67, 67, 67, 67, 0, 0, 0, 0, 0, 0, 22, 0, 0, 70, 0, 0, 0, 22	; Riga 2
+	;DEFB 22, 0, 0, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 22	; Riga 3
+	;DEFB 22, 70, 70, 70, 70, 70, 0, 22, 0, 0, 0, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 0, 0, 0, 22, 0, 70, 70, 70, 70, 70, 22	; Riga 4
+	;DEFB 22, 0, 0, 0, 0, 0, 0, 22, 0, 0, 0, 71, 0, 0, 0, 0, 0, 0, 0, 0, 71, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 22	; Riga 5
+	;DEFB 22, 0, 0, 0, 0, 0, 0, 70, 70, 70, 70, 67, 67, 67, 67, 0, 0, 67, 67, 67, 67, 70, 70, 70, 70, 0, 0, 0, 0, 0, 0, 22	; Riga 6
+	;DEFB 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 7
+	;DEFB 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 70, 68, 68, 68, 68, 68, 68, 70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 8
+	;DEFB 22, 0, 0, 0, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 0, 0, 0, 22	; Riga 9
+	;DEFB 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 10
+	;DEFB 22, 70, 70, 70, 70, 0, 0, 0, 0, 0, 22, 22, 0, 0, 0, 0, 0, 0, 0, 0, 22, 22, 0, 0, 0, 0, 0, 70, 70, 70, 70, 22	; Riga 11
+	;DEFB 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 12
+	;DEFB 22, 70, 70, 70, 70, 70, 70, 0, 0, 0, 22, 0, 0, 67, 67, 67, 67, 67, 67, 0, 0, 22, 0, 0, 0, 70, 70, 70, 70, 70, 70, 22	; Riga 13
+	;DEFB 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 0, 0, 0, 70, 70, 70, 70, 70, 70, 22	; Riga 14
+	;DEFB 22, 70, 70, 70, 70, 70, 70, 66, 66, 66, 22, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 22, 66, 66, 66, 70, 70, 70, 70, 70, 70, 22	; Riga 15
 
-;The next 72 bytes  specify the room name.
+	DEFB 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 0
+	DEFB 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 1
+	DEFB 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 2
+	DEFB 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 70, 70, 70, 70, 70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 3
+	DEFB 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 4
+	DEFB 22, 70, 70, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 67, 67, 67, 67, 22	; Riga 5
+	DEFB 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 6
+	DEFB 22, 70, 70, 70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 7
+	DEFB 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 8
+	DEFB 22, 70, 70, 70, 70, 70, 70, 70, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 70, 70, 70, 70, 70, 70, 70, 67, 67, 67, 22	; Riga 9
+	DEFB 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 10
+	DEFB 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 70, 70, 70, 70, 70, 67, 67, 67, 67, 22	; Riga 11
+	DEFB 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 12
+	DEFB 22, 0, 0, 0, 0, 0, 0, 0, 67, 67, 67, 67, 67, 67, 0, 0, 0, 0, 0, 67, 67, 67, 67, 67, 67, 0, 0, 0, 0, 0, 0, 22	; Riga 13
+	DEFB 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 14
+	DEFB 22, 70, 70, 70, 70, 70, 70, 70, 66, 66, 66, 66, 66, 66, 70, 70, 70, 70, 70, 66, 66, 66, 66, 66, 66, 70, 70, 70, 70, 70, 70, 22	; Riga 15
+
+; 512..543: Nome della stanza (32 caratteri ASCII)
 Lost00_TheForgottenOutpostTile:
-    	DEFM "     The Forgotten Outpost      "	    ;Room name
-		
-; The next 72 bytes contain the attributes and graphic data for the tiles used to build the cavern.
-Lost00_TheForgottenOutpostBackground: 
-	DEFB 0,0,0,0,0,0,0,0,0	
-Lost00_TheForgottenOutpostFloor:
-	DEFB 66,255,255,219,110,197,64,0,0	
-Lost00_TheForgottenOutpostCrumblingFloor:
-	DEFB 2,255,219,165,36,82,32,8,0	 
-Lost00_TheForgottenOutpostWall:
-	DEFB 22,34,255,136,255,34,255,136,255	
-Lost00_TheForgottenOutpostConveyor:
-	DEFB 4,240,102,240,102,0,153,255,0	
-Lost00_TheForgottenOutpostNasty1:	
-	DEFB 68,68,40,148,81,53,214,88,16	
-Lost00_TheForgottenOutpostNasty2:
-	DEFB 5,255,254,126,124,76,76,8,8	
-Lost00_TheForgottenOutpostExtra:
-	DEFB 0,0,0,0,0,0,0,0,0
+	DEFM "     The Forgotten Outpost      "
 
-; The next seven bytes specify Miner Willy's initial location and appearance in the cavern.
+; 544..615: Definizione delle 8 Tile (9 byte ciascuna: 1 attributo + 8 byte bitmap)
+Lost00_TheForgottenOutpostBackground:
+	DEFB 0, 0,0,0,0,0,0,0,0
+
+Lost00_TheForgottenOutpostFloor:
+	DEFB 70, 255,189,189,255,219,219,255,0
+
+Lost00_TheForgottenOutpostCrumblingFloor:
+	DEFB 67, 255,129,189,165,129,66,36,0
+
+Lost00_TheForgottenOutpostWall:
+	DEFB 22, 255,129,129,255,145,145,145,255
+
+Lost00_TheForgottenOutpostConveyor:
+	DEFB 68, 240,102,240,102,0,153,255,0
+
+Lost00_TheForgottenOutpostNasty1:
+	DEFB 66, 16,40,40,68,68,130,255,255
+
+Lost00_TheForgottenOutpostNasty2:
+	DEFB 71, 255,255,130,68,68,40,40,16
+
+Lost00_TheForgottenOutpostExtra:
+	DEFB 0, 0,0,0,0,0,0,0,0
+
+; 616..622: Posizione iniziale e aspetto di Willy (7 byte)
 Lost00_TheForgottenOutpostWillyAppearanceAndPosition:
-	DEFB 208		;Pixel y-coordinate * 2 (see 32872)
-	DEFB 0			;Animation frame (see 32873)
-	DEFB 0			;Direction and movement flags: facing right (see 32874)
-	DEFB 0			;Airborne status indicator (see 32875)
-	DEFW 23970		;Location in the attribute buffer at 23552: (13,2) (see 32876)
-	DEFB 0			;Jumping animation counter (see 32878)
-	
-;The next four bytes are copied to 32879 and specify the direction, location and length of the conveyor.
+	DEFB 208                              ; Y pixel * 2
+	DEFB 0                                ; Animation frame (0)
+	DEFB 0                                ; Direction: 0 = Destra, 1 = Sinistra
+	DEFB 0                                ; Airborne status: 0 = a terra
+	DEFW 23970                            ; AttrAddr
+	DEFB 0                                ; Jumping animation counter
+
+; 623..626: Configurazione Nastro Trasportatore (4 byte)
 Lost00_TheForgottenOutpostConveyorData:
-	DEFB 0			;Direction (left)
-	DEFW 30760		;Location in the screen buffer at 28672: (9,8)
-	DEFB 20			;Length
-	
+	DEFB 0                                ; Direzione: 0 = Sinistra, 1 = Destra
+	DEFW 28835;30733                            ; Locazione VRAM Spectrum
+	DEFB 24                               ; Lunghezza blocchi
+
+; 627..628: Colore Bordo e Salto Apex (2 byte)
 Lost00_TheForgottenOutpostBorderColor:
-	DEFB 2			;Border Color	
+	DEFB 4                                ; Colore bordo MSX
 
 Lost00_TheForgottenOutpostApexPause:
-	DEFB 0			;Vertical Jump Apex Pause (0 = default VERTICAL_JUMP_APEX_PAUSE)
-	
-;The next 25 bytes specify the location and initial colour of the items in the cavern.
+	DEFB 0                                ; Apex Pause standard
+
+; 629..654: Items Collezionabili (26 byte: fino a 5 item da 5 byte + terminatore $FF)
 Lost00_TheForgottenOutpostLocationColorItems:
-	DEFB 3			;Item 1 at (0,9)
-	DEFW 23561
-	DEFB 96
-	DEFB 255
-	DEFB 4			;Item 2 at (0,29)
-	DEFW 23581
-	DEFB 96
-	DEFB 255
-	DEFB 5			;Item 3 at (1,16)
-	DEFW 23600
-	DEFB 96
-	DEFB 255
-	DEFB 6			;Item 4 at (4,24)
-	DEFW 23704
-	DEFB 96
-	DEFB 255
-	DEFB 3			;Item 5 at (6,30)
-	DEFW 23774
-	DEFB 96
-	DEFB 255
-	DEFB 255		;Terminator	
-	
-;The next 37 bytes define the portal graphic and its location.
+	DEFB 70								; Item 1 Attr (Row 1, Col 3)
+	DEFW 23587							; AttrAddr
+	DEFB 96, 255
+	DEFB 70								; Item 2 Attr (Row 1, Col 28)
+	DEFW 23612							; AttrAddr
+	DEFB 96, 255
+	DEFB 69								; Item 3 Attr (Row 6, Col 20)
+	DEFW 23766							; AttrAddr
+	DEFB 96, 255
+	DEFB 67								; Item 4 Attr (Row 7, Col 10)
+	DEFW 23786							; AttrAddr
+	DEFB 96, 255
+	DEFB 71								; Item 5 Attr (Row 13, Col 15)
+	DEFW 23922							; AttrAddr
+	DEFB 96, 255
+	DEFB 255								; Terminatore lista item
+
+; 655..691: Portale di uscita (37 byte: 1B attr + 32B grafica + 2B attrAddr + 2B scrAddr)
 Lost00_TheForgottenOutpostPortal:
-	DEFB 14			;Attribute
-	DEFB 255,255,146,73,182,219,255,255		;Graphic data
+	DEFB 71                               ; Attributo colore
+	DEFB 255,255,146,73,182,219,255,255
 	DEFB 146,73,182,219,255,255,146,73
 	DEFB 182,219,255,255,146,73,182,219
 	DEFB 255,255,146,73,182,219,255,255
-	DEFW 23997								;Location in the attribute buffer at 23552: (13,29)
-	DEFW 26813								;Location in the screen buffer at 24576: (13,29)
+	DEFW 23996                            ; AttrAddr
+	DEFW 27932                            ; ScrAddr
 
-
-;The next eight bytes are copied to 32948 and define the item graphic.
+; 692..699: Bitmap 8x8 grafica dell'Item
 Lost00_TheForgottenOutpostItemGraphic:
-	DEFB 48,72,136,144,104,4,10,4	;Item graphic data
+	DEFB 56, 68, 68, 56, 16, 24, 16, 24
 
-;The next byte is  specifies the initial air supply in the cavern.
+; 700..701: Riserva Aria e Game Clock (2 byte)
 Lost00_TheForgottenOutpostInitialAir:
-	DEFB 63		;Air
+	DEFB 60                               ; Riserva aria
 
-;The next byte initialises the game clock.
 Lost00_TheForgottenOutpostGameClock:
-	DEFB 252	;Game clock
+	DEFB 252                              ; Clock divisore standard
 
-;The next 28 bytes are copied to 32958 and define the horizontal guardians.
+; 702..730: Guardiani Orizzontali (29 byte: 4 slot da 7 byte + terminatore $FF)
 Lost00_TheForgottenOutpostHorizontalGuardians:
-	DEFB 70					;Horizontal guardian 1: y=7, initial x=8, 8<=x<=15, speed=normal
-	DEFW 23784
-	DEFB 96
-	DEFB 0
-	DEFB 232
-	DEFB 239
-	DEFB 255,0,0,0,0,0,0	;Horizontal guardian 2 (unused)
-	DEFB 0,0,0,0,0,0,0		;Horizontal guardian 3 (unused)
-	DEFB 0,0,0,0,0,0,0		;Horizontal guardian 4 (unused)
-	DEFB 255				;Terminator
+	DEFB 70		    					; Guardiano 1: Attr
+	DEFW 23786							; Start AttrAddr: Row 7, Col 10
+	DEFB 96								; Anim mask
+	DEFB 0								; Frame iniziale
+	DEFB 4								; Min Col limit
+	DEFB 12								; Max Col limit
 
+	DEFB 70		    					; Guardiano 1: Attr
+	DEFW 23660							; Start AttrAddr: Row 7, Col 10
+	DEFB 96								; Anim mask
+	DEFB 0								; Frame iniziale
+	DEFB 12								; Min Col limit
+	DEFB 27								; Max Col limit
+
+	;DEFB 255, 0, 0, 0, 0, 0, 0			; Guardiano 2 (inutilizzato)
+	DEFB 0, 0, 0, 0, 0, 0, 0			; Guardiano 3 (inutilizzato)
+	DEFB 0, 0, 0, 0, 0, 0, 0			; Guardiano 4 (inutilizzato)
+	DEFB 255							; Terminatore lista guardiani orizzontali
+
+; 731..735: Parametri Speciali di Volo e Guardiani Verticali (5 byte)
 Lost00_TheForgottenOutpostAirSpeed:
-	DEFB 0			;Air speed preset (0 = default DEFAULT_AIR_SPEED_PRESET)
+	DEFB 0                                ; Air speed preset standard
 
 Lost00_TheForgottenOutpostUnused2:
-	DEFB 0			;Unused
+	DEFB 0                                ; Riserva
 
-;The next byte is copied to 32989 and indicates that there are no vertical guardians in this cavern.
 Lost00_TheForgottenOutpostVGuardians:
-	DEFB 255	;Terminator
+	DEFB 255                              ; Terminatore: nessun guardiano verticale
 
-;The next two bytes are unused.
 Lost00_TheForgottenOutpostUnused3:
-	DEFB 0,0	;Unused
+	DEFB 0, 0                             ; Riserva (2 byte)
 
-;The next 32 bytes define graphic.
+; 736..767: Grafica Extra (32 byte)
 Lost00_TheForgottenOutpostGraphicElement:
-	DEFB 2,160,5,67,31,228,115,255		;Swordfish graphic data
-	DEFB 242,248,31,63,255,228,63,195
-	DEFB 0,0,1,0,57,252,111,2
-	DEFB 81,1,127,254,57,252,1,0
+	DEFB 24,60,126,255,255,126,60,24
+	DEFB 24,60,126,255,255,126,60,24
+	DEFB 0,24,60,126,126,60,24,0
+	DEFB 0,0,24,60,60,24,0,0
 
-;The next 256 bytes define the guardian graphics.
+; 768..1023: Sprite del Guardiano (256 byte: 8 frame da 16x16 pixel)
 Lost00_TheForgottenOutpostGraphicGuardian:
-	DEFB 31,32,57,224,25,224,15,32		;Guardian graphic data
-	DEFB 159,0,95,128,255,192,94,0
-	DEFB 159,192,31,128,14,0,31,0
-	DEFB 187,160,113,192,32,128,17,0
-	DEFB 7,196,14,124,6,124,35,196
-	DEFB 23,192,23,224,63,240,23,240
-	DEFB 23,240,39,224,3,128,3,128
-	DEFB 6,192,6,192,28,112,6,192
-	DEFB 1,242,3,158,1,158,0,242
-	DEFB 9,240,5,248,15,252,5,224
-	DEFB 9,252,1,248,0,224,0,224
-	DEFB 0,224,0,224,0,224,1,240
-	DEFB 0,125,0,231,0,103,0,61
-	DEFB 0,124,0,127,3,252,0,120
-	DEFB 0,124,0,127,0,56,0,56
-	DEFB 0,108,0,108,1,199,0,108
-	DEFB 190,0,231,0,230,0,188,0
-	DEFB 62,0,254,0,63,192,30,0
-	DEFB 62,0,254,0,28,0,28,0
-	DEFB 54,0,54,0,227,128,54,0
-	DEFB 79,128,121,192,121,128,79,0
-	DEFB 15,144,31,160,63,240,7,160
-	DEFB 63,144,31,128,7,0,7,0
-	DEFB 7,0,7,0,7,0,15,128
-	DEFB 35,224,62,112,62,96,35,196
-	DEFB 3,232,7,232,15,252,15,232
-	DEFB 15,232,7,228,1,192,1,192
-	DEFB 3,96,3,96,14,56,3,96
-	DEFB 4,248,7,156,7,152,4,240
-	DEFB 0,249,1,250,3,255,0,122
-	DEFB 3,249,1,248,0,112,0,248
-	DEFB 5,221,3,142,1,4,0,136
+	DEFB 3,192,7,224,15,240,12,48
+	DEFB 31,248,31,248,15,240,7,224
+	DEFB 11,208,27,216,59,220,63,252
+	DEFB 30,120,24,24,48,12,112,14
+	DEFB 3,192,7,224,15,240,12,48
+	DEFB 31,248,31,248,15,240,7,224
+	DEFB 11,208,27,216,59,220,63,252
+	DEFB 30,120,24,24,24,24,24,24
+	DEFB 3,192,7,224,15,240,12,48
+	DEFB 31,248,31,248,15,240,7,224
+	DEFB 11,208,27,216,59,220,63,252
+	DEFB 30,120,24,24,12,48,14,112
+	DEFB 3,192,7,224,15,240,12,48
+	DEFB 31,248,31,248,15,240,7,224
+	DEFB 11,208,27,216,59,220,63,252
+	DEFB 30,120,24,24,24,24,24,24
+	DEFB 3,192,7,224,15,240,12,48
+	DEFB 31,248,31,248,15,240,7,224
+	DEFB 11,208,27,216,59,220,63,252
+	DEFB 30,120,24,24,48,12,112,14
+	DEFB 3,192,7,224,15,240,12,48
+	DEFB 31,248,31,248,15,240,7,224
+	DEFB 11,208,27,216,59,220,63,252
+	DEFB 30,120,24,24,24,24,24,24
+	DEFB 3,192,7,224,15,240,12,48
+	DEFB 31,248,31,248,15,240,7,224
+	DEFB 11,208,27,216,59,220,63,252
+	DEFB 30,120,24,24,12,48,14,112
+	DEFB 3,192,7,224,15,240,12,48
+	DEFB 31,248,31,248,15,240,7,224
+	DEFB 11,208,27,216,59,220,63,252
+	DEFB 30,120,24,24,24,24,24,24
+
+	
+

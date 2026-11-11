@@ -1,0 +1,5104 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Length 11087 >>
+stream
+
+0.06 0.13 0.26 rg
+0.08 0.58 0.86 RG
+1.8 w
+40 696 515 104 re
+B
+
+0.08 0.65 0.92 rg
+40 696 515 4.5 re
+f
+
+
+BT
+1 1 1 rg
+/F2 17 Tf
+58 772 Td
+(MANIC MINER MSX - GUIDA TECNICA E OPERATIVA) Tj
+ET
+
+
+BT
+0.2 0.82 1 rg
+/F2 10.5 Tf
+58 751 Td
+(Configurazione e Posizionamento del Portale nella Caverna) Tj
+ET
+
+
+BT
+0.85 0.9 0.96 rg
+/F1 7.8 Tf
+58 733 Td
+(Struttura a 37 Byte \(Offset 655\), Coordinate Griglia, Rendering TMS9918A Screen 2 e Logica Z80) Tj
+ET
+
+
+BT
+0.65 0.78 0.92 rg
+/F1 7.2 Tf
+58 717 Td
+(Piattaforma target: MSX1 \(Z80 @ 3.58 MHz, VDP TMS9918A / V9938, MegaROM ASCII-16\)) Tj
+ET
+
+0.06 0.13 0.26 rg
+40 662 515 22 re
+f
+
+0.08 0.58 0.86 rg
+40 660 515 2 re
+f
+
+
+BT
+1 1 1 rg
+/F2 9.8 Tf
+50 668.5 Td
+(1. Il Portale nel Motore di Gioco: Ruolo e Significato Architetturale) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 652 Td
+(Nel videogioco Manic Miner, il Portale \(Portal o Exit Door\) costituisce il culmine e l'obiettivo fondamentale di ciascuna delle 20) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 642.016 Td
+(Caverne storiche \(e dei nuovi livelli dell'espansione Lost in the Mine\). Il portale e' un elemento interattivo bidimensionale da) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 632.0319999999999 Td
+(16x16 pixel \(equivalente a 2x2 blocchi da 8x8\) che funge da soglia di uscita verso la caverna successiva o verso la sequenza) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 622.0479999999999 Td
+(conclusiva di vittoria.) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 597.0639999999999 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 597.0639999999999 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 600.2639999999999 Td
+(1.1 Il Ciclo di Funzionamento: Dalla Raccolta degli Oggetti alla Vittoria) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 590.5639999999999 Td
+(Il comportamento logico e visivo del portale e' governato da una rigorosa macchina a stati finiti implementata in assembly Z80:) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 578.5799999999998 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 578.5799999999998 Td
+(Stato Inattivo / Spento: All'inizio della stanza, il portale e' visibile a schermo ma graficamente statico. Se Miner Willy entra in) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 568.9799999999998 Td
+(collisione con esso prima di aver completato gli obiettivi, la routine CheckPortalTransition restituisce Carry = 0 e non si verifica) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 559.3799999999998 Td
+(alcun effetto.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 547.7799999999997 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 547.7799999999997 Td
+(Apertura del Portale: Nel momento esatto in cui Miner Willy raccoglie l'ultimo item presente nella caverna, il flag di sistema) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 538.1799999999997 Td
+(game_objective_completed viene impostato a 1 da Items_CollectItem \(in inc/items.asm\).) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 526.5799999999997 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 526.5799999999997 Td
+(Animazione FLASH Sincronizzata: Quando game_objective_completed e' attivo, la routine Gfx_AnimatePortal \(eseguita a ogni frame\)) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 516.9799999999997 Td
+(inverte ciclicamente Ink e Paper dei colori del portale a una frequenza hardware identica allo ZX Spectrum \(ogni 16 frame VDP, ovvero) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 507.37999999999965 Td
+(~320 ms a 50 Hz\), segnalando visivamente che la via d'uscita e' aperta.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 495.77999999999963 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 495.77999999999963 Td
+(Rilevamento Collisione Hitbox: Se Willy tocca il portale mentre e' attivo, CheckPortalTransition rileva la sovrapposizione geometrica) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 486.1799999999996 Td
+(\(|DeltaX| < 12 e |DeltaY| < 14 pixel\) e scatena TriggerPortalTransition.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 474.5799999999996 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 474.5799999999996 Td
+(Countdown dell'Aria e Avanzamento: L'audio di gioco viene interrotto, l'ossigeno rimanente nella barra dell'aria viene convertito in) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 464.97999999999956 Td
+(punti con un rapido countdown sonoro a colpi di beep, viene incrementato il numero della stanza, commutato il banco MegaROM e) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 455.37999999999954 Td
+(caricata la nuova caverna.) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 430.7799999999995 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 430.7799999999995 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 433.9799999999995 Td
+(1.2 Tabella degli Stati Operativi del Portale) Tj
+ET
+
+0.12 0.2 0.36 rg
+40 412.4799999999995 515 11.8 re
+f
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+44 415.6799999999995 Td
+(Stato Motore) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+129 415.6799999999995 Td
+(Condizione di Ingresso) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+254 415.6799999999995 Td
+(Aspetto Visivo a Schermo) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+389 415.6799999999995 Td
+(Comportamento Fisico Z80) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 400.6799999999995 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 403.8799999999995 Td
+(1. Inattivo) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+129 403.8799999999995 Td
+(Avvio stanza, item non raccolti) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+254 403.8799999999995 Td
+(Colori normali statici da byte 0) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+389 403.8799999999995 Td
+(Nessuna collisione: Willy puo' attraversarlo.) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 388.8799999999995 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 392.0799999999995 Td
+(2. Attivo / Aperto) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+129 392.0799999999995 Td
+(game_objective_completed = 1) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+254 392.0799999999995 Td
+(Lampeggio FLASH \(inversione nibble\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+389 392.0799999999995 Td
+(Hitbox attiva: contatto provoca cambio stanza.) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 377.0799999999995 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 380.27999999999946 Td
+(3. Transizione) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+129 380.27999999999946 Td
+(Willy tocca il portale attivo) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+254 380.27999999999946 Td
+(Willy bloccato, portale lampeggiante) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+389 380.27999999999946 Td
+(Audio mutato, Air_DepleteCountdown converte aria in punti.) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 365.27999999999946 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 368.47999999999945 Td
+(4. Caricamento) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+129 368.47999999999945 Td
+(Fine scarico aria \(Air = 0\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+254 368.47999999999945 Td
+(Schermo oscurato / ridisegnato) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+389 368.47999999999945 Td
+(Mapper commuta banco MegaROM, caricata caverna successiva.) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 348.27999999999946 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 348.27999999999946 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 351.47999999999945 Td
+(1.3 Collocazione Deterministica nella Stanza a 1024 Byte \(OFFSET_PORTAL = 655\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 341.77999999999946 Td
+(Ogni caverna di Manic Miner risiede in un blocco monolitico di esattamente 1024 byte \(1 KB\). All'interno di questa struttura, i) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 331.7959999999995 Td
+(dati del portale occupano una regione riservata di 37 byte situata all'offset fisso 655 \($028F\):) Tj
+ET
+
+0.12 0.2 0.36 rg
+40 308.0119999999995 515 11.8 re
+f
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+44 311.2119999999995 Td
+(Offset \(Dec\)) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+114 311.2119999999995 Td
+(Offset \(Hex\)) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+184 311.2119999999995 Td
+(Dimensione) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+244 311.2119999999995 Td
+(Campo Funzionale) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+384 311.2119999999995 Td
+(Ruolo nel Motore MSX) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 296.2119999999995 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 299.41199999999947 Td
+(655) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+114 299.41199999999947 Td
+($028F) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+184 299.41199999999947 Td
+(1 Byte) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+244 299.41199999999947 Td
+(Portal Attribute) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+384 299.41199999999947 Td
+(Colore Spectrum \(Flash, Bright, Paper, Ink\)) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 284.41199999999947 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 287.61199999999945 Td
+(656..687) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+114 287.61199999999945 Td
+($0290..$02AF) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+184 287.61199999999945 Td
+(32 Byte) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+244 287.61199999999945 Td
+(Portal Graphic Bitmap) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+384 287.61199999999945 Td
+(Matrice bitmap 16x16 pixel \(2 colonne x 16 linee\)) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 272.61199999999945 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 275.81199999999944 Td
+(688..689) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+114 275.81199999999944 Td
+($02B0..$02B1) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+184 275.81199999999944 Td
+(2 Byte \(Word\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+244 275.81199999999944 Td
+(Portal AttrAddress) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+384 275.81199999999944 Td
+(Indirizzo buffer Spectrum 23552 -> Determina \(Row, Col\)) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 260.81199999999944 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 264.01199999999943 Td
+(690..691) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+114 264.01199999999943 Td
+($02B2..$02B3) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+184 264.01199999999943 Td
+(2 Byte \(Word\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+244 264.01199999999943 Td
+(Portal ScreenAddress) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+384 264.01199999999943 Td
+(Indirizzo video buffer Spectrum 24576 \(retrocompatibilita'\)) Tj
+ET
+
+0.92 0.98 0.93 rg
+0.18 0.65 0.28 RG
+0.8 w
+40 193.31199999999944 515 63.5 re
+B
+
+0.18 0.65 0.28 rg
+40 193.31199999999944 3.8 63.5 re
+f
+
+
+BT
+0.08 0.42 0.18 rg
+/F2 7.6 Tf
+49 246.81199999999944 Td
+(COMPATIBILITA' BINARIA TOTALE) Tj
+ET
+
+
+BT
+0.16 0.16 0.2 rg
+/F1 7.2 Tf
+49 238.81199999999944 Td
+(La struttura a 37 byte garantisce la perfetta compatibilita' con i file originali dello ZX Spectrum di Matthew Smith. Il porting MSX legge) Tj
+ET
+
+
+BT
+0.16 0.16 0.2 rg
+/F1 7.2 Tf
+49 229.59599999999944 Td
+(direttamente AttrAddress \(offset 655+33\) per derivare le coordinate di riga e colonna della caverna e sintetizzare al volo gli indirizzi) Tj
+ET
+
+
+BT
+0.16 0.16 0.2 rg
+/F1 7.2 Tf
+49 220.37999999999943 Td
+(VRAM di Screen 2 \(Pattern Generator Table a $0000 e Pattern Color Table a $2000\).) Tj
+ET
+
+
+0.48 0.54 0.64 RG
+0.5 w
+40 34 m 555 34 l S
+BT
+/F1 7.2 Tf
+0.32 0.38 0.48 rg
+40 23 Td
+(Architettura Z80 / TMS9918A Screen 2 - Documentazione Tecnica Motore Manic Miner MSX) Tj
+508 23 Td
+(Pagina 1) Tj
+ET
+
+endstream
+endobj
+2 0 obj
+<< /Length 12382 >>
+stream
+
+0.48 0.54 0.64 RG
+0.5 w
+40 812 m 555 812 l S
+BT
+/F1 7.2 Tf
+0.32 0.38 0.48 rg
+40 816 Td
+(MANIC MINER MSX - GUIDA ALLA CONFIGURAZIONE E POSIZIONAMENTO DEL PORTALE) Tj
+ET
+
+0.06 0.13 0.26 rg
+40 757.89 515 22 re
+f
+
+0.08 0.58 0.86 rg
+40 755.89 515 2 re
+f
+
+
+BT
+1 1 1 rg
+/F2 9.8 Tf
+50 764.39 Td
+(2. Anatomia dei 37 Byte: Dal Byte Spectrum all'Hardware MSX) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 747.89 Td
+(Per comprendere a fondo come configurare un portale, e' necessario esaminare nel dettaglio ciascuno dei 37 byte memorizzati) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 737.906 Td
+(all'offset 655 della stanza e scoprire come lo Z80 li traduce nelle strutture video del chip TMS9918A.) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 712.9219999999999 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 712.9219999999999 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 716.122 Td
+(2.1 Byte 0 \(Offset 655\): Attributo Colore Spectrum e Conversione MSX) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 706.4219999999999 Td
+(Il primo byte specifica l'attributo cromatico originale dello ZX Spectrum, codificato a 8 bit:) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 694.4379999999999 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 694.4379999999999 Td
+(Bit 7 \(FLASH\): Se impostato a 1, indica il lampeggio \(normalmente 0 per i portali, poiche' il lampeggio viene attivato dinamicamente) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 684.8379999999999 Td
+(a gioco inoltrato\).) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 673.2379999999998 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 673.2379999999998 Td
+(Bit 6 \(BRIGHT\): Livello di luminosita' \(0 = Normale, 1 = Luminoso\).) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 661.6379999999998 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 661.6379999999998 Td
+(Bits 5..3 \(PAPER\): Colore di sfondo dello Spectrum \(0..7: 0=Nero, 1=Blu, 2=Rosso, 3=Magenta, 4=Verde, 5=Ciano, 6=Giallo, 7=Bianco\).) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 650.0379999999998 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 650.0379999999998 Td
+(Bits 2..0 \(INK\): Colore di primo piano dei pixel attivi \(0..7\).) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 638.4379999999998 Td
+(Conversione Hardware MSX \(VDP_SpectrumAttrToMSXColor\): Il chip grafico MSX TMS9918A in SCREEN 2 gestisce il colore per ciascuna) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 628.4539999999997 Td
+(linea di scansione con un byte dove il nibble alto \(bit 7..4\) e' l'Ink e il nibble basso \(bit 3..0\) e' il Paper, mappati sulla) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 618.4699999999997 Td
+(palette fissa MSX a 16 colori:) Tj
+ET
+
+0.12 0.2 0.36 rg
+40 594.6859999999997 515 11.8 re
+f
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+44 597.8859999999996 Td
+(Codice Spectrum) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+129 597.8859999999996 Td
+(Colore Standard \(Bright 0\)) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+254 597.8859999999996 Td
+(Colore Bright \(Bright 1\)) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+379 597.8859999999996 Td
+(Equivalente Palette MSX TMS9918A) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 582.8859999999997 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 586.0859999999997 Td
+(0 \(Black\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+129 586.0859999999997 Td
+(Nero standard) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+254 586.0859999999997 Td
+(Nero standard) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+379 586.0859999999997 Td
+(1 \(MSX_BLACK: #000000\)) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 571.0859999999998 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 574.2859999999997 Td
+(1 \(Blue\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+129 574.2859999999997 Td
+(Blu scuro) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+254 574.2859999999997 Td
+(Blu brillante) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+379 574.2859999999997 Td
+(4 \(MSX_DARK_BLUE\) / 5 \(MSX_LIGHT_BLUE\)) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 559.2859999999998 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 562.4859999999998 Td
+(2 \(Red\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+129 562.4859999999998 Td
+(Rosso cupo) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+254 562.4859999999998 Td
+(Rosso chiaro) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+379 562.4859999999998 Td
+(6 \(MSX_DARK_RED\) / 8 \(MSX_MEDIUM_RED\)) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 547.4859999999999 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 550.6859999999998 Td
+(3 \(Magenta\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+129 550.6859999999998 Td
+(Magenta) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+254 550.6859999999998 Td
+(Magenta brillante) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+379 550.6859999999998 Td
+(13 \(MSX_MAGENTA\)) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 535.6859999999999 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 538.8859999999999 Td
+(4 \(Green\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+129 538.8859999999999 Td
+(Verde scuro) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+254 538.8859999999999 Td
+(Verde brillante) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+379 538.8859999999999 Td
+(2 \(MSX_MEDIUM_GREEN\) / 3 \(MSX_LIGHT_GREEN\)) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 523.886 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 527.0859999999999 Td
+(5 \(Cyan\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+129 527.0859999999999 Td
+(Ciano) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+254 527.0859999999999 Td
+(Ciano brillante) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+379 527.0859999999999 Td
+(7 \(MSX_CYAN\) / 11 \(MSX_LIGHT_YELLOW\)) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 512.086 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 515.286 Td
+(6 \(Yellow\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+129 515.286 Td
+(Giallo scuro) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+254 515.286 Td
+(Giallo brillante) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+379 515.286 Td
+(10 \(MSX_DARK_YELLOW\) / 11 \(MSX_LIGHT_YELLOW\)) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 500.286 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 503.486 Td
+(7 \(White\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+129 503.486 Td
+(Grigio chiaro) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+254 503.486 Td
+(Bianco assoluto) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+379 503.486 Td
+(14 \(MSX_GRAY\) / 15 \(MSX_WHITE\)) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 483.286 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 483.286 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 486.486 Td
+(2.2 Byte 1..32 \(Offset 656..687\): Matrice Bitmap 16x16 Interleaved) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 476.786 Td
+(Il portale misura esattamente 16 pixel in larghezza per 16 pixel in altezza. Questa area corrisponde a un blocco 2x2 celle da 8x8) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 466.802 Td
+(pixel. La memoria grafica e' memorizzata a coppie di byte per ciascuna riga di scansione orizzontale \(Interleaved Scanline\):) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 454.81800000000004 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 454.81800000000004 Td
+(Righe 0..7 \(Met‡ Superiore - Row\): 16 byte complessivi. Per ciascuna linea di scansione c \(0..7\), il byte 2*c rappresenta la colonna) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 445.218 Td
+(sinistra \(Col\) e il byte 2*c + 1 rappresenta la colonna destra \(Col + 1\).) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 433.618 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 433.618 Td
+(Righe 8..15 \(Met‡ Inferiore - Row + 1\): Altri 16 byte complessivi \(da offset 16 a 31\). Organizzati nello stesso modo: per ciascuna) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 424.018 Td
+(linea c \(0..7\), il byte 16 + 2*c e' la colonna sinistra e il byte 16 + 2*c + 1 e' la colonna destra.) Tj
+ET
+
+0.12 0.2 0.36 rg
+40 400.61799999999994 515 11.8 re
+f
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+44 403.8179999999999 Td
+(Cella 8x8) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+139 403.8179999999999 Td
+(Coordinate Griglia) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+234 403.8179999999999 Td
+(Linee di Scansione) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+339 403.8179999999999 Td
+(Sequenza Byte di Bitmap \(Offset da 656\)) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 388.8179999999999 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 392.0179999999999 Td
+(Alto a Sinistra) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+139 392.0179999999999 Td
+(\(Row, Col\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+234 392.0179999999999 Td
+(Scanline 0..7) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+339 392.0179999999999 Td
+(Byte 0, 2, 4, 6, 8, 10, 12, 14 \(Passo 2\)) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 377.0179999999999 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 380.2179999999999 Td
+(Alto a Destra) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+139 380.2179999999999 Td
+(\(Row, Col + 1\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+234 380.2179999999999 Td
+(Scanline 0..7) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+339 380.2179999999999 Td
+(Byte 1, 3, 5, 7, 9, 11, 13, 15 \(Passo 2\)) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 365.2179999999999 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 368.4179999999999 Td
+(Basso a Sinistra) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+139 368.4179999999999 Td
+(\(Row + 1, Col\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+234 368.4179999999999 Td
+(Scanline 8..15) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+339 368.4179999999999 Td
+(Byte 16, 18, 20, 22, 24, 26, 28, 30 \(Passo 2\)) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 353.4179999999999 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 356.6179999999999 Td
+(Basso a Destra) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+139 356.6179999999999 Td
+(\(Row + 1, Col + 1\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+234 356.6179999999999 Td
+(Scanline 8..15) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+339 356.6179999999999 Td
+(Byte 17, 19, 21, 23, 25, 27, 29, 31 \(Passo 2\)) Tj
+ET
+
+0.93 0.96 1 rg
+0.18 0.48 0.78 RG
+0.8 w
+40 285.9179999999999 515 63.5 re
+B
+
+0.18 0.48 0.78 rg
+40 285.9179999999999 3.8 63.5 re
+f
+
+
+BT
+0.08 0.28 0.58 rg
+/F2 7.6 Tf
+49 339.4179999999999 Td
+(FORMULA GENERALE DI INDICIZZAZIONE GRAFICA) Tj
+ET
+
+
+BT
+0.16 0.16 0.2 rg
+/F1 7.2 Tf
+49 331.4179999999999 Td
+(Dato un pixel appartenente al portale con riga relativa DeltaRow \(0 o 1\), colonna relativa DeltaCol \(0 o 1\) e scanline locale c \(0..7\),) Tj
+ET
+
+
+BT
+0.16 0.16 0.2 rg
+/F1 7.2 Tf
+49 322.2019999999999 Td
+(l'offset esatto nei dati della stanza e':
+Offset = OFFSET_PORTAL + 1 + \(DeltaRow * 16\) + \(c * 2\) + DeltaCol
+Questa formula e' implementata) Tj
+ET
+
+
+BT
+0.16 0.16 0.2 rg
+/F1 7.2 Tf
+49 312.9859999999999 Td
+(direttamente in inc/vdp.asm alle etichette .chk_portal e .c8_portal_loop.) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 268.9179999999999 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 268.9179999999999 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 272.1179999999999 Td
+(2.3 Byte 33..36: Indirizzi di Posizionamento \(AttrAddress e ScreenAddress\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 262.4179999999999 Td
+(Gli ultimi 4 byte definiscono le coordinate fisiche del portale all'interno della caverna:) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 250.43399999999988 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 250.43399999999988 Td
+(Byte 33..34 \(AttrAddress - Little Endian\): Rappresenta l'indirizzo nel buffer attributi Spectrum a 23552 \($5C00\). La formula e':) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 240.8339999999999 Td
+(AttrAddr = 23552 + \(Row * 32\) + Col. Lo Z80 all'avvio della caverna sottrae 23552 da questo valore per estrarre istantaneamente) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 231.2339999999999 Td
+(portal_col = HL & 31 e portal_row = HL >> 5.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 219.6339999999999 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 219.6339999999999 Td
+(Byte 35..36 \(ScreenAddress - Little Endian\): Rappresenta l'indirizzo nel buffer video Spectrum a 24576 \($6000\). Nel porting MSX) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 210.0339999999999 Td
+(questo campo e' preservato per compatibilita' ma ignorato, in quanto il chip video TMS9918A calcola gli indirizzi VRAM PGT e PCT) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 200.4339999999999 Td
+(direttamente da portal_row e portal_col.) Tj
+ET
+
+
+0.48 0.54 0.64 RG
+0.5 w
+40 34 m 555 34 l S
+BT
+/F1 7.2 Tf
+0.32 0.38 0.48 rg
+40 23 Td
+(Architettura Z80 / TMS9918A Screen 2 - Documentazione Tecnica Motore Manic Miner MSX) Tj
+508 23 Td
+(Pagina 2) Tj
+ET
+
+endstream
+endobj
+3 0 obj
+<< /Length 9955 >>
+stream
+
+0.48 0.54 0.64 RG
+0.5 w
+40 812 m 555 812 l S
+BT
+/F1 7.2 Tf
+0.32 0.38 0.48 rg
+40 816 Td
+(MANIC MINER MSX - GUIDA ALLA CONFIGURAZIONE E POSIZIONAMENTO DEL PORTALE) Tj
+ET
+
+0.06 0.13 0.26 rg
+40 757.89 515 22 re
+f
+
+0.08 0.58 0.86 rg
+40 755.89 515 2 re
+f
+
+
+BT
+1 1 1 rg
+/F2 9.8 Tf
+50 764.39 Td
+(3. Regole Geometriche, Collisioni e Level Design) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 747.89 Td
+(Posizionare correttamente il portale nella caverna richiede il rispetto di vincoli geometrici precisi per evitare anomalie di) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 737.906 Td
+(visualizzazione, crash di memoria VRAM o livelli impossibili da completare.) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 712.9219999999999 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 712.9219999999999 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 716.122 Td
+(3.1 Limiti di Griglia e Coordinate Valide) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 706.4219999999999 Td
+(La schermata di gioco di Manic Miner e' suddivisa in una matrice di 16 righe \(da Row 0 in alto a Row 15 in basso\) e 32 colonne \(da) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 696.4379999999999 Td
+(Col 0 a sinistra a Col 31 a destra\). Poiche' il portale occupa 2 celle in larghezza e 2 celle in altezza, le sue coordinate) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 686.4539999999998 Td
+(angolari superiori sinistre \(Row, Col\) devono rispettare tassativamente i seguenti intervalli:) Tj
+ET
+
+0.12 0.2 0.36 rg
+40 662.6699999999998 515 11.8 re
+f
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+44 665.8699999999998 Td
+(Parametro Coordinata) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+149 665.8699999999998 Td
+(Intervallo Valido) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+229 665.8699999999998 Td
+(Celle Effettive Occupate a Schermo) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+369 665.8699999999998 Td
+(Rischio in Caso di Errore Fuori Limite) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 650.8699999999999 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 654.0699999999998 Td
+(Riga \(Row\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+149 654.0699999999998 Td
+(0 <= Row <= 14) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+229 654.0699999999998 Td
+(Righe Row e Row + 1) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+369 654.0699999999998 Td
+(Se Row = 15, la seconda riga finisce nella riga 16 dell'HUD \(Nome Stanza\) corrompendolo!) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 639.0699999999999 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 642.2699999999999 Td
+(Colonna \(Col\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+149 642.2699999999999 Td
+(0 <= Col <= 30) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+229 642.2699999999999 Td
+(Colonne Col e Col + 1) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+369 642.2699999999999 Td
+(Se Col = 31, la seconda colonna va a capo alla riga successiva creando un portale spezzato!) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 627.27 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 630.4699999999999 Td
+(AttrAddress) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+149 630.4699999999999 Td
+(23552..24030) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+229 630.4699999999999 Td
+(Offset 0..478 nella griglia) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+369 630.4699999999999 Td
+(Valori > 24063 sforano nel buffer delle variabili di sistema e bloccano il gioco.) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 610.27 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 610.27 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 613.47 Td
+(3.2 La Piattaforma di Supporto \(portalBase\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 603.77 Td
+(Nella quasi totalita' delle caverne, Miner Willy deve poter raggiungere ed entrare nel portale camminando a piedi. La fisica del) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 593.786 Td
+(motore Manic Miner impone quanto segue:) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 581.8019999999999 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 581.8019999999999 Td
+(La Base Solida a Row + 2: Se il portale e' posizionato a Row 13, esso occupa le righe 13 e 14. Pertanto, la piattaforma su cui Willy) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 572.2019999999999 Td
+(poggia i piedi deve trovarsi esattamente a Row 15, in corrispondenza delle colonne Col e Col + 1 \(o immediatamente adiacenti\).) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 560.6019999999999 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 560.6019999999999 Td
+(Tipologie di Base Valide: La base puo' essere costituita da Floor \(Tile 1\), Wall \(Tile 3\) o Conveyor \(Tile 4\). E' possibile usare) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 551.0019999999998 Td
+(anche Crumbling Floor \(Tile 2\), ma in tal caso il giocatore avra' un tempo limitatissimo per entrare prima che il pavimento crolli) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 541.4019999999998 Td
+(nel vuoto!) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 529.8019999999998 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 529.8019999999998 Td
+(Portali Sospesi a Mezz'Aria: In livelli speciali \(come Wacky Amoebatrons o Skylab Landing Bay, situati a Row 0\), il portale non ha) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 520.2019999999998 Td
+(una piattaforma sotto i piedi ma deve essere intercettato al volo al culmine di un salto o durante una caduta libera calcolata al) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 510.60199999999975 Td
+(millimetro.) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 486.0019999999997 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 486.0019999999997 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 489.2019999999997 Td
+(3.3 Rilevamento Collisione e Hitbox \(CheckPortalTransition\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 479.5019999999997 Td
+(A ogni ciclo di gioco principale \(in inc/game.asm\), il motore invoca CheckPortalTransition. La routine esegue i seguenti passaggi) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 469.51799999999974 Td
+(matematici:) Tj
+ET
+
+0.1 0.12 0.16 rg
+0.22 0.26 0.33 RG
+0.8 w
+40 297.53399999999976 515 160 re
+B
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 450.53399999999976 Td
+(; Calcolo posizione portale in coordinate pixel assolute) Tj
+ET
+
+
+BT
+0.55 0.8 0.98 rg
+/F3 6.4 Tf
+48 442.03399999999976 Td
+(ld   a, \(portal_col\)) Tj
+ET
+
+
+BT
+0.55 0.8 0.98 rg
+/F3 6.4 Tf
+48 433.53399999999976 Td
+(add  a, a : add a, a : add a, a   ; E = PortalX = portal_col * 8) Tj
+ET
+
+
+BT
+0.55 0.8 0.98 rg
+/F3 6.4 Tf
+48 425.03399999999976 Td
+(ld   e, a) Tj
+ET
+
+
+BT
+0.55 0.8 0.98 rg
+/F3 6.4 Tf
+48 416.53399999999976 Td
+(ld   a, \(portal_row\)) Tj
+ET
+
+
+BT
+0.55 0.8 0.98 rg
+/F3 6.4 Tf
+48 408.03399999999976 Td
+(add  a, a : add a, a : add a, a   ; D = PortalY = portal_row * 8) Tj
+ET
+
+
+BT
+0.55 0.8 0.98 rg
+/F3 6.4 Tf
+48 399.53399999999976 Td
+(ld   d, a) Tj
+ET
+
+
+BT
+0.55 0.8 0.98 rg
+/F3 6.4 Tf
+48 391.03399999999976 Td
+(ld   bc, \(PlayerPos\)                  ; C = WillyX, B = WillyY) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 382.53399999999976 Td
+() Tj
+ET
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 374.03399999999976 Td
+(; Controllo asse X: |WillyX - PortalX| < 12) Tj
+ET
+
+
+BT
+0.55 0.8 0.98 rg
+/F3 6.4 Tf
+48 365.53399999999976 Td
+(ld   a, e : sub c : jr nc, .x_diff : neg) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 357.03399999999976 Td
+(.x_diff: cp 12 : jr nc, .no_portal) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 348.53399999999976 Td
+() Tj
+ET
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 340.03399999999976 Td
+(; Controllo asse Y: |WillyY - PortalY| < 14) Tj
+ET
+
+
+BT
+0.55 0.8 0.98 rg
+/F3 6.4 Tf
+48 331.53399999999976 Td
+(ld   a, d : sub b : jr nc, .y_diff : neg) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 323.03399999999976 Td
+(.y_diff: cp 14 : jr nc, .no_portal) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 314.53399999999976 Td
+(scf : ret                             ; Carry Set = Transizione attivata!) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 306.03399999999976 Td
+(.no_portal: or a : ret                ; Carry Clear = Nessun contatto) Tj
+ET
+
+0.12 0.2 0.36 rg
+40 281.73399999999975 515 11.8 re
+f
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+44 284.93399999999974 Td
+(Asse Geometrico) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+129 284.93399999999974 Td
+(Centroide di Riferimento) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+254 284.93399999999974 Td
+(Raggio di Tolleranza) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+369 284.93399999999974 Td
+(Finestra di Contatto Willy \(Pixel\)) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 269.93399999999974 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 273.13399999999973 Td
+(Orizzontale \(X\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+129 273.13399999999973 Td
+(PortalX = portal_col * 8) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+254 273.13399999999973 Td
+(|DeltaX| < 12 pixel) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+369 273.13399999999973 Td
+([PortalX - 11, PortalX + 11] \(Larghezza totale 23 pixel\)) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 258.13399999999973 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 261.3339999999997 Td
+(Verticale \(Y\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+129 261.3339999999997 Td
+(PortalY = portal_row * 8) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+254 261.3339999999997 Td
+(|DeltaY| < 14 pixel) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+369 261.3339999999997 Td
+([PortalY - 13, PortalY + 13] \(Altezza totale 27 pixel\)) Tj
+ET
+
+0.92 0.98 0.93 rg
+0.18 0.65 0.28 RG
+0.8 w
+40 200.13399999999973 515 54 re
+B
+
+0.18 0.65 0.28 rg
+40 200.13399999999973 3.8 54 re
+f
+
+
+BT
+0.08 0.42 0.18 rg
+/F2 7.6 Tf
+49 244.13399999999973 Td
+(DIMENSIONI DELLA HITBOX DI CONTATTO) Tj
+ET
+
+
+BT
+0.16 0.16 0.2 rg
+/F1 7.2 Tf
+49 236.13399999999973 Td
+(L'ampiezza di tolleranza orizzontale e' di 12 pixel, mentre quella verticale e' di 14 pixel. Questa ampia finestra garantisce un ingresso) Tj
+ET
+
+
+BT
+0.16 0.16 0.2 rg
+/F1 7.2 Tf
+49 226.91799999999972 Td
+(morbido e reattivo: Willy non e' costretto ad allinearsi perfettamente al pixel per completare la caverna.) Tj
+ET
+
+
+0.48 0.54 0.64 RG
+0.5 w
+40 34 m 555 34 l S
+BT
+/F1 7.2 Tf
+0.32 0.38 0.48 rg
+40 23 Td
+(Architettura Z80 / TMS9918A Screen 2 - Documentazione Tecnica Motore Manic Miner MSX) Tj
+508 23 Td
+(Pagina 3) Tj
+ET
+
+endstream
+endobj
+4 0 obj
+<< /Length 9484 >>
+stream
+
+0.48 0.54 0.64 RG
+0.5 w
+40 812 m 555 812 l S
+BT
+/F1 7.2 Tf
+0.32 0.38 0.48 rg
+40 816 Td
+(MANIC MINER MSX - GUIDA ALLA CONFIGURAZIONE E POSIZIONAMENTO DEL PORTALE) Tj
+ET
+
+0.06 0.13 0.26 rg
+40 757.89 515 22 re
+f
+
+0.08 0.58 0.86 rg
+40 755.89 515 2 re
+f
+
+
+BT
+1 1 1 rg
+/F2 9.8 Tf
+50 764.39 Td
+(4. Il Ciclo di Vita nel Motore Z80 e TMS9918A \(SCREEN 2\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 747.89 Td
+(L'architettura video dell'MSX TMS9918A in SCREEN 2 presenta caratteristiche tecniche uniche rispetto allo ZX Spectrum: pattern e) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 737.906 Td
+(colori risiedono in banchi separati di VRAM e richiedono una sincronizzazione precisa.) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 712.9219999999999 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 712.9219999999999 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 716.122 Td
+(4.1 Inizializzazione della Caverna: VDP_DrawPortal) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 706.4219999999999 Td
+(Quando una nuova stanza viene caricata da LoadRoomAndRestart, il motore chiama VDP_DrawRoom che, al termine del layout, invoca) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 696.4379999999999 Td
+(VDP_DrawPortal \(in inc/vdp.asm\):) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 684.4539999999998 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 684.4539999999998 Td
+(1. Lettura Coordinate: Decodifica AttrAddress da OFFSET_PORTAL + 33, ricavando portal_row e portal_col.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 672.8539999999998 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 672.8539999999998 Td
+(2. Conversione Colore Statico: Converte il byte 0 con VDP_SpectrumAttrToMSXColor e salva il risultato in portal_static_color.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 661.2539999999998 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 661.2539999999998 Td
+(3. Scrittura in VRAM PGT \($0000..$17FF\): Calcola l'indirizzo VRAM come Row * 256 + Col * 8. Invia alla porta $98 gli 8 byte di bitmap) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 651.6539999999998 Td
+(per ciascuna delle 4 celle \(0,0\), \(0,1\), \(1,0\) e \(1,1\) prelevandoli con passo 2 \(stride 2\).) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 640.0539999999997 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 640.0539999999997 Td
+(4. Scrittura in VRAM PCT \($2000..$37FF\): Aggiunge $2000 all'indirizzo PGT \(settando il bit 5 del registro H: 'set 5, h'\) e scrive per) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 630.4539999999997 Td
+(8 volte il byte colore in memoria video.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 618.8539999999997 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 618.8539999999997 Td
+(5. Memorizzazione nella Cache RAM: Aggiorna il buffer room_cell_colors \(512 byte\) alla posizione Row * 32 + Col, elemento vitale per) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 609.2539999999997 Td
+(ripristinare il portale quando Willy vi passa davanti.) Tj
+ET
+
+0.12 0.2 0.36 rg
+40 585.8539999999997 515 11.8 re
+f
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+44 589.0539999999996 Td
+(Area di Memoria) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+149 589.0539999999996 Td
+(Spazio Indirizzi) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+244 589.0539999999996 Td
+(Formula di Calcolo Indirizzo) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+389 589.0539999999996 Td
+(Contenuto Scritto dal Motore Portale) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 574.0539999999997 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 577.2539999999997 Td
+(VRAM PGT \(Pattern\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+149 577.2539999999997 Td
+($0000..$17FF) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+244 577.2539999999997 Td
+(\(Row * 256\) + \(Col * 8\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+389 577.2539999999997 Td
+(32 byte bitmap \(4 celle x 8 scanline monocromatiche\)) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 562.2539999999998 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 565.4539999999997 Td
+(VRAM PCT \(Color\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+149 565.4539999999997 Td
+($2000..$37FF) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+244 565.4539999999997 Td
+(\(\(Row | $20\) * 256\) + \(Col * 8\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+389 565.4539999999997 Td
+(Byte colore MSX replicato su 8 scanline per cella) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 550.4539999999998 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 553.6539999999998 Td
+(RAM Cache Colori) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+149 553.6539999999998 Td
+(room_cell_colors) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+244 553.6539999999998 Td
+(room_cell_colors + Row*32 + Col) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+389 553.6539999999998 Td
+(Copia del colore per ripristino rapido post-passaggio Willy) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 533.4539999999998 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 533.4539999999998 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 536.6539999999999 Td
+(4.2 L'Effetto Animato FLASH all'Apertura: Gfx_AnimatePortal) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 526.9539999999998 Td
+(Durante il loop principale di gioco a 50Hz, viene eseguita costantemente la routine Gfx_AnimatePortal:) Tj
+ET
+
+0.1 0.12 0.16 rg
+0.22 0.26 0.33 RG
+0.8 w
+40 354.9699999999998 515 160 re
+B
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 507.9699999999998 Td
+(Gfx_AnimatePortal:) Tj
+ET
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 499.4699999999998 Td
+(    ; 1. Se gli item non sono ancora tutti raccolti, colore normale) Tj
+ET
+
+
+BT
+0.55 0.8 0.98 rg
+/F3 6.4 Tf
+48 490.9699999999998 Td
+(    ld   a, \(game_objective_completed\)) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 482.4699999999998 Td
+(    or   a : jr z, .gap_check_color) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 473.9699999999998 Td
+() Tj
+ET
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 465.4699999999998 Td
+(    ; 2. FLASH: il bit 4 del contatore interrupt commuta ogni 16 frame \(~320ms\)) Tj
+ET
+
+
+BT
+0.55 0.8 0.98 rg
+/F3 6.4 Tf
+48 456.9699999999998 Td
+(    ld   a, \(counter\) : and 16 : jr z, .gap_check_color) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 448.4699999999998 Td
+() Tj
+ET
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 439.9699999999998 Td
+(    ; 3. Fase Invertita: scambia i nibble Ink e Paper \(effetto Spectrum FLASH\)) Tj
+ET
+
+
+BT
+0.55 0.8 0.98 rg
+/F3 6.4 Tf
+48 431.4699999999998 Td
+(    ld   a, d : rlca : rlca : rlca : rlca : ld d, a) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 422.9699999999998 Td
+() Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 414.4699999999998 Td
+(.gap_check_color:) Tj
+ET
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 405.9699999999998 Td
+(    ; Evita scritture VRAM ridondanti se il colore attivo non e' cambiato) Tj
+ET
+
+
+BT
+0.55 0.8 0.98 rg
+/F3 6.4 Tf
+48 397.4699999999998 Td
+(    ld   a, \(portal_static_color\) : cp d : jr z, .gap_done) Tj
+ET
+
+
+BT
+0.55 0.8 0.98 rg
+/F3 6.4 Tf
+48 388.9699999999998 Td
+(    ld   \(portal_static_color\), a) Tj
+ET
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 380.4699999999998 Td
+(    ; Scrive il nuovo colore nelle 4 celle \(Row, Col\)..\(Row+1, Col+1\) in PCT) Tj
+ET
+
+
+BT
+0.55 0.8 0.98 rg
+/F3 6.4 Tf
+48 371.9699999999998 Td
+(    call .write_portal_cell_col ...) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 363.4699999999998 Td
+(.gap_done: ret) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 337.9699999999998 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 337.9699999999998 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 341.1699999999998 Td
+(4.3 Ripristino dello Sfondo durante il Passaggio di Willy \(.chk_portal\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 331.4699999999998 Td
+(In Manic Miner Willy e i guardiani vengono disegnati sovrascrivendo direttamente la memoria caratteri PGT. Quando Willy si sposta,) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 321.4859999999998 Td
+(il motore deve ripristinare i pixel originali del fondale. Nelle routine Gfx_DrawCellLine e RestoreBackgroundCell:) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 309.50199999999984 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 309.50199999999984 Td
+(La routine controlla se la cella appartiene all'area del portale: calcola DeltaRow = Row - portal_row e DeltaCol = Col - portal_col.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 297.9019999999998 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 297.9019999999998 Td
+(Se sia DeltaRow che DeltaCol sono strettamente minori di 2 \(0 o 1\), la scanline viene ricostruita direttamente dai dati originali a) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 288.3019999999998 Td
+(OFFSET_PORTAL + 1 invece che da unpacked_layout, garantendo che il portale rimanga graficamente integro e privo di difetti grafici!) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 263.70199999999977 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 263.70199999999977 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 266.90199999999976 Td
+(4.4 Sequenza di Transizione: TriggerPortalTransition) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 257.20199999999977 Td
+(Al contatto con il portale attivo, TriggerPortalTransition silenzia all'istante l'audio PSG \(Audio_SilenceAll\), avvia lo scarico) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 247.21799999999976 Td
+(dell'Air Bar con Air_DepleteCountdown assegnando 100 punti per ogni tacca di ossigeno residuo, e controlla se si e' conclusa) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 237.23399999999975 Td
+(l'ultima caverna del gioco per avviare la sequenza di vittoria.) Tj
+ET
+
+
+0.48 0.54 0.64 RG
+0.5 w
+40 34 m 555 34 l S
+BT
+/F1 7.2 Tf
+0.32 0.38 0.48 rg
+40 23 Td
+(Architettura Z80 / TMS9918A Screen 2 - Documentazione Tecnica Motore Manic Miner MSX) Tj
+508 23 Td
+(Pagina 4) Tj
+ET
+
+endstream
+endobj
+5 0 obj
+<< /Length 7368 >>
+stream
+
+0.48 0.54 0.64 RG
+0.5 w
+40 812 m 555 812 l S
+BT
+/F1 7.2 Tf
+0.32 0.38 0.48 rg
+40 816 Td
+(MANIC MINER MSX - GUIDA ALLA CONFIGURAZIONE E POSIZIONAMENTO DEL PORTALE) Tj
+ET
+
+0.06 0.13 0.26 rg
+40 757.89 515 22 re
+f
+
+0.08 0.58 0.86 rg
+40 755.89 515 2 re
+f
+
+
+BT
+1 1 1 rg
+/F2 9.8 Tf
+50 764.39 Td
+(5. Casi Iconici, Nuovi Livelli e Guida Pratica per lo Sviluppatore) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 747.89 Td
+(L'architettura del portale di Manic Miner si adatta con flessibilita' a contesti di level design molto differenti, dai puzzle) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 737.906 Td
+(storici del 1983 fino alle espansioni moderne.) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 712.9219999999999 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 712.9219999999999 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 716.122 Td
+(5.1 Il Caso Speciale di Eugene's Lair \(Caverna 04\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 706.4219999999999 Td
+(In Eugene's Lair il portale possiede coordinate \(Row 13, Col 15\) ed e' disegnato con la celebre forma umoristica di un gabinetto /) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 696.4379999999999 Td
+(water closet \(WC\):) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 684.4539999999998 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 684.4539999999998 Td
+(Il Guardiano Bloccante: Il mostro boss Eugene effettua una ronda verticale continua tra Y=0 e Y=88 proprio sulla colonna del portale,) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 674.8539999999998 Td
+(impedendone fisicamente l'accesso.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 663.2539999999998 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 663.2539999999998 Td
+(La Discesa di Eugene: Solo quando tutti gli oggetti sono stati raccolti \(game_objective_completed = 1\), il codice di intelligenza) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 653.6539999999998 Td
+(artificiale .eugene_descend_to_portal \(in inc/enemy.asm\) forza Eugene a scendere in fondo al gabinetto \(Y=88\) e ad assumere una) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 644.0539999999997 Td
+(palette arcobaleno lampeggiante sincronizzata con counter, aprendo finalmente il passaggio per Miner Willy!) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 619.4539999999997 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 619.4539999999997 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 622.6539999999998 Td
+(5.2 Il Portale di Fuga in The Final Barrier \(Caverna 19\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 612.9539999999997 Td
+(In The Final Barrier il portale si trova a Row 5, Col 19, sulla sommita' della caverna. Entrando in questo portale, il controllo) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 602.9699999999997 Td
+(TriggerPortalTransition rileva che current_room ha raggiunto NUM_ROOMS_CLASSIC \(20\) e devia il flusso su ShowVictoryScreen,) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 592.9859999999996 Td
+(visualizzando la sequenza conclusiva in cui Miner Willy riemerge trionfante all'aria aperta sotto le montagne.) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 568.0019999999996 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 568.0019999999996 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 571.2019999999997 Td
+(5.3 Come Configurare un Nuovo Portale in Assembly Z80) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 561.5019999999996 Td
+(Per inserire un portale funzionante in un file caverna .asm, posizionarsi esattamente a Offset 655 e inserire il seguente blocco) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 551.5179999999996 Td
+(strutturato:) Tj
+ET
+
+0.1 0.12 0.16 rg
+0.22 0.26 0.33 RG
+0.8 w
+40 439.03399999999954 515 100.5 re
+B
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 532.5339999999995 Td
+(; Offset 655..691: Definizione Portale di Uscita \(37 Byte totali\)) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 524.0339999999995 Td
+(MiaCavernaPortal:) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 515.5339999999995 Td
+(    DEFB 14              ; Byte 0: Attributo Spectrum \(Paper 1 Blu, Ink 6 Giallo\)) Tj
+ET
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 507.03399999999954 Td
+(    ; 32 Byte di grafica 16x16 \(8 righe x 2 byte per la meta' superiore,) Tj
+ET
+
+
+BT
+0.44 0.66 0.5 rg
+/F3 6.4 Tf
+48 498.53399999999954 Td
+(    ; seguite da 8 righe x 2 byte per la meta' inferiore\)) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 490.03399999999954 Td
+(    DEFB 255,255, 146, 73, 182,219, 255,255   ; Linee 0..3 \(Met‡ Superiore\)) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 481.53399999999954 Td
+(    DEFB 146, 73, 182,219, 255,255, 146, 73   ; Linee 4..7) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 473.03399999999954 Td
+(    DEFB 182,219, 255,255, 146, 73, 182,219   ; Linee 8..11 \(Met‡ Inferiore\)) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 464.53399999999954 Td
+(    DEFB 255,255, 146, 73, 182,219, 255,255   ; Linee 12..15) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 456.03399999999954 Td
+(    DEFW 23997           ; Byte 33..34: AttrAddr = 23552 + \(13 * 32\) + 29 = \(Row 13, Col 29\)) Tj
+ET
+
+
+BT
+0.96 0.8 0.38 rg
+/F3 6.4 Tf
+48 447.53399999999954 Td
+(    DEFW 26813           ; Byte 35..36: ScrAddr Spectrum \(24576 + 2048 + 5*32 + 29\)) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 422.03399999999954 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 422.03399999999954 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 425.2339999999995 Td
+(5.4 Configurazione nei File Toolchain JavaScript \(Lost in the Mine\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 415.53399999999954 Td
+(Nei tool di generazione automatica dei livelli \(rooms_data_part1.js e rooms_data_part2.js\), il portale si dichiara tramite un) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 405.54999999999956 Td
+(oggetto compatto:) Tj
+ET
+
+0.1 0.12 0.16 rg
+0.22 0.26 0.33 RG
+0.8 w
+40 335.5659999999996 515 58 re
+B
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 386.5659999999996 Td
+(portal: {) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 378.0659999999996 Td
+(    row: 13,             // Coordinata riga \(0..14\)) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 369.5659999999996 Td
+(    col: 28,             // Coordinata colonna \(0..30\)) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 361.0659999999996 Td
+(    attr: 71,            // Attributo Spectrum \(es. 71 = Bright 1, Paper 0, Ink 7 Bianco\)) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 352.5659999999996 Td
+(    graphic: [ ... ]     // Opzionale: array 32 numeri \(se omesso usa il portale classico\)) Tj
+ET
+
+
+BT
+0.84 0.89 0.94 rg
+/F3 6.4 Tf
+48 344.0659999999996 Td
+(}) Tj
+ET
+
+1 0.96 0.91 rg
+0.88 0.48 0.1 RG
+0.8 w
+40 268.0659999999996 515 63.5 re
+B
+
+0.88 0.48 0.1 rg
+40 268.0659999999996 3.8 63.5 re
+f
+
+
+BT
+0.62 0.28 0 rg
+/F2 7.6 Tf
+49 321.5659999999996 Td
+(ATTENZIONE AI MURI NELLA MATRICE LAYOUT) Tj
+ET
+
+
+BT
+0.16 0.16 0.2 rg
+/F1 7.2 Tf
+49 313.5659999999996 Td
+(Nelle celle della matrice di layout corrispondenti alle posizioni del portale [Row, Col], [Row, Col+1], [Row+1, Col], [Row+1, Col+1], e') Tj
+ET
+
+
+BT
+0.16 0.16 0.2 rg
+/F1 7.2 Tf
+49 304.34999999999957 Td
+(fondamentale inserire il carattere '.' \(Tile 0 = Sfondo\). NON inserire muri solidi \(W\) in quelle 4 celle, altrimenti la fisica delle) Tj
+ET
+
+
+BT
+0.16 0.16 0.2 rg
+/F1 7.2 Tf
+49 295.13399999999956 Td
+(collisioni impedira' a Willy di camminare dentro il portale!) Tj
+ET
+
+
+0.48 0.54 0.64 RG
+0.5 w
+40 34 m 555 34 l S
+BT
+/F1 7.2 Tf
+0.32 0.38 0.48 rg
+40 23 Td
+(Architettura Z80 / TMS9918A Screen 2 - Documentazione Tecnica Motore Manic Miner MSX) Tj
+508 23 Td
+(Pagina 5) Tj
+ET
+
+endstream
+endobj
+6 0 obj
+<< /Length 16460 >>
+stream
+
+0.48 0.54 0.64 RG
+0.5 w
+40 812 m 555 812 l S
+BT
+/F1 7.2 Tf
+0.32 0.38 0.48 rg
+40 816 Td
+(MANIC MINER MSX - GUIDA ALLA CONFIGURAZIONE E POSIZIONAMENTO DEL PORTALE) Tj
+ET
+
+0.06 0.13 0.26 rg
+40 757.89 515 22 re
+f
+
+0.08 0.58 0.86 rg
+40 755.89 515 2 re
+f
+
+
+BT
+1 1 1 rg
+/F2 9.8 Tf
+50 764.39 Td
+(6. Tabelle di Riferimento Rapido e Checklist Finale) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 747.89 Td
+(Di seguito viene riportato il censimento tecnico completo e verificato di tutti i portali presenti nelle 20 Caverne storiche del) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 737.906 Td
+(gioco originale Manic Miner.) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 712.9219999999999 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 712.9219999999999 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 716.122 Td
+(6.1 Censimento Ufficiale dei Portali nelle 20 Caverne Storiche) Tj
+ET
+
+0.12 0.2 0.36 rg
+40 694.622 515 11.8 re
+f
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+44 697.8219999999999 Td
+(ID) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+68 697.8219999999999 Td
+(Nome Caverna) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+218 697.8219999999999 Td
+(Coord \(R, C\)) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+286 697.8219999999999 Td
+(AttrAddr \(Dec/Hex\)) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+384 697.8219999999999 Td
+(Attr) Tj
+ET
+
+
+BT
+1 1 1 rg
+/F2 6.7 Tf
+419 697.8219999999999 Td
+(Colori Spectrum / MSX) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 682.822 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 686.0219999999999 Td
+(00) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+68 686.0219999999999 Td
+(Central Cavern) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+218 686.0219999999999 Td
+(\(13, 29\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+286 686.0219999999999 Td
+(23997 \($5DC5\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+384 686.0219999999999 Td
+(14) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+419 686.0219999999999 Td
+(Paper Blu, Ink Giallo \(Normale\)) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 671.022 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 674.222 Td
+(01) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+68 674.222 Td
+(The Cold Room) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+218 674.222 Td
+(\(13, 29\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+286 674.222 Td
+(23997 \($5DC5\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+384 674.222 Td
+(83) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+419 674.222 Td
+(Bright, Paper Rosso, Ink Magenta) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 659.2220000000001 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 662.422 Td
+(02) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+68 662.422 Td
+(The Menagerie) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+218 662.422 Td
+(\(11, 29\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+286 662.422 Td
+(23933 \($5D7D\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+384 662.422 Td
+(14) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+419 662.422 Td
+(Paper Blu, Ink Giallo \(Normale\)) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 647.4220000000001 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 650.6220000000001 Td
+(03) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+68 650.6220000000001 Td
+(Abandoned Uranium) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+218 650.6220000000001 Td
+(\( 1, 29\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+286 650.6220000000001 Td
+(23613 \($5C3D\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+384 650.6220000000001 Td
+(14) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+419 650.6220000000001 Td
+(Paper Blu, Ink Giallo \(Normale\)) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 635.6220000000002 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 638.8220000000001 Td
+(04) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+68 638.8220000000001 Td
+(Eugene's Lair) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+218 638.8220000000001 Td
+(\(13, 15\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+286 638.8220000000001 Td
+(23983 \($5DB7\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+384 638.8220000000001 Td
+(87) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+419 638.8220000000001 Td
+(Bright, Paper Rosso, Ink Bianco \(WC\)) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 623.8220000000002 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 627.0220000000002 Td
+(05) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+68 627.0220000000002 Td
+(Processing Plant) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+218 627.0220000000002 Td
+(\( 0, 29\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+286 627.0220000000002 Td
+(23581 \($5C1D\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+384 627.0220000000002 Td
+(14) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+419 627.0220000000002 Td
+(Paper Blu, Ink Giallo \(Normale\)) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 612.0220000000003 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 615.2220000000002 Td
+(06) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+68 615.2220000000002 Td
+(The Vat) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+218 615.2220000000002 Td
+(\(13, 15\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+286 615.2220000000002 Td
+(23983 \($5DB7\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+384 615.2220000000002 Td
+(11) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+419 615.2220000000002 Td
+(Paper Blu, Ink Ciano \(Normale\)) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 600.2220000000003 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 603.4220000000003 Td
+(07) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+68 603.4220000000003 Td
+(Miner Willy Kong Beast) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+218 603.4220000000003 Td
+(\(13, 15\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+286 603.4220000000003 Td
+(23983 \($5DB7\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+384 603.4220000000003 Td
+(14) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+419 603.4220000000003 Td
+(Paper Blu, Ink Giallo \(Normale\)) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 588.4220000000004 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 591.6220000000003 Td
+(08) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+68 591.6220000000003 Td
+(Wacky Amoebatrons) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+218 591.6220000000003 Td
+(\( 0,  1\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+286 591.6220000000003 Td
+(23553 \($5C01\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+384 591.6220000000003 Td
+(14) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+419 591.6220000000003 Td
+(Paper Blu, Ink Giallo \(Sospeso\)) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 576.6220000000004 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 579.8220000000003 Td
+(09) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+68 579.8220000000003 Td
+(The Endorian Forest) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+218 579.8220000000003 Td
+(\(13, 12\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+286 579.8220000000003 Td
+(23980 \($5DB4\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+384 579.8220000000003 Td
+(30) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+419 579.8220000000003 Td
+(Paper Verde, Ink Giallo \(Normale\)) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 564.8220000000005 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 568.0220000000004 Td
+(10) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+68 568.0220000000004 Td
+(Mutant Telephones) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+218 568.0220000000004 Td
+(\( 1,  1\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+286 568.0220000000004 Td
+(23585 \($5C21\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+384 568.0220000000004 Td
+(86) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+419 568.0220000000004 Td
+(Bright, Paper Rosso, Ink Giallo) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 553.0220000000005 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 556.2220000000004 Td
+(11) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+68 556.2220000000004 Td
+(Return Kong Beast) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+218 556.2220000000004 Td
+(\(13, 15\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+286 556.2220000000004 Td
+(23983 \($5DB7\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+384 556.2220000000004 Td
+(94) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+419 556.2220000000004 Td
+(Bright, Paper Magenta, Ink Giallo) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 541.2220000000005 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 544.4220000000005 Td
+(12) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+68 544.4220000000005 Td
+(Ore Refinery) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+218 544.4220000000005 Td
+(\(13,  1\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+286 544.4220000000005 Td
+(23969 \($5DA1\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+384 544.4220000000005 Td
+(79) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+419 544.4220000000005 Td
+(Bright, Paper Verde, Ink Bianco) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 529.4220000000006 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 532.6220000000005 Td
+(13) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+68 532.6220000000005 Td
+(Skylab Landing Bay) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+218 532.6220000000005 Td
+(\( 0, 15\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+286 532.6220000000005 Td
+(23567 \($5C0F\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+384 532.6220000000005 Td
+(30) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+419 532.6220000000005 Td
+(Paper Verde, Ink Giallo \(Sospeso\)) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 517.6220000000006 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 520.8220000000006 Td
+(14) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+68 520.8220000000006 Td
+(The Bank) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+218 520.8220000000006 Td
+(\( 3,  1\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+286 520.8220000000006 Td
+(23649 \($5C61\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+384 520.8220000000006 Td
+(86) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+419 520.8220000000006 Td
+(Bright, Paper Rosso, Ink Giallo) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 505.8220000000006 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 509.0220000000006 Td
+(15) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+68 509.0220000000006 Td
+(The Sixteenth Cavern) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+218 509.0220000000006 Td
+(\( 5, 12\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+286 509.0220000000006 Td
+(23724 \($5CAC\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+384 509.0220000000006 Td
+(94) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+419 509.0220000000006 Td
+(Bright, Paper Magenta, Ink Giallo) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 494.0220000000006 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 497.2220000000006 Td
+(16) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+68 497.2220000000006 Td
+(The Warehouse) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+218 497.2220000000006 Td
+(\( 1, 29\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+286 497.2220000000006 Td
+(23613 \($5C3D\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+384 497.2220000000006 Td
+(76) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+419 497.2220000000006 Td
+(Bright, Paper Verde, Ink Verde Chiaro) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 482.2220000000006 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 485.4220000000006 Td
+(17) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+68 485.4220000000006 Td
+(Amoebatrons' Revenge) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+218 485.4220000000006 Td
+(\( 0, 29\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+286 485.4220000000006 Td
+(23581 \($5C1D\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+384 485.4220000000006 Td
+(14) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+419 485.4220000000006 Td
+(Paper Blu, Ink Giallo \(Sospeso\)) Tj
+ET
+
+0.97 0.98 0.99 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 470.4220000000006 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 473.6220000000006 Td
+(18) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+68 473.6220000000006 Td
+(Solar Power Generator) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+218 473.6220000000006 Td
+(\( 1,  1\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+286 473.6220000000006 Td
+(23585 \($5C21\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+384 473.6220000000006 Td
+(78) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+419 473.6220000000006 Td
+(Bright, Paper Verde, Ink Giallo) Tj
+ET
+
+0.9 0.93 0.96 rg
+0.78 0.82 0.88 RG
+0.5 w
+40 458.6220000000006 515 11.8 re
+B
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+44 461.82200000000057 Td
+(19) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+68 461.82200000000057 Td
+(The Final Barrier) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F2 6.5 Tf
+218 461.82200000000057 Td
+(\( 5, 19\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+286 461.82200000000057 Td
+(23731 \($5CB3\)) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+384 461.82200000000057 Td
+(30) Tj
+ET
+
+
+BT
+0.14 0.14 0.18 rg
+/F1 6.5 Tf
+419 461.82200000000057 Td
+(Paper Verde, Ink Giallo \(Uscita Finale\)) Tj
+ET
+
+0.92 0.95 0.98 rg
+0.78 0.84 0.92 RG
+0.8 w
+40 441.6220000000006 515 16 re
+B
+
+0.08 0.48 0.8 rg
+40 441.6220000000006 3.8 16 re
+f
+
+
+BT
+0.07 0.16 0.34 rg
+/F2 8.2 Tf
+50 444.82200000000057 Td
+(6.2 Checklist di Collaudo per il Level Designer) Tj
+ET
+
+
+BT
+0.14 0.14 0.17 rg
+/F1 7.8 Tf
+40 435.1220000000006 Td
+(Prima di finalizzare una nuova caverna o modificare una stanza esistente, verificare attentamente i seguenti 7 punti di controllo:) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 423.1380000000006 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 423.1380000000006 Td
+(1. Rispetto Limiti: Verificare che Row sia compreso tra 0 e 14 e Col tra 0 e 30.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 411.5380000000006 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 411.5380000000006 Td
+(2. Calcolo Esatto di AttrAddr: Calcolare AttrAddr con la formula 23552 + \(Row * 32\) + Col e memorizzarlo in Little Endian \(prima byte) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 401.93800000000056 Td
+(basso, poi byte alto\).) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 390.33800000000053 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 390.33800000000053 Td
+(3. Spazio Vuoto nel Layout: Accertarsi che le 4 celle \(Row, Col\), \(Row, Col+1\), \(Row+1, Col\) e \(Row+1, Col+1\) nella matrice a 512) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 380.7380000000005 Td
+(byte contengano Tile 0 \(Sfondo\) o corridoio calpestabile, mai blocchi solidi \(Wall\).) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 369.1380000000005 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 369.1380000000005 Td
+(4. Piattaforma Solida di Appoggio: Salvo il caso di portali sospesi in aria, assicurarsi che a Row + 2 vi sia una piattaforma solida) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 359.53800000000047 Td
+(\(Floor, Conveyor\) su cui Willy possa atterrare o camminare.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 347.93800000000044 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 347.93800000000044 Td
+(5. Raggiungibilita' del Percorso: Testare che il portale sia fisicamente raggiungibile con la parabola di salto standard dopo la) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 338.3380000000004 Td
+(raccolta dell'ultimo item, senza finire intrappolati in vicoli ciechi.) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 326.7380000000004 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 326.7380000000004 Td
+(6. Assenza di Conflitti Guardiani: Verificare che la traiettoria di un guardiano orizzontale o verticale non blocchi permanentemente) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 317.1380000000004 Td
+(l'ingresso al portale \(a meno di un comportamento programmato come Eugene\).) Tj
+ET
+
+
+BT
+0.08 0.48 0.78 rg
+/F2 7.4 Tf
+44 305.53800000000035 Td
+(>) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 305.53800000000035 Td
+(7. Test su Emulatore MSX: Eseguire la ROM su OpenMSX o Emulicious, raccogliere tutti gli item e confermare che: \(a\) l'animazione) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 295.93800000000033 Td
+(FLASH si attivi regolarmente, \(b\) la hitbox scatti al tocco di Willy, \(c\) il countdown dell'aria funzioni e la stanza successiva) Tj
+ET
+
+
+BT
+0.18 0.18 0.22 rg
+/F1 7.5 Tf
+52 286.3380000000003 Td
+(venga caricata senza glitch.) Tj
+ET
+
+0.92 0.98 0.93 rg
+0.18 0.65 0.28 RG
+0.8 w
+40 220.73800000000028 515 54 re
+B
+
+0.18 0.65 0.28 rg
+40 220.73800000000028 3.8 54 re
+f
+
+
+BT
+0.08 0.42 0.18 rg
+/F2 7.6 Tf
+49 264.7380000000003 Td
+(GUIDA DI RIFERIMENTO TECNICO UFFICIALE) Tj
+ET
+
+
+BT
+0.16 0.16 0.2 rg
+/F1 7.2 Tf
+49 256.7380000000003 Td
+(Questo documento rappresenta la guida definitiva per la configurazione, la manipolazione binaria e il posizionamento del portale in Manic) Tj
+ET
+
+
+BT
+0.16 0.16 0.2 rg
+/F1 7.2 Tf
+49 247.52200000000028 Td
+(Miner per MSX. Conservare come riferimento per la creazione di nuovi livelli e il modding della MegaROM.) Tj
+ET
+
+
+0.48 0.54 0.64 RG
+0.5 w
+40 34 m 555 34 l S
+BT
+/F1 7.2 Tf
+0.32 0.38 0.48 rg
+40 23 Td
+(Architettura Z80 / TMS9918A Screen 2 - Documentazione Tecnica Motore Manic Miner MSX) Tj
+508 23 Td
+(Pagina 6) Tj
+ET
+
+endstream
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+8 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+9 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+10 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>
+endobj
+11 0 obj
+<<
+/Type /Page
+/Parent 17 0 R
+/MediaBox [0 0 595.28 841.89]
+/Contents 1 0 R
+/Resources <<
+  /Font <<
+    /F1 7 0 R
+    /F2 8 0 R
+    /F3 9 0 R
+    /F4 10 0 R
+  >>
+>>
+>>
+endobj
+12 0 obj
+<<
+/Type /Page
+/Parent 17 0 R
+/MediaBox [0 0 595.28 841.89]
+/Contents 2 0 R
+/Resources <<
+  /Font <<
+    /F1 7 0 R
+    /F2 8 0 R
+    /F3 9 0 R
+    /F4 10 0 R
+  >>
+>>
+>>
+endobj
+13 0 obj
+<<
+/Type /Page
+/Parent 17 0 R
+/MediaBox [0 0 595.28 841.89]
+/Contents 3 0 R
+/Resources <<
+  /Font <<
+    /F1 7 0 R
+    /F2 8 0 R
+    /F3 9 0 R
+    /F4 10 0 R
+  >>
+>>
+>>
+endobj
+14 0 obj
+<<
+/Type /Page
+/Parent 17 0 R
+/MediaBox [0 0 595.28 841.89]
+/Contents 4 0 R
+/Resources <<
+  /Font <<
+    /F1 7 0 R
+    /F2 8 0 R
+    /F3 9 0 R
+    /F4 10 0 R
+  >>
+>>
+>>
+endobj
+15 0 obj
+<<
+/Type /Page
+/Parent 17 0 R
+/MediaBox [0 0 595.28 841.89]
+/Contents 5 0 R
+/Resources <<
+  /Font <<
+    /F1 7 0 R
+    /F2 8 0 R
+    /F3 9 0 R
+    /F4 10 0 R
+  >>
+>>
+>>
+endobj
+16 0 obj
+<<
+/Type /Page
+/Parent 17 0 R
+/MediaBox [0 0 595.28 841.89]
+/Contents 6 0 R
+/Resources <<
+  /Font <<
+    /F1 7 0 R
+    /F2 8 0 R
+    /F3 9 0 R
+    /F4 10 0 R
+  >>
+>>
+>>
+endobj
+17 0 obj
+<<
+/Type /Pages
+/Kids [11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R]
+/Count 6
+>>
+endobj
+18 0 obj
+<<
+/Type /Catalog
+/Pages 17 0 R
+>>
+endobj
+xref
+0 19
+0000000000 65535 f 
+0000000015 00000 n 
+0000011155 00000 n 
+0000023590 00000 n 
+0000033597 00000 n 
+0000043133 00000 n 
+0000050553 00000 n 
+0000067066 00000 n 
+0000067163 00000 n 
+0000067265 00000 n 
+0000067360 00000 n 
+0000067461 00000 n 
+0000067646 00000 n 
+0000067831 00000 n 
+0000068016 00000 n 
+0000068201 00000 n 
+0000068386 00000 n 
+0000068571 00000 n 
+0000068665 00000 n 
+trailer
+<<
+/Size 19
+/Root 18 0 R
+>>
+startxref
+68716
+%%EOF
