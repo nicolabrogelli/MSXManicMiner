@@ -19164,7 +19164,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  130++86A4 92 49 B6 DB
  131++86A8 FF FF 92 49  	DEFB 255,255,146,73,182,219,255,255
  131++86AC B6 DB FF FF
- 132++86B0 BC 5D        	DEFW 23996                            ; AttrAddr
+ 132++86B0 B9 5C        	DEFW 23737;23996                            ; AttrAddr
  133++86B2 1C 6D        	DEFW 27932                            ; ScrAddr
  134++86B4
  135++86B4              ; 692..699: Bitmap 8x8 grafica dell'Item

@@ -129,7 +129,7 @@ Lost01_CrystalGrottoPortal:
 	DEFB 146,73,182,219,255,255,146,73
 	DEFB 182,219,255,255,146,73,182,219
 	DEFB 255,255,146,73,182,219,255,255
-	DEFW 23996                            ; AttrAddr
+	DEFW 23737;23996                            ; AttrAddr
 	DEFW 27932                            ; ScrAddr
 
 ; 692..699: Bitmap 8x8 grafica dell'Item
