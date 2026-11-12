@@ -306,12 +306,15 @@ VDP_DrawTile:
     jr   nz, .not_crumble_tile
 
     ; È Crumbling Floor (Tile 2):
+    push af
     ld   a, (selected_game_mode)
     cp   GAME_MODE_MANIC_MINER_BW
     jr   nz, .not_bw_crumble
+    pop  af
     ld   d, $E1                ; Grigio su Nero MSX per Crumbling Floor in B/N
     jr   .have_tile_color
 .not_bw_crumble:
+    pop  af
     ; Nelle stanze dove non è presente lo sfondo nero, Paper deve avere lo sfondo della stanza
     push bc
     ld   b, a                  ; B = colore MSX base di Tile 2
