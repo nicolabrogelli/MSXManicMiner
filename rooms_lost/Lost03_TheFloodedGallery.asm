@@ -33,86 +33,24 @@
 
 	; Matrice di Layout 16x32 (512 Byte)
 Lost03_TheFloodedGalleryLayout:
-	; Riga 0
-	DEFB 21,21,21,21,21,21,21,21
-	DEFB 21,21,21,21,21,21,21,21
-	DEFB 21,21,21,21,21,21,21,21
-	DEFB 21,21,21,21,21,21,21,21
-	; Riga 1
-	DEFB 21,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,21
-	; Riga 2
-	DEFB 21,0,71,71,71,71,0,0
-	DEFB 0,0,0,0,71,71,71,71
-	DEFB 71,71,71,71,71,71,71,71
-	DEFB 0,0,0,0,0,0,71,21
-	; Riga 3
-	DEFB 21,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,70,0,0,0
-	DEFB 0,0,0,0,0,0,0,70
-	DEFB 0,0,0,0,0,0,0,21
-	; Riga 4
-	DEFB 21,0,0,0,0,71,71,71
-	DEFB 71,71,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,71,71,71,71,0,21
-	; Riga 5
-	DEFB 21,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,21
-	; Riga 6
-	DEFB 21,0,0,0,0,0,0,71
-	DEFB 69,69,69,69,69,69,69,69
-	DEFB 69,69,69,69,69,69,71,0
-	DEFB 0,0,0,0,0,0,0,21
-	; Riga 7
-	DEFB 21,0,71,71,71,71,67,67
-	DEFB 67,67,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,0
-	DEFB 0,0,67,67,67,67,71,21
-	; Riga 8
-	DEFB 21,0,0,0,0,0,0,0
-	DEFB 21,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,21
-	DEFB 0,0,0,0,0,0,0,21
-	; Riga 9
-	DEFB 21,0,0,0,71,71,71,71
-	DEFB 21,71,71,71,71,71,71,71
-	DEFB 71,71,71,71,71,71,71,21
-	DEFB 71,71,71,71,0,0,0,21
-	; Riga 10
-	DEFB 21,0,0,0,0,0,0,0
-	DEFB 21,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,21
-	DEFB 0,0,0,0,0,0,0,21
-	; Riga 11
-	DEFB 21,0,71,71,71,71,0,0
-	DEFB 21,0,0,0,67,67,67,67
-	DEFB 0,67,67,67,67,0,0,21
-	DEFB 0,0,71,71,71,71,71,21
-	; Riga 12
-	DEFB 21,0,0,0,0,0,0,0
-	DEFB 21,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,21
-	DEFB 0,0,0,0,0,0,0,21
-	; Riga 13
-	DEFB 21,0,71,71,71,71,71,0
-	DEFB 21,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,21
-	DEFB 0,71,71,71,71,71,71,21
-	; Riga 14
-	DEFB 21,0,71,71,71,71,71,0
-	DEFB 21,0,0,0,0,0,0,0
-	DEFB 0,0,0,0,0,0,0,21
-	DEFB 0,71,71,71,71,71,71,21
-	; Riga 15
-	DEFB 21,0,71,71,71,71,71,65
-	DEFB 21,65,65,65,65,65,65,65
-	DEFB 65,65,65,65,65,65,65,21
-	DEFB 65,71,71,71,71,71,71,21
+	DEFB 22, 0, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 22, 22, 22, 22, 22, 0, 0, 5, 0, 0, 0, 22	; Riga 0
+	DEFB 22, 0, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 1
+	DEFB 22, 2, 22, 22, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 2
+	DEFB 22, 0, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 3
+	DEFB 22, 2, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 68, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 4
+	DEFB 22, 0, 0, 22, 22, 22, 22, 2, 2, 2, 2, 2, 66, 66, 66, 66, 66, 66, 66, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 66, 66, 22	; Riga 5
+	DEFB 22, 2, 2, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 6
+	DEFB 22, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 22	; Riga 7
+	DEFB 22, 2, 2, 22, 22, 22, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 0, 0, 0, 22	; Riga 8
+	DEFB 22, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 9
+	DEFB 22, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 22	; Riga 10
+	DEFB 22, 0, 0, 0, 0, 0, 0, 68, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 22, 22	; Riga 11
+	DEFB 22, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 22, 22, 22	; Riga 12
+	DEFB 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 2, 2, 66, 66, 0, 22, 22	; Riga 13
+	DEFB 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 22	; Riga 14
+	DEFB 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22	; Riga 15
+
+
 
 ; 512..543: Nome della stanza (32 caratteri ASCII)
 Lost03_TheFloodedGalleryTile:
@@ -123,22 +61,22 @@ Lost03_TheFloodedGalleryBackground:
 	DEFB 0, 0,0,0,0,0,0,0,0
 
 Lost03_TheFloodedGalleryFloor:
-	DEFB 71, 255,129,189,189,189,129,255,0
+	DEFB 66,255,255,219,110,197,64,0,0	;DEFB 71, 255,129,189,189,189,129,255,0
 
 Lost03_TheFloodedGalleryCrumblingFloor:
-	DEFB 67, 255,129,66,36,24,16,0,0
+	DEFB 2,255,219,165,36,82,32,8,0		;DEFB 67, 255,129,66,36,24,16,0,0
 
 Lost03_TheFloodedGalleryWall:
-	DEFB 21, 219,219,219,219,219,219,219,219
+	DEFB 22,34,255,136,255,34,255,136,255	;DEFB 21, 219,219,219,219,219,219,219,219
 
 Lost03_TheFloodedGalleryConveyor:
-	DEFB 69, 240,102,240,102,0,153,255,0
+	DEFB 4,240,102,240,102,0,153,255,0		;DEFB 69, 240,102,240,102,0,153,255,0
 
 Lost03_TheFloodedGalleryNasty1:
-	DEFB 65, 0,66,165,129,66,165,255,255
+	DEFB 68,68,40,148,81,53,214,88,16	;DEFB 65, 0,66,165,129,66,165,255,255
 
 Lost03_TheFloodedGalleryNasty2:
-	DEFB 70, 24,60,126,126,60,24,24,0
+	DEFB 5,255,254,126,124,76,76,8,8	;DEFB 70, 24,60,126,126,60,24,24,0
 
 Lost03_TheFloodedGalleryExtra:
 	DEFB 0, 0,0,0,0,0,0,0,0
@@ -155,8 +93,8 @@ Lost03_TheFloodedGalleryWillyAppearanceAndPosition:
 ; 623..626: Configurazione Nastro Trasportatore (4 byte)
 Lost03_TheFloodedGalleryConveyorData:
 	DEFB 0                                ; Direzione: 0 = Sinistra, 1 = Destra
-	DEFW 28872                            ; Locazione VRAM Spectrum
-	DEFB 13                               ; Lunghezza blocchi
+	DEFW 28851                            ; Locazione VRAM Spectrum
+	DEFB 10                               ; Lunghezza blocchi
 
 ; 627..628: Colore Bordo e Salto Apex (2 byte)
 Lost03_TheFloodedGalleryBorderColor:
@@ -168,19 +106,19 @@ Lost03_TheFloodedGalleryApexPause:
 ; 629..654: Items Collezionabili (26 byte: fino a 5 item da 5 byte + terminatore $FF)
 Lost03_TheFloodedGalleryLocationColorItems:
 	DEFB 71								; Item 1 Attr (Row 1, Col 2)
-	DEFW 23586							; AttrAddr
+	DEFW 23587							; AttrAddr
 	DEFB 96, 255
 	DEFB 71								; Item 2 Attr (Row 1, Col 29)
-	DEFW 23613							; AttrAddr
+	DEFW 23580							; AttrAddr
 	DEFB 96, 255
 	DEFB 69								; Item 3 Attr (Row 5, Col 16)
-	DEFW 23728							; AttrAddr
+	DEFW 23568							; AttrAddr
 	DEFB 96, 255
 	DEFB 67								; Item 4 Attr (Row 10, Col 12)
-	DEFW 23884							; AttrAddr
+	DEFW 23852 ;23884							; AttrAddr
 	DEFB 96, 255
 	DEFB 70								; Item 5 Attr (Row 10, Col 19)
-	DEFW 23891							; AttrAddr
+	DEFW 23861 ;23891							; AttrAddr
 	DEFB 96, 255
 	DEFB 255								; Terminatore lista item
 

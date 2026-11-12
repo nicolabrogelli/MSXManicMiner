@@ -91,8 +91,8 @@ Lost02_DeepMagmaChamberWillyAppearanceAndPosition:
 ; 623..626: Configurazione Nastro Trasportatore (4 byte)
 Lost02_DeepMagmaChamberConveyorData:
 	DEFB 1                                ; Direzione: 0 = Sinistra, 1 = Destra
-	DEFW 28873                            ; Locazione VRAM Spectrum
-	DEFB 13                               ; Lunghezza blocchi
+	DEFW 31016 ;28873                            ; Locazione VRAM Spectrum
+	DEFB 20                               ; Lunghezza blocchi
 
 ; 627..628: Colore Bordo e Salto Apex (2 byte)
 Lost02_DeepMagmaChamberBorderColor:
@@ -110,7 +110,7 @@ Lost02_DeepMagmaChamberLocationColorItems:
 	DEFW 23612							; AttrAddr
 	DEFB 96, 255
 	DEFB 66								; Item 3 Attr (Row 5, Col 15)
-	DEFW 23727							; AttrAddr
+	DEFW 23631							; AttrAddr
 	DEFB 96, 255
 	DEFB 67								; Item 4 Attr (Row 10, Col 11)
 	DEFW 23883							; AttrAddr

@@ -18472,7 +18472,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
    4+ 8000              ; Each room is exactly 1024 bytes. 16 rooms * 1024 = 16384 bytes.
    5+ 8000              ;===========================================================================
    6+ 8000
-   7+ 8000                  include "../rooms_lost/Lost00_TheForgottenOutpost.asm" ; ID 00 ($8000)
+   7+ 8000                  include "../rooms_lost/Lost00_TheForgottenOutpost.asm"      ; ID 00 ($8000)
 # file opened: rooms_lost/Lost00_TheForgottenOutpost.asm
    1++8000              ;===========================================================================
    2++8000              ; Lost00_TheForgottenOutpost.asm
@@ -18892,7 +18892,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  238++8400
  239++8400
 # file closed: rooms_lost/Lost00_TheForgottenOutpost.asm
-   8+ 8400                  include "../rooms_lost/Lost01_MagmaGrotto.asm" ; ID 01 ($8400)
+   8+ 8400                  include "../rooms_lost/Lost01_MagmaGrotto.asm"              ; ID 01 ($8400)
 # file opened: rooms_lost/Lost01_MagmaGrotto.asm
    1++8400              ;===========================================================================
    2++8400              ; Lost01_MagmaGrotto.asm
@@ -19289,7 +19289,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  214++87FC 24 81 18 00
  215++8800
 # file closed: rooms_lost/Lost01_MagmaGrotto.asm
-   9+ 8800                  include "../rooms_lost/Lost02_DeepMagmaChamber.asm" ; ID 02 ($8800)
+   9+ 8800                  include "../rooms_lost/Lost02_DeepMagmaChamber.asm"         ; ID 02 ($8800)
 # file opened: rooms_lost/Lost02_DeepMagmaChamber.asm
    1++8800              ;===========================================================================
    2++8800              ; Lost02_DeepMagmaChamber.asm
@@ -19519,8 +19519,8 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   91++8A6F              ; 623..626: Configurazione Nastro Trasportatore (4 byte)
   92++8A6F              Lost02_DeepMagmaChamberConveyorData:
   93++8A6F 01           	DEFB 1                                ; Direzione: 0 = Sinistra, 1 = Destra
-  94++8A70 C9 70        	DEFW 28873                            ; Locazione VRAM Spectrum
-  95++8A72 0D           	DEFB 13                               ; Lunghezza blocchi
+  94++8A70 28 79        	DEFW 31016 ;28873                            ; Locazione VRAM Spectrum
+  95++8A72 14           	DEFB 20                               ; Lunghezza blocchi
   96++8A73
   97++8A73              ; 627..628: Colore Bordo e Salto Apex (2 byte)
   98++8A73              Lost02_DeepMagmaChamberBorderColor:
@@ -19538,7 +19538,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  110++8A7B 3C 5C        	DEFW 23612							; AttrAddr
  111++8A7D 60 FF        	DEFB 96, 255
  112++8A7F 42           	DEFB 66								; Item 3 Attr (Row 5, Col 15)
- 113++8A80 AF 5C        	DEFW 23727							; AttrAddr
+ 113++8A80 4F 5C        	DEFW 23631							; AttrAddr
  114++8A82 60 FF        	DEFB 96, 255
  115++8A84 43           	DEFB 67								; Item 4 Attr (Row 10, Col 11)
  116++8A85 4B 5D        	DEFW 23883							; AttrAddr
@@ -19685,7 +19685,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  213++8BFC 22 44 02 40
  214++8C00
 # file closed: rooms_lost/Lost02_DeepMagmaChamber.asm
-  10+ 8C00                  include "../rooms_lost/Lost03_TheFloodedGallery.asm" ; ID 03 ($8C00)
+  10+ 8C00                  include "../rooms_lost/Lost03_TheFloodedGallery.asm"        ; ID 03 ($8C00)
 # file opened: rooms_lost/Lost03_TheFloodedGallery.asm
    1++8C00              ;===========================================================================
    2++8C00              ; Lost03_TheFloodedGallery.asm
@@ -19722,379 +19722,365 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   33++8C00
   34++8C00              	; Matrice di Layout 16x32 (512 Byte)
   35++8C00              Lost03_TheFloodedGalleryLayout:
-  36++8C00              	; Riga 0
-  37++8C00 15 15 15 15  	DEFB 21,21,21,21,21,21,21,21
-  37++8C04 15 15 15 15
-  38++8C08 15 15 15 15  	DEFB 21,21,21,21,21,21,21,21
-  38++8C0C 15 15 15 15
-  39++8C10 15 15 15 15  	DEFB 21,21,21,21,21,21,21,21
-  39++8C14 15 15 15 15
-  40++8C18 15 15 15 15  	DEFB 21,21,21,21,21,21,21,21
-  40++8C1C 15 15 15 15
-  41++8C20              	; Riga 1
-  42++8C20 15 00 00 00  	DEFB 21,0,0,0,0,0,0,0
-  42++8C24 00 00 00 00
-  43++8C28 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  43++8C2C 00 00 00 00
-  44++8C30 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  44++8C34 00 00 00 00
-  45++8C38 00 00 00 00  	DEFB 0,0,0,0,0,0,0,21
-  45++8C3C 00 00 00 15
-  46++8C40              	; Riga 2
-  47++8C40 15 00 47 47  	DEFB 21,0,71,71,71,71,0,0
-  47++8C44 47 47 00 00
-  48++8C48 00 00 00 00  	DEFB 0,0,0,0,71,71,71,71
-  48++8C4C 47 47 47 47
-  49++8C50 47 47 47 47  	DEFB 71,71,71,71,71,71,71,71
-  49++8C54 47 47 47 47
-  50++8C58 00 00 00 00  	DEFB 0,0,0,0,0,0,71,21
-  50++8C5C 00 00 47 15
-  51++8C60              	; Riga 3
-  52++8C60 15 00 00 00  	DEFB 21,0,0,0,0,0,0,0
-  52++8C64 00 00 00 00
-  53++8C68 00 00 00 00  	DEFB 0,0,0,0,70,0,0,0
-  53++8C6C 46 00 00 00
-  54++8C70 00 00 00 00  	DEFB 0,0,0,0,0,0,0,70
-  54++8C74 00 00 00 46
-  55++8C78 00 00 00 00  	DEFB 0,0,0,0,0,0,0,21
-  55++8C7C 00 00 00 15
-  56++8C80              	; Riga 4
-  57++8C80 15 00 00 00  	DEFB 21,0,0,0,0,71,71,71
-  57++8C84 00 47 47 47
-  58++8C88 47 47 00 00  	DEFB 71,71,0,0,0,0,0,0
-  58++8C8C 00 00 00 00
-  59++8C90 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  59++8C94 00 00 00 00
-  60++8C98 00 00 47 47  	DEFB 0,0,71,71,71,71,0,21
-  60++8C9C 47 47 00 15
-  61++8CA0              	; Riga 5
-  62++8CA0 15 00 00 00  	DEFB 21,0,0,0,0,0,0,0
-  62++8CA4 00 00 00 00
-  63++8CA8 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  63++8CAC 00 00 00 00
-  64++8CB0 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  64++8CB4 00 00 00 00
-  65++8CB8 00 00 00 00  	DEFB 0,0,0,0,0,0,0,21
-  65++8CBC 00 00 00 15
-  66++8CC0              	; Riga 6
-  67++8CC0 15 00 00 00  	DEFB 21,0,0,0,0,0,0,71
-  67++8CC4 00 00 00 47
-  68++8CC8 45 45 45 45  	DEFB 69,69,69,69,69,69,69,69
-  68++8CCC 45 45 45 45
-  69++8CD0 45 45 45 45  	DEFB 69,69,69,69,69,69,71,0
-  69++8CD4 45 45 47 00
-  70++8CD8 00 00 00 00  	DEFB 0,0,0,0,0,0,0,21
-  70++8CDC 00 00 00 15
-  71++8CE0              	; Riga 7
-  72++8CE0 15 00 47 47  	DEFB 21,0,71,71,71,71,67,67
-  72++8CE4 47 47 43 43
-  73++8CE8 43 43 00 00  	DEFB 67,67,0,0,0,0,0,0
-  73++8CEC 00 00 00 00
-  74++8CF0 00 00 00 00  	DEFB 0,0,0,0,0,0,0,0
-  74++8CF4 00 00 00 00
-  75++8CF8 00 00 43 43  	DEFB 0,0,67,67,67,67,71,21
-  75++8CFC 43 43 47 15
-  76++8D00              	; Riga 8
-  77++8D00 15 00 00 00  	DEFB 21,0,0,0,0,0,0,0
-  77++8D04 00 00 00 00
-  78++8D08 15 00 00 00  	DEFB 21,0,0,0,0,0,0,0
-  78++8D0C 00 00 00 00
-  79++8D10 00 00 00 00  	DEFB 0,0,0,0,0,0,0,21
-  79++8D14 00 00 00 15
-  80++8D18 00 00 00 00  	DEFB 0,0,0,0,0,0,0,21
-  80++8D1C 00 00 00 15
-  81++8D20              	; Riga 9
-  82++8D20 15 00 00 00  	DEFB 21,0,0,0,71,71,71,71
-  82++8D24 47 47 47 47
-  83++8D28 15 47 47 47  	DEFB 21,71,71,71,71,71,71,71
-  83++8D2C 47 47 47 47
-  84++8D30 47 47 47 47  	DEFB 71,71,71,71,71,71,71,21
-  84++8D34 47 47 47 15
-  85++8D38 47 47 47 47  	DEFB 71,71,71,71,0,0,0,21
-  85++8D3C 00 00 00 15
-  86++8D40              	; Riga 10
-  87++8D40 15 00 00 00  	DEFB 21,0,0,0,0,0,0,0
-  87++8D44 00 00 00 00
-  88++8D48 15 00 00 00  	DEFB 21,0,0,0,0,0,0,0
-  88++8D4C 00 00 00 00
-  89++8D50 00 00 00 00  	DEFB 0,0,0,0,0,0,0,21
-  89++8D54 00 00 00 15
-  90++8D58 00 00 00 00  	DEFB 0,0,0,0,0,0,0,21
-  90++8D5C 00 00 00 15
-  91++8D60              	; Riga 11
-  92++8D60 15 00 47 47  	DEFB 21,0,71,71,71,71,0,0
-  92++8D64 47 47 00 00
-  93++8D68 15 00 00 00  	DEFB 21,0,0,0,67,67,67,67
-  93++8D6C 43 43 43 43
-  94++8D70 00 43 43 43  	DEFB 0,67,67,67,67,0,0,21
-  94++8D74 43 00 00 15
-  95++8D78 00 00 47 47  	DEFB 0,0,71,71,71,71,71,21
-  95++8D7C 47 47 47 15
-  96++8D80              	; Riga 12
-  97++8D80 15 00 00 00  	DEFB 21,0,0,0,0,0,0,0
-  97++8D84 00 00 00 00
-  98++8D88 15 00 00 00  	DEFB 21,0,0,0,0,0,0,0
-  98++8D8C 00 00 00 00
-  99++8D90 00 00 00 00  	DEFB 0,0,0,0,0,0,0,21
-  99++8D94 00 00 00 15
- 100++8D98 00 00 00 00  	DEFB 0,0,0,0,0,0,0,21
- 100++8D9C 00 00 00 15
- 101++8DA0              	; Riga 13
- 102++8DA0 15 00 47 47  	DEFB 21,0,71,71,71,71,71,0
- 102++8DA4 47 47 47 00
- 103++8DA8 15 00 00 00  	DEFB 21,0,0,0,0,0,0,0
- 103++8DAC 00 00 00 00
- 104++8DB0 00 00 00 00  	DEFB 0,0,0,0,0,0,0,21
- 104++8DB4 00 00 00 15
- 105++8DB8 00 47 47 47  	DEFB 0,71,71,71,71,71,71,21
- 105++8DBC 47 47 47 15
- 106++8DC0              	; Riga 14
- 107++8DC0 15 00 47 47  	DEFB 21,0,71,71,71,71,71,0
- 107++8DC4 47 47 47 00
- 108++8DC8 15 00 00 00  	DEFB 21,0,0,0,0,0,0,0
- 108++8DCC 00 00 00 00
- 109++8DD0 00 00 00 00  	DEFB 0,0,0,0,0,0,0,21
- 109++8DD4 00 00 00 15
- 110++8DD8 00 47 47 47  	DEFB 0,71,71,71,71,71,71,21
- 110++8DDC 47 47 47 15
- 111++8DE0              	; Riga 15
- 112++8DE0 15 00 47 47  	DEFB 21,0,71,71,71,71,71,65
- 112++8DE4 47 47 47 41
- 113++8DE8 15 41 41 41  	DEFB 21,65,65,65,65,65,65,65
- 113++8DEC 41 41 41 41
- 114++8DF0 41 41 41 41  	DEFB 65,65,65,65,65,65,65,21
- 114++8DF4 41 41 41 15
- 115++8DF8 41 47 47 47  	DEFB 65,71,71,71,71,71,71,21
- 115++8DFC 47 47 47 15
- 116++8E00
- 117++8E00              ; 512..543: Nome della stanza (32 caratteri ASCII)
- 118++8E00              Lost03_TheFloodedGalleryTile:
- 119++8E00 20 20 20 20  	DEFM "      The Flooded Gallery       "
- 119++8E04 20 20 54 68
- 119++8E08 65 20 46 6C
- 119++8E0C 6F 6F 64 65
- 119++8E10 64 20 47 61
- 119++8E14 6C 6C 65 72
- 119++8E18 79 20 20 20
- 119++8E1C 20 20 20 20
- 120++8E20
- 121++8E20              ; 544..615: Definizione delle 8 Tile (9 byte ciascuna: 1 attributo + 8 byte bitmap)
- 122++8E20              Lost03_TheFloodedGalleryBackground:
- 123++8E20 00 00 00 00  	DEFB 0, 0,0,0,0,0,0,0,0
- 123++8E24 00 00 00 00
- 123++8E28 00
- 124++8E29
- 125++8E29              Lost03_TheFloodedGalleryFloor:
- 126++8E29 47 FF 81 BD  	DEFB 71, 255,129,189,189,189,129,255,0
- 126++8E2D BD BD 81 FF
- 126++8E31 00
- 127++8E32
- 128++8E32              Lost03_TheFloodedGalleryCrumblingFloor:
- 129++8E32 43 FF 81 42  	DEFB 67, 255,129,66,36,24,16,0,0
- 129++8E36 24 18 10 00
- 129++8E3A 00
- 130++8E3B
- 131++8E3B              Lost03_TheFloodedGalleryWall:
- 132++8E3B 15 DB DB DB  	DEFB 21, 219,219,219,219,219,219,219,219
- 132++8E3F DB DB DB DB
- 132++8E43 DB
- 133++8E44
- 134++8E44              Lost03_TheFloodedGalleryConveyor:
- 135++8E44 45 F0 66 F0  	DEFB 69, 240,102,240,102,0,153,255,0
- 135++8E48 66 00 99 FF
- 135++8E4C 00
- 136++8E4D
- 137++8E4D              Lost03_TheFloodedGalleryNasty1:
- 138++8E4D 41 00 42 A5  	DEFB 65, 0,66,165,129,66,165,255,255
- 138++8E51 81 42 A5 FF
- 138++8E55 FF
- 139++8E56
- 140++8E56              Lost03_TheFloodedGalleryNasty2:
- 141++8E56 46 18 3C 7E  	DEFB 70, 24,60,126,126,60,24,24,0
- 141++8E5A 7E 3C 18 18
- 141++8E5E 00
- 142++8E5F
- 143++8E5F              Lost03_TheFloodedGalleryExtra:
- 144++8E5F 00 00 00 00  	DEFB 0, 0,0,0,0,0,0,0,0
- 144++8E63 00 00 00 00
- 144++8E67 00
- 145++8E68
- 146++8E68              ; 616..622: Posizione iniziale e aspetto di Willy (7 byte)
- 147++8E68              Lost03_TheFloodedGalleryWillyAppearanceAndPosition:
- 148++8E68 D0           	DEFB 208                              ; Y pixel * 2
- 149++8E69 00           	DEFB 0                                ; Animation frame (0)
- 150++8E6A 00           	DEFB 0                                ; Direction: 0 = Destra, 1 = Sinistra
- 151++8E6B 00           	DEFB 0                                ; Airborne status: 0 = a terra
- 152++8E6C A2 5D        	DEFW 23970                            ; AttrAddr
- 153++8E6E 00           	DEFB 0                                ; Jumping animation counter
- 154++8E6F
- 155++8E6F              ; 623..626: Configurazione Nastro Trasportatore (4 byte)
- 156++8E6F              Lost03_TheFloodedGalleryConveyorData:
- 157++8E6F 00           	DEFB 0                                ; Direzione: 0 = Sinistra, 1 = Destra
- 158++8E70 C8 70        	DEFW 28872                            ; Locazione VRAM Spectrum
- 159++8E72 0D           	DEFB 13                               ; Lunghezza blocchi
- 160++8E73
- 161++8E73              ; 627..628: Colore Bordo e Salto Apex (2 byte)
- 162++8E73              Lost03_TheFloodedGalleryBorderColor:
- 163++8E73 05           	DEFB 5                                ; Colore bordo MSX
- 164++8E74
- 165++8E74              Lost03_TheFloodedGalleryApexPause:
- 166++8E74 00           	DEFB 0                                ; Apex Pause standard
- 167++8E75
- 168++8E75              ; 629..654: Items Collezionabili (26 byte: fino a 5 item da 5 byte + terminatore $FF)
- 169++8E75              Lost03_TheFloodedGalleryLocationColorItems:
- 170++8E75 47           	DEFB 71								; Item 1 Attr (Row 1, Col 2)
- 171++8E76 22 5C        	DEFW 23586							; AttrAddr
- 172++8E78 60 FF        	DEFB 96, 255
- 173++8E7A 47           	DEFB 71								; Item 2 Attr (Row 1, Col 29)
- 174++8E7B 3D 5C        	DEFW 23613							; AttrAddr
- 175++8E7D 60 FF        	DEFB 96, 255
- 176++8E7F 45           	DEFB 69								; Item 3 Attr (Row 5, Col 16)
- 177++8E80 B0 5C        	DEFW 23728							; AttrAddr
- 178++8E82 60 FF        	DEFB 96, 255
- 179++8E84 43           	DEFB 67								; Item 4 Attr (Row 10, Col 12)
- 180++8E85 4C 5D        	DEFW 23884							; AttrAddr
- 181++8E87 60 FF        	DEFB 96, 255
- 182++8E89 46           	DEFB 70								; Item 5 Attr (Row 10, Col 19)
- 183++8E8A 53 5D        	DEFW 23891							; AttrAddr
- 184++8E8C 60 FF        	DEFB 96, 255
- 185++8E8E FF           	DEFB 255								; Terminatore lista item
- 186++8E8F
- 187++8E8F              ; 655..691: Portale di uscita (37 byte: 1B attr + 32B grafica + 2B attrAddr + 2B scrAddr)
- 188++8E8F              Lost03_TheFloodedGalleryPortal:
- 189++8E8F 47           	DEFB 71                               ; Attributo colore
- 190++8E90 FF FF 92 49  	DEFB 255,255,146,73,182,219,255,255
- 190++8E94 B6 DB FF FF
- 191++8E98 92 49 B6 DB  	DEFB 146,73,182,219,255,255,146,73
- 191++8E9C FF FF 92 49
- 192++8EA0 B6 DB FF FF  	DEFB 182,219,255,255,146,73,182,219
- 192++8EA4 92 49 B6 DB
- 193++8EA8 FF FF 92 49  	DEFB 255,255,146,73,182,219,255,255
- 193++8EAC B6 DB FF FF
- 194++8EB0 BC 5D        	DEFW 23996                            ; AttrAddr
- 195++8EB2 1C 6D        	DEFW 27932                            ; ScrAddr
- 196++8EB4
- 197++8EB4              ; 692..699: Bitmap 8x8 grafica dell'Item
- 198++8EB4              Lost03_TheFloodedGalleryItemGraphic:
- 199++8EB4 18 3C 5A 7E  	DEFB 24, 60, 90, 126, 126, 60, 60, 126
- 199++8EB8 7E 3C 3C 7E
- 200++8EBC
- 201++8EBC              ; 700..701: Riserva Aria e Game Clock (2 byte)
- 202++8EBC              Lost03_TheFloodedGalleryInitialAir:
- 203++8EBC 3C           	DEFB 60                               ; Riserva aria
- 204++8EBD
- 205++8EBD              Lost03_TheFloodedGalleryGameClock:
- 206++8EBD FC           	DEFB 252                              ; Clock divisore standard
- 207++8EBE
- 208++8EBE              ; 702..730: Guardiani Orizzontali (29 byte: 4 slot da 7 byte + terminatore $FF)
- 209++8EBE              Lost03_TheFloodedGalleryHorizontalGuardians:
- 210++8EBE 45           	DEFB 69							; Guardiano 1: Attr
- 211++8EBF EB 5C        	DEFW 23787							; Start AttrAddr: Row 7, Col 11
- 212++8EC1 60           	DEFB 96								; Anim mask
- 213++8EC2 00           	DEFB 0								; Frame iniziale
- 214++8EC3 09           	DEFB 9								; Min Col limit
- 215++8EC4 16           	DEFB 22								; Max Col limit
- 216++8EC5 FF 00 00 00  	DEFB 255, 0, 0, 0, 0, 0, 0			; Guardiano 2 (inutilizzato)
- 216++8EC9 00 00 00
- 217++8ECC 00 00 00 00  	DEFB 0, 0, 0, 0, 0, 0, 0				; Guardiano 3 (inutilizzato)
- 217++8ED0 00 00 00
- 218++8ED3 00 00 00 00  	DEFB 0, 0, 0, 0, 0, 0, 0				; Guardiano 4 (inutilizzato)
- 218++8ED7 00 00 00
- 219++8EDA FF           	DEFB 255								; Terminatore lista guardiani orizzontali
- 220++8EDB
- 221++8EDB              ; 731..735: Parametri Speciali di Volo e Guardiani Verticali (5 byte)
- 222++8EDB              Lost03_TheFloodedGalleryAirSpeed:
- 223++8EDB 00           	DEFB 0                                ; Air speed preset standard
- 224++8EDC
- 225++8EDC              Lost03_TheFloodedGalleryUnused2:
- 226++8EDC 00           	DEFB 0                                ; Riserva
- 227++8EDD
- 228++8EDD              Lost03_TheFloodedGalleryVGuardians:
- 229++8EDD FF           	DEFB 255                              ; Terminatore: nessun guardiano verticale
- 230++8EDE
- 231++8EDE              Lost03_TheFloodedGalleryUnused3:
- 232++8EDE 00 00        	DEFB 0, 0                             ; Riserva (2 byte)
- 233++8EE0
- 234++8EE0              ; 736..767: Grafica Extra (32 byte)
- 235++8EE0              Lost03_TheFloodedGalleryGraphicElement:
- 236++8EE0 18 3C 7E FF  	DEFB 24,60,126,255,255,126,60,24
- 236++8EE4 FF 7E 3C 18
- 237++8EE8 18 3C 7E FF  	DEFB 24,60,126,255,255,126,60,24
- 237++8EEC FF 7E 3C 18
- 238++8EF0 00 18 3C 7E  	DEFB 0,24,60,126,126,60,24,0
- 238++8EF4 7E 3C 18 00
- 239++8EF8 00 00 18 3C  	DEFB 0,0,24,60,60,24,0,0
- 239++8EFC 3C 18 00 00
- 240++8F00
- 241++8F00              ; 768..1023: Sprite del Guardiano (256 byte: 8 frame da 16x16 pixel)
- 242++8F00              Lost03_TheFloodedGalleryGraphicGuardian:
- 243++8F00 03 C0 07 E0  	DEFB 3,192,7,224,15,240,28,56
- 243++8F04 0F F0 1C 38
- 244++8F08 1C 38 0F F0  	DEFB 28,56,15,240,7,224,11,208
- 244++8F0C 07 E0 0B D0
- 245++8F10 1F F8 3F FC  	DEFB 31,248,63,252,63,252,31,248
- 245++8F14 3F FC 1F F8
- 246++8F18 0E 70 1C 38  	DEFB 14,112,28,56,56,28,112,14
- 246++8F1C 38 1C 70 0E
- 247++8F20 03 C0 07 E0  	DEFB 3,192,7,224,15,240,28,56
- 247++8F24 0F F0 1C 38
- 248++8F28 1C 38 0F F0  	DEFB 28,56,15,240,7,224,11,208
- 248++8F2C 07 E0 0B D0
- 249++8F30 1F F8 3F FC  	DEFB 31,248,63,252,63,252,31,248
- 249++8F34 3F FC 1F F8
- 250++8F38 0E 70 1C 38  	DEFB 14,112,28,56,28,56,28,56
- 250++8F3C 1C 38 1C 38
- 251++8F40 03 C0 07 E0  	DEFB 3,192,7,224,15,240,28,56
- 251++8F44 0F F0 1C 38
- 252++8F48 1C 38 0F F0  	DEFB 28,56,15,240,7,224,11,208
- 252++8F4C 07 E0 0B D0
- 253++8F50 1F F8 3F FC  	DEFB 31,248,63,252,63,252,31,248
- 253++8F54 3F FC 1F F8
- 254++8F58 0E 70 1C 38  	DEFB 14,112,28,56,14,112,7,224
- 254++8F5C 0E 70 07 E0
- 255++8F60 03 C0 07 E0  	DEFB 3,192,7,224,15,240,28,56
- 255++8F64 0F F0 1C 38
- 256++8F68 1C 38 0F F0  	DEFB 28,56,15,240,7,224,11,208
- 256++8F6C 07 E0 0B D0
- 257++8F70 1F F8 3F FC  	DEFB 31,248,63,252,63,252,31,248
- 257++8F74 3F FC 1F F8
- 258++8F78 0E 70 1C 38  	DEFB 14,112,28,56,28,56,28,56
- 258++8F7C 1C 38 1C 38
- 259++8F80 03 C0 07 E0  	DEFB 3,192,7,224,15,240,28,56
- 259++8F84 0F F0 1C 38
- 260++8F88 1C 38 0F F0  	DEFB 28,56,15,240,7,224,11,208
- 260++8F8C 07 E0 0B D0
- 261++8F90 1F F8 3F FC  	DEFB 31,248,63,252,63,252,31,248
- 261++8F94 3F FC 1F F8
- 262++8F98 0E 70 1C 38  	DEFB 14,112,28,56,56,28,112,14
- 262++8F9C 38 1C 70 0E
- 263++8FA0 03 C0 07 E0  	DEFB 3,192,7,224,15,240,28,56
- 263++8FA4 0F F0 1C 38
- 264++8FA8 1C 38 0F F0  	DEFB 28,56,15,240,7,224,11,208
- 264++8FAC 07 E0 0B D0
- 265++8FB0 1F F8 3F FC  	DEFB 31,248,63,252,63,252,31,248
- 265++8FB4 3F FC 1F F8
- 266++8FB8 0E 70 1C 38  	DEFB 14,112,28,56,28,56,28,56
- 266++8FBC 1C 38 1C 38
- 267++8FC0 03 C0 07 E0  	DEFB 3,192,7,224,15,240,28,56
- 267++8FC4 0F F0 1C 38
- 268++8FC8 1C 38 0F F0  	DEFB 28,56,15,240,7,224,11,208
- 268++8FCC 07 E0 0B D0
- 269++8FD0 1F F8 3F FC  	DEFB 31,248,63,252,63,252,31,248
- 269++8FD4 3F FC 1F F8
- 270++8FD8 0E 70 1C 38  	DEFB 14,112,28,56,14,112,7,224
- 270++8FDC 0E 70 07 E0
- 271++8FE0 03 C0 07 E0  	DEFB 3,192,7,224,15,240,28,56
- 271++8FE4 0F F0 1C 38
- 272++8FE8 1C 38 0F F0  	DEFB 28,56,15,240,7,224,11,208
- 272++8FEC 07 E0 0B D0
- 273++8FF0 1F F8 3F FC  	DEFB 31,248,63,252,63,252,31,248
- 273++8FF4 3F FC 1F F8
- 274++8FF8 0E 70 1C 38  	DEFB 14,112,28,56,28,56,28,56
- 274++8FFC 1C 38 1C 38
- 275++9000
+  36++8C00 16 00 00 00  	DEFB 22, 0, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 22, 22, 22, 22, 22, 0, 0, 5, 0, 0, 0, 22	; Riga 0
+  36++8C04 00 00 16 00
+  36++8C08 00 00 00 00
+  36++8C0C 00 00 00 00
+  36++8C10 00 05 00 00
+  36++8C14 16 16 16 16
+  36++8C18 16 00 00 05
+  36++8C1C 00 00 00 16
+  37++8C20 16 00 00 00  	DEFB 22, 0, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 1
+  37++8C24 00 00 16 00
+  37++8C28 00 00 00 00
+  37++8C2C 00 00 00 00
+  37++8C30 00 00 00 00
+  37++8C34 00 00 00 00
+  37++8C38 00 00 00 00
+  37++8C3C 00 00 00 16
+  38++8C40 16 02 16 16  	DEFB 22, 2, 22, 22, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 2
+  38++8C44 00 00 16 00
+  38++8C48 00 00 00 00
+  38++8C4C 00 00 00 00
+  38++8C50 00 00 00 00
+  38++8C54 00 00 00 00
+  38++8C58 00 00 00 00
+  38++8C5C 00 00 00 16
+  39++8C60 16 00 00 00  	DEFB 22, 0, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 3
+  39++8C64 00 00 16 00
+  39++8C68 00 00 00 00
+  39++8C6C 00 00 00 00
+  39++8C70 00 00 00 00
+  39++8C74 00 00 00 00
+  39++8C78 00 00 00 00
+  39++8C7C 00 00 00 16
+  40++8C80 16 02 00 00  	DEFB 22, 2, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 68, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 4
+  40++8C84 00 00 16 00
+  40++8C88 00 00 00 00
+  40++8C8C 44 00 00 00
+  40++8C90 00 00 00 00
+  40++8C94 00 00 00 00
+  40++8C98 00 00 00 00
+  40++8C9C 00 00 00 16
+  41++8CA0 16 00 00 16  	DEFB 22, 0, 0, 22, 22, 22, 22, 2, 2, 2, 2, 2, 66, 66, 66, 66, 66, 66, 66, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 66, 66, 22	; Riga 5
+  41++8CA4 16 16 16 02
+  41++8CA8 02 02 02 02
+  41++8CAC 42 42 42 42
+  41++8CB0 42 42 42 04
+  41++8CB4 04 04 04 04
+  41++8CB8 04 04 04 04
+  41++8CBC 04 42 42 16
+  42++8CC0 16 02 02 16  	DEFB 22, 2, 2, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 6
+  42++8CC4 00 00 00 00
+  42++8CC8 00 00 00 00
+  42++8CCC 00 00 00 00
+  42++8CD0 00 00 00 00
+  42++8CD4 00 00 00 00
+  42++8CD8 00 00 00 00
+  42++8CDC 00 00 00 16
+  43++8CE0 16 00 00 16  	DEFB 22, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 22	; Riga 7
+  43++8CE4 00 00 00 00
+  43++8CE8 00 00 00 00
+  43++8CEC 00 00 00 00
+  43++8CF0 00 00 00 00
+  43++8CF4 00 02 02 02
+  43++8CF8 02 02 00 00
+  43++8CFC 00 00 00 16
+  44++8D00 16 02 02 16  	DEFB 22, 2, 2, 22, 22, 22, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 0, 0, 0, 22	; Riga 8
+  44++8D04 16 16 42 42
+  44++8D08 42 42 42 42
+  44++8D0C 42 42 42 42
+  44++8D10 42 42 42 42
+  44++8D14 42 42 42 42
+  44++8D18 42 42 42 42
+  44++8D1C 00 00 00 16
+  45++8D20 16 00 00 00  	DEFB 22, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 9
+  45++8D24 00 16 00 00
+  45++8D28 00 00 00 00
+  45++8D2C 00 05 00 00
+  45++8D30 00 00 00 00
+  45++8D34 00 00 05 00
+  45++8D38 00 00 00 00
+  45++8D3C 00 00 00 16
+  46++8D40 16 02 02 00  	DEFB 22, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 22	; Riga 10
+  46++8D44 00 00 00 00
+  46++8D48 00 00 00 00
+  46++8D4C 00 00 00 00
+  46++8D50 00 00 00 00
+  46++8D54 00 00 00 00
+  46++8D58 00 00 00 00
+  46++8D5C 00 00 16 16
+  47++8D60 16 00 00 00  	DEFB 22, 0, 0, 0, 0, 0, 0, 68, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 22, 22	; Riga 11
+  47++8D64 00 00 00 44
+  47++8D68 00 00 00 00
+  47++8D6C 00 00 00 00
+  47++8D70 00 00 00 00
+  47++8D74 00 00 00 00
+  47++8D78 00 00 00 00
+  47++8D7C 00 16 16 16
+  48++8D80 16 02 02 02  	DEFB 22, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 22, 22, 22	; Riga 12
+  48++8D84 02 02 02 02
+  48++8D88 02 02 00 00
+  48++8D8C 00 00 00 00
+  48++8D90 00 00 00 00
+  48++8D94 00 00 00 00
+  48++8D98 00 00 00 00
+  48++8D9C 16 16 16 16
+  49++8DA0 16 00 00 00  	DEFB 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 2, 2, 66, 66, 0, 22, 22	; Riga 13
+  49++8DA4 00 00 00 00
+  49++8DA8 00 00 00 00
+  49++8DAC 00 16 42 42
+  49++8DB0 42 42 42 42
+  49++8DB4 42 42 42 42
+  49++8DB8 42 02 02 42
+  49++8DBC 42 00 16 16
+  50++8DC0 16 00 00 00  	DEFB 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 22	; Riga 14
+  50++8DC4 00 00 00 00
+  50++8DC8 00 00 00 00
+  50++8DCC 16 16 00 00
+  50++8DD0 00 00 00 00
+  50++8DD4 00 00 00 00
+  50++8DD8 00 00 00 00
+  50++8DDC 00 00 16 16
+  51++8DE0 16 16 16 16  	DEFB 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22	; Riga 15
+  51++8DE4 16 16 16 16
+  51++8DE8 16 16 16 16
+  51++8DEC 16 16 16 16
+  51++8DF0 16 16 16 16
+  51++8DF4 16 16 16 16
+  51++8DF8 16 16 16 16
+  51++8DFC 16 16 16 16
+  52++8E00
+  53++8E00
+  54++8E00
+  55++8E00              ; 512..543: Nome della stanza (32 caratteri ASCII)
+  56++8E00              Lost03_TheFloodedGalleryTile:
+  57++8E00 20 20 20 20  	DEFM "      The Flooded Gallery       "
+  57++8E04 20 20 54 68
+  57++8E08 65 20 46 6C
+  57++8E0C 6F 6F 64 65
+  57++8E10 64 20 47 61
+  57++8E14 6C 6C 65 72
+  57++8E18 79 20 20 20
+  57++8E1C 20 20 20 20
+  58++8E20
+  59++8E20              ; 544..615: Definizione delle 8 Tile (9 byte ciascuna: 1 attributo + 8 byte bitmap)
+  60++8E20              Lost03_TheFloodedGalleryBackground:
+  61++8E20 00 00 00 00  	DEFB 0, 0,0,0,0,0,0,0,0
+  61++8E24 00 00 00 00
+  61++8E28 00
+  62++8E29
+  63++8E29              Lost03_TheFloodedGalleryFloor:
+  64++8E29 42 FF FF DB  	DEFB 66,255,255,219,110,197,64,0,0	;DEFB 71, 255,129,189,189,189,129,255,0
+  64++8E2D 6E C5 40 00
+  64++8E31 00
+  65++8E32
+  66++8E32              Lost03_TheFloodedGalleryCrumblingFloor:
+  67++8E32 02 FF DB A5  	DEFB 2,255,219,165,36,82,32,8,0		;DEFB 67, 255,129,66,36,24,16,0,0
+  67++8E36 24 52 20 08
+  67++8E3A 00
+  68++8E3B
+  69++8E3B              Lost03_TheFloodedGalleryWall:
+  70++8E3B 16 22 FF 88  	DEFB 22,34,255,136,255,34,255,136,255	;DEFB 21, 219,219,219,219,219,219,219,219
+  70++8E3F FF 22 FF 88
+  70++8E43 FF
+  71++8E44
+  72++8E44              Lost03_TheFloodedGalleryConveyor:
+  73++8E44 04 F0 66 F0  	DEFB 4,240,102,240,102,0,153,255,0		;DEFB 69, 240,102,240,102,0,153,255,0
+  73++8E48 66 00 99 FF
+  73++8E4C 00
+  74++8E4D
+  75++8E4D              Lost03_TheFloodedGalleryNasty1:
+  76++8E4D 44 44 28 94  	DEFB 68,68,40,148,81,53,214,88,16	;DEFB 65, 0,66,165,129,66,165,255,255
+  76++8E51 51 35 D6 58
+  76++8E55 10
+  77++8E56
+  78++8E56              Lost03_TheFloodedGalleryNasty2:
+  79++8E56 05 FF FE 7E  	DEFB 5,255,254,126,124,76,76,8,8	;DEFB 70, 24,60,126,126,60,24,24,0
+  79++8E5A 7C 4C 4C 08
+  79++8E5E 08
+  80++8E5F
+  81++8E5F              Lost03_TheFloodedGalleryExtra:
+  82++8E5F 00 00 00 00  	DEFB 0, 0,0,0,0,0,0,0,0
+  82++8E63 00 00 00 00
+  82++8E67 00
+  83++8E68
+  84++8E68              ; 616..622: Posizione iniziale e aspetto di Willy (7 byte)
+  85++8E68              Lost03_TheFloodedGalleryWillyAppearanceAndPosition:
+  86++8E68 D0           	DEFB 208                              ; Y pixel * 2
+  87++8E69 00           	DEFB 0                                ; Animation frame (0)
+  88++8E6A 00           	DEFB 0                                ; Direction: 0 = Destra, 1 = Sinistra
+  89++8E6B 00           	DEFB 0                                ; Airborne status: 0 = a terra
+  90++8E6C A2 5D        	DEFW 23970                            ; AttrAddr
+  91++8E6E 00           	DEFB 0                                ; Jumping animation counter
+  92++8E6F
+  93++8E6F              ; 623..626: Configurazione Nastro Trasportatore (4 byte)
+  94++8E6F              Lost03_TheFloodedGalleryConveyorData:
+  95++8E6F 00           	DEFB 0                                ; Direzione: 0 = Sinistra, 1 = Destra
+  96++8E70 B3 70        	DEFW 28851                            ; Locazione VRAM Spectrum
+  97++8E72 0A           	DEFB 10                               ; Lunghezza blocchi
+  98++8E73
+  99++8E73              ; 627..628: Colore Bordo e Salto Apex (2 byte)
+ 100++8E73              Lost03_TheFloodedGalleryBorderColor:
+ 101++8E73 05           	DEFB 5                                ; Colore bordo MSX
+ 102++8E74
+ 103++8E74              Lost03_TheFloodedGalleryApexPause:
+ 104++8E74 00           	DEFB 0                                ; Apex Pause standard
+ 105++8E75
+ 106++8E75              ; 629..654: Items Collezionabili (26 byte: fino a 5 item da 5 byte + terminatore $FF)
+ 107++8E75              Lost03_TheFloodedGalleryLocationColorItems:
+ 108++8E75 47           	DEFB 71								; Item 1 Attr (Row 1, Col 2)
+ 109++8E76 23 5C        	DEFW 23587							; AttrAddr
+ 110++8E78 60 FF        	DEFB 96, 255
+ 111++8E7A 47           	DEFB 71								; Item 2 Attr (Row 1, Col 29)
+ 112++8E7B 1C 5C        	DEFW 23580							; AttrAddr
+ 113++8E7D 60 FF        	DEFB 96, 255
+ 114++8E7F 45           	DEFB 69								; Item 3 Attr (Row 5, Col 16)
+ 115++8E80 10 5C        	DEFW 23568							; AttrAddr
+ 116++8E82 60 FF        	DEFB 96, 255
+ 117++8E84 43           	DEFB 67								; Item 4 Attr (Row 10, Col 12)
+ 118++8E85 2C 5D        	DEFW 23852 ;23884							; AttrAddr
+ 119++8E87 60 FF        	DEFB 96, 255
+ 120++8E89 46           	DEFB 70								; Item 5 Attr (Row 10, Col 19)
+ 121++8E8A 35 5D        	DEFW 23861 ;23891							; AttrAddr
+ 122++8E8C 60 FF        	DEFB 96, 255
+ 123++8E8E FF           	DEFB 255								; Terminatore lista item
+ 124++8E8F
+ 125++8E8F              ; 655..691: Portale di uscita (37 byte: 1B attr + 32B grafica + 2B attrAddr + 2B scrAddr)
+ 126++8E8F              Lost03_TheFloodedGalleryPortal:
+ 127++8E8F 47           	DEFB 71                               ; Attributo colore
+ 128++8E90 FF FF 92 49  	DEFB 255,255,146,73,182,219,255,255
+ 128++8E94 B6 DB FF FF
+ 129++8E98 92 49 B6 DB  	DEFB 146,73,182,219,255,255,146,73
+ 129++8E9C FF FF 92 49
+ 130++8EA0 B6 DB FF FF  	DEFB 182,219,255,255,146,73,182,219
+ 130++8EA4 92 49 B6 DB
+ 131++8EA8 FF FF 92 49  	DEFB 255,255,146,73,182,219,255,255
+ 131++8EAC B6 DB FF FF
+ 132++8EB0 BC 5D        	DEFW 23996                            ; AttrAddr
+ 133++8EB2 1C 6D        	DEFW 27932                            ; ScrAddr
+ 134++8EB4
+ 135++8EB4              ; 692..699: Bitmap 8x8 grafica dell'Item
+ 136++8EB4              Lost03_TheFloodedGalleryItemGraphic:
+ 137++8EB4 18 3C 5A 7E  	DEFB 24, 60, 90, 126, 126, 60, 60, 126
+ 137++8EB8 7E 3C 3C 7E
+ 138++8EBC
+ 139++8EBC              ; 700..701: Riserva Aria e Game Clock (2 byte)
+ 140++8EBC              Lost03_TheFloodedGalleryInitialAir:
+ 141++8EBC 3C           	DEFB 60                               ; Riserva aria
+ 142++8EBD
+ 143++8EBD              Lost03_TheFloodedGalleryGameClock:
+ 144++8EBD FC           	DEFB 252                              ; Clock divisore standard
+ 145++8EBE
+ 146++8EBE              ; 702..730: Guardiani Orizzontali (29 byte: 4 slot da 7 byte + terminatore $FF)
+ 147++8EBE              Lost03_TheFloodedGalleryHorizontalGuardians:
+ 148++8EBE 45           	DEFB 69							; Guardiano 1: Attr
+ 149++8EBF EB 5C        	DEFW 23787							; Start AttrAddr: Row 7, Col 11
+ 150++8EC1 60           	DEFB 96								; Anim mask
+ 151++8EC2 00           	DEFB 0								; Frame iniziale
+ 152++8EC3 09           	DEFB 9								; Min Col limit
+ 153++8EC4 16           	DEFB 22								; Max Col limit
+ 154++8EC5 FF 00 00 00  	DEFB 255, 0, 0, 0, 0, 0, 0			; Guardiano 2 (inutilizzato)
+ 154++8EC9 00 00 00
+ 155++8ECC 00 00 00 00  	DEFB 0, 0, 0, 0, 0, 0, 0				; Guardiano 3 (inutilizzato)
+ 155++8ED0 00 00 00
+ 156++8ED3 00 00 00 00  	DEFB 0, 0, 0, 0, 0, 0, 0				; Guardiano 4 (inutilizzato)
+ 156++8ED7 00 00 00
+ 157++8EDA FF           	DEFB 255								; Terminatore lista guardiani orizzontali
+ 158++8EDB
+ 159++8EDB              ; 731..735: Parametri Speciali di Volo e Guardiani Verticali (5 byte)
+ 160++8EDB              Lost03_TheFloodedGalleryAirSpeed:
+ 161++8EDB 00           	DEFB 0                                ; Air speed preset standard
+ 162++8EDC
+ 163++8EDC              Lost03_TheFloodedGalleryUnused2:
+ 164++8EDC 00           	DEFB 0                                ; Riserva
+ 165++8EDD
+ 166++8EDD              Lost03_TheFloodedGalleryVGuardians:
+ 167++8EDD FF           	DEFB 255                              ; Terminatore: nessun guardiano verticale
+ 168++8EDE
+ 169++8EDE              Lost03_TheFloodedGalleryUnused3:
+ 170++8EDE 00 00        	DEFB 0, 0                             ; Riserva (2 byte)
+ 171++8EE0
+ 172++8EE0              ; 736..767: Grafica Extra (32 byte)
+ 173++8EE0              Lost03_TheFloodedGalleryGraphicElement:
+ 174++8EE0 18 3C 7E FF  	DEFB 24,60,126,255,255,126,60,24
+ 174++8EE4 FF 7E 3C 18
+ 175++8EE8 18 3C 7E FF  	DEFB 24,60,126,255,255,126,60,24
+ 175++8EEC FF 7E 3C 18
+ 176++8EF0 00 18 3C 7E  	DEFB 0,24,60,126,126,60,24,0
+ 176++8EF4 7E 3C 18 00
+ 177++8EF8 00 00 18 3C  	DEFB 0,0,24,60,60,24,0,0
+ 177++8EFC 3C 18 00 00
+ 178++8F00
+ 179++8F00              ; 768..1023: Sprite del Guardiano (256 byte: 8 frame da 16x16 pixel)
+ 180++8F00              Lost03_TheFloodedGalleryGraphicGuardian:
+ 181++8F00 03 C0 07 E0  	DEFB 3,192,7,224,15,240,28,56
+ 181++8F04 0F F0 1C 38
+ 182++8F08 1C 38 0F F0  	DEFB 28,56,15,240,7,224,11,208
+ 182++8F0C 07 E0 0B D0
+ 183++8F10 1F F8 3F FC  	DEFB 31,248,63,252,63,252,31,248
+ 183++8F14 3F FC 1F F8
+ 184++8F18 0E 70 1C 38  	DEFB 14,112,28,56,56,28,112,14
+ 184++8F1C 38 1C 70 0E
+ 185++8F20 03 C0 07 E0  	DEFB 3,192,7,224,15,240,28,56
+ 185++8F24 0F F0 1C 38
+ 186++8F28 1C 38 0F F0  	DEFB 28,56,15,240,7,224,11,208
+ 186++8F2C 07 E0 0B D0
+ 187++8F30 1F F8 3F FC  	DEFB 31,248,63,252,63,252,31,248
+ 187++8F34 3F FC 1F F8
+ 188++8F38 0E 70 1C 38  	DEFB 14,112,28,56,28,56,28,56
+ 188++8F3C 1C 38 1C 38
+ 189++8F40 03 C0 07 E0  	DEFB 3,192,7,224,15,240,28,56
+ 189++8F44 0F F0 1C 38
+ 190++8F48 1C 38 0F F0  	DEFB 28,56,15,240,7,224,11,208
+ 190++8F4C 07 E0 0B D0
+ 191++8F50 1F F8 3F FC  	DEFB 31,248,63,252,63,252,31,248
+ 191++8F54 3F FC 1F F8
+ 192++8F58 0E 70 1C 38  	DEFB 14,112,28,56,14,112,7,224
+ 192++8F5C 0E 70 07 E0
+ 193++8F60 03 C0 07 E0  	DEFB 3,192,7,224,15,240,28,56
+ 193++8F64 0F F0 1C 38
+ 194++8F68 1C 38 0F F0  	DEFB 28,56,15,240,7,224,11,208
+ 194++8F6C 07 E0 0B D0
+ 195++8F70 1F F8 3F FC  	DEFB 31,248,63,252,63,252,31,248
+ 195++8F74 3F FC 1F F8
+ 196++8F78 0E 70 1C 38  	DEFB 14,112,28,56,28,56,28,56
+ 196++8F7C 1C 38 1C 38
+ 197++8F80 03 C0 07 E0  	DEFB 3,192,7,224,15,240,28,56
+ 197++8F84 0F F0 1C 38
+ 198++8F88 1C 38 0F F0  	DEFB 28,56,15,240,7,224,11,208
+ 198++8F8C 07 E0 0B D0
+ 199++8F90 1F F8 3F FC  	DEFB 31,248,63,252,63,252,31,248
+ 199++8F94 3F FC 1F F8
+ 200++8F98 0E 70 1C 38  	DEFB 14,112,28,56,56,28,112,14
+ 200++8F9C 38 1C 70 0E
+ 201++8FA0 03 C0 07 E0  	DEFB 3,192,7,224,15,240,28,56
+ 201++8FA4 0F F0 1C 38
+ 202++8FA8 1C 38 0F F0  	DEFB 28,56,15,240,7,224,11,208
+ 202++8FAC 07 E0 0B D0
+ 203++8FB0 1F F8 3F FC  	DEFB 31,248,63,252,63,252,31,248
+ 203++8FB4 3F FC 1F F8
+ 204++8FB8 0E 70 1C 38  	DEFB 14,112,28,56,28,56,28,56
+ 204++8FBC 1C 38 1C 38
+ 205++8FC0 03 C0 07 E0  	DEFB 3,192,7,224,15,240,28,56
+ 205++8FC4 0F F0 1C 38
+ 206++8FC8 1C 38 0F F0  	DEFB 28,56,15,240,7,224,11,208
+ 206++8FCC 07 E0 0B D0
+ 207++8FD0 1F F8 3F FC  	DEFB 31,248,63,252,63,252,31,248
+ 207++8FD4 3F FC 1F F8
+ 208++8FD8 0E 70 1C 38  	DEFB 14,112,28,56,14,112,7,224
+ 208++8FDC 0E 70 07 E0
+ 209++8FE0 03 C0 07 E0  	DEFB 3,192,7,224,15,240,28,56
+ 209++8FE4 0F F0 1C 38
+ 210++8FE8 1C 38 0F F0  	DEFB 28,56,15,240,7,224,11,208
+ 210++8FEC 07 E0 0B D0
+ 211++8FF0 1F F8 3F FC  	DEFB 31,248,63,252,63,252,31,248
+ 211++8FF4 3F FC 1F F8
+ 212++8FF8 0E 70 1C 38  	DEFB 14,112,28,56,28,56,28,56
+ 212++8FFC 1C 38 1C 38
+ 213++9000
 # file closed: rooms_lost/Lost03_TheFloodedGallery.asm
-  11+ 9000                  include "../rooms_lost/Lost04_AncientDwarvenForge.asm" ; ID 04 ($9000)
+  11+ 9000                  include "../rooms_lost/Lost04_AncientDwarvenForge.asm"      ; ID 04 ($9000)
 # file opened: rooms_lost/Lost04_AncientDwarvenForge.asm
    1++9000              ;===========================================================================
    2++9000              ; Lost04_AncientDwarvenForge.asm
@@ -20503,7 +20489,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  274++93FC 1C 38 1C 38
  275++9400
 # file closed: rooms_lost/Lost04_AncientDwarvenForge.asm
-  12+ 9400                  include "../rooms_lost/Lost05_TheFungusLabyrinth.asm" ; ID 05 ($9400)
+  12+ 9400                  include "../rooms_lost/Lost05_TheFungusLabyrinth.asm"       ; ID 05 ($9400)
 # file opened: rooms_lost/Lost05_TheFungusLabyrinth.asm
    1++9400              ;===========================================================================
    2++9400              ; Lost05_TheFungusLabyrinth.asm
@@ -20912,7 +20898,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  274++97FC 22 22 01 10
  275++9800
 # file closed: rooms_lost/Lost05_TheFungusLabyrinth.asm
-  13+ 9800                  include "../rooms_lost/Lost06_CrumblingAqueduct.asm" ; ID 06 ($9800)
+  13+ 9800                  include "../rooms_lost/Lost06_CrumblingAqueduct.asm"        ; ID 06 ($9800)
 # file opened: rooms_lost/Lost06_CrumblingAqueduct.asm
    1++9800              ;===========================================================================
    2++9800              ; Lost06_CrumblingAqueduct.asm
@@ -21321,7 +21307,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  274++9BFC 18 18 10 08
  275++9C00
 # file closed: rooms_lost/Lost06_CrumblingAqueduct.asm
-  14+ 9C00                  include "../rooms_lost/Lost07_TheClockworkCore.asm" ; ID 07 ($9C00)
+  14+ 9C00                  include "../rooms_lost/Lost07_TheClockworkCore.asm"         ; ID 07 ($9C00)
 # file opened: rooms_lost/Lost07_TheClockworkCore.asm
    1++9C00              ;===========================================================================
    2++9C00              ; Lost07_TheClockworkCore.asm
@@ -21730,7 +21716,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  274++9FFC 18 18 18 18
  275++A000
 # file closed: rooms_lost/Lost07_TheClockworkCore.asm
-  15+ A000                  include "../rooms_lost/Lost08_EchoingCatacombs.asm" ; ID 08 ($A000)
+  15+ A000                  include "../rooms_lost/Lost08_EchoingCatacombs.asm"         ; ID 08 ($A000)
 # file opened: rooms_lost/Lost08_EchoingCatacombs.asm
    1++A000              ;===========================================================================
    2++A000              ; Lost08_EchoingCatacombs.asm
@@ -22139,7 +22125,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  274++A3FC 1C 38 1C 38
  275++A400
 # file closed: rooms_lost/Lost08_EchoingCatacombs.asm
-  16+ A400                  include "../rooms_lost/Lost09_TheLostLaboratory.asm" ; ID 09 ($A400)
+  16+ A400                  include "../rooms_lost/Lost09_TheLostLaboratory.asm"        ; ID 09 ($A400)
 # file opened: rooms_lost/Lost09_TheLostLaboratory.asm
    1++A400              ;===========================================================================
    2++A400              ; Lost09_TheLostLaboratory.asm
@@ -22548,7 +22534,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  274++A7FC 18 18 18 18
  275++A800
 # file closed: rooms_lost/Lost09_TheLostLaboratory.asm
-  17+ A800                  include "../rooms_lost/Lost10_ToxicSteamVents.asm" ; ID 10 ($A800)
+  17+ A800                  include "../rooms_lost/Lost10_ToxicSteamVents.asm"          ; ID 10 ($A800)
 # file opened: rooms_lost/Lost10_ToxicSteamVents.asm
    1++A800              ;===========================================================================
    2++A800              ; Lost10_ToxicSteamVents.asm
@@ -22957,7 +22943,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  274++ABFC 18 18 10 08
  275++AC00
 # file closed: rooms_lost/Lost10_ToxicSteamVents.asm
-  18+ AC00                  include "../rooms_lost/Lost11_TheSubterraneanVault.asm" ; ID 11 ($AC00)
+  18+ AC00                  include "../rooms_lost/Lost11_TheSubterraneanVault.asm"     ; ID 11 ($AC00)
 # file opened: rooms_lost/Lost11_TheSubterraneanVault.asm
    1++AC00              ;===========================================================================
    2++AC00              ; Lost11_TheSubterraneanVault.asm
@@ -23366,7 +23352,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  274++AFFC 42 42 42 42
  275++B000
 # file closed: rooms_lost/Lost11_TheSubterraneanVault.asm
-  19+ B000                  include "../rooms_lost/Lost12_ChasmOfDespair.asm" ; ID 12 ($B000)
+  19+ B000                  include "../rooms_lost/Lost12_ChasmOfDespair.asm"           ; ID 12 ($B000)
 # file opened: rooms_lost/Lost12_ChasmOfDespair.asm
    1++B000              ;===========================================================================
    2++B000              ; Lost12_ChasmOfDespair.asm
@@ -23775,7 +23761,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  274++B3FC 18 18 10 08
  275++B400
 # file closed: rooms_lost/Lost12_ChasmOfDespair.asm
-  20+ B400                  include "../rooms_lost/Lost13_TheEmeraldCavern.asm" ; ID 13 ($B400)
+  20+ B400                  include "../rooms_lost/Lost13_TheEmeraldCavern.asm"         ; ID 13 ($B400)
 # file opened: rooms_lost/Lost13_TheEmeraldCavern.asm
    1++B400              ;===========================================================================
    2++B400              ; Lost13_TheEmeraldCavern.asm
@@ -24184,7 +24170,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  274++B7FC 22 22 01 10
  275++B800
 # file closed: rooms_lost/Lost13_TheEmeraldCavern.asm
-  21+ B800                  include "../rooms_lost/Lost14_ForgottenTrainStation.asm" ; ID 14 ($B800)
+  21+ B800                  include "../rooms_lost/Lost14_ForgottenTrainStation.asm"    ; ID 14 ($B800)
 # file opened: rooms_lost/Lost14_ForgottenTrainStation.asm
    1++B800              ;===========================================================================
    2++B800              ; Lost14_ForgottenTrainStation.asm
@@ -24593,7 +24579,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  274++BBFC 1C 38 1C 38
  275++BC00
 # file closed: rooms_lost/Lost14_ForgottenTrainStation.asm
-  22+ BC00                  include "../rooms_lost/Lost15_TheAbyssalRift.asm" ; ID 15 ($BC00)
+  22+ BC00                  include "../rooms_lost/Lost15_TheAbyssalRift.asm"           ; ID 15 ($BC00)
 # file opened: rooms_lost/Lost15_TheAbyssalRift.asm
    1++BC00              ;===========================================================================
    2++BC00              ; Lost15_TheAbyssalRift.asm
