@@ -18985,7 +18985,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   42++84D4 42 42 00 00
   42++84D8 00 00 00 00
   42++84DC 42 42 42 16
-  43++84E0 16 02 02 00  	DEFB 22, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 7
+  43++84E0 16 42 42 00  	DEFB 22, 66, 66, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22	; Riga 7
   43++84E4 00 00 00 00
   43++84E8 00 00 00 00
   43++84EC 00 00 00 00
@@ -18993,7 +18993,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   43++84F4 00 00 00 00
   43++84F8 00 00 00 00
   43++84FC 00 00 00 16
-  44++8500 16 02 00 00  	DEFB 22, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 66, 0, 0, 0, 0, 0, 22	; Riga 8
+  44++8500 16 42 00 00  	DEFB 22, 66, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 66, 0, 0, 0, 0, 0, 22	; Riga 8
   44++8504 00 00 00 00
   44++8508 00 00 00 00
   44++850C 00 00 00 00
@@ -19559,129 +19559,131 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  128++8AA4 92 49 B6 DB
  129++8AA8 FF FF 92 49  	DEFB 255,255,146,73,182,219,255,255
  129++8AAC B6 DB FF FF
- 130++8AB0 BC 5D        	DEFW 23996                            ; AttrAddr
- 131++8AB2 1C 6D        	DEFW 27932                            ; ScrAddr
- 132++8AB4
- 133++8AB4              ; 692..699: Bitmap 8x8 grafica dell'Item
- 134++8AB4              Lost02_DeepMagmaChamberItemGraphic:
- 135++8AB4              	;DEFB 24, 60, 126, 255, 255, 126, 60, 24
- 136++8AB4 30 48 88 90  	DEFB 48,72,136,144,104,4,10,4	;Item graphic data
- 136++8AB8 68 04 0A 04
- 137++8ABC
- 138++8ABC              ; 700..701: Riserva Aria e Game Clock (2 byte)
- 139++8ABC              Lost02_DeepMagmaChamberInitialAir:
- 140++8ABC 3C           	DEFB 60                               ; Riserva aria
- 141++8ABD
- 142++8ABD              Lost02_DeepMagmaChamberGameClock:
- 143++8ABD FC           	DEFB 252                              ; Clock divisore standard
- 144++8ABE
- 145++8ABE              ; 702..730: Guardiani Orizzontali (29 byte: 4 slot da 7 byte + terminatore $FF)
- 146++8ABE              Lost02_DeepMagmaChamberHorizontalGuardians:
- 147++8ABE 42           	DEFB 66							; Guardiano 1: Attr
- 148++8ABF E8 5C        	DEFW 23784							; Start AttrAddr: Row 7, Col 8
- 149++8AC1 60           	DEFB 96								; Anim mask
- 150++8AC2 00           	DEFB 0								; Frame iniziale
- 151++8AC3 05           	DEFB 5								; Min Col limit
- 152++8AC4 18           	DEFB 24								; Max Col limit
- 153++8AC5 FF 00 00 00  	DEFB 255, 0, 0, 0, 0, 0, 0			; Guardiano 2 (inutilizzato)
- 153++8AC9 00 00 00
- 154++8ACC 00 00 00 00  	DEFB 0, 0, 0, 0, 0, 0, 0				; Guardiano 3 (inutilizzato)
- 154++8AD0 00 00 00
- 155++8AD3 00 00 00 00  	DEFB 0, 0, 0, 0, 0, 0, 0				; Guardiano 4 (inutilizzato)
- 155++8AD7 00 00 00
- 156++8ADA FF           	DEFB 255								; Terminatore lista guardiani orizzontali
- 157++8ADB
- 158++8ADB              ; 731..735: Parametri Speciali di Volo e Guardiani Verticali (5 byte)
- 159++8ADB              Lost02_DeepMagmaChamberAirSpeed:
- 160++8ADB 00           	DEFB 0                                ; Air speed preset standard
- 161++8ADC
- 162++8ADC              Lost02_DeepMagmaChamberUnused2:
- 163++8ADC 00           	DEFB 0                                ; Riserva
- 164++8ADD
- 165++8ADD              Lost02_DeepMagmaChamberVGuardians:
- 166++8ADD FF           	DEFB 255                              ; Terminatore: nessun guardiano verticale
- 167++8ADE
- 168++8ADE              Lost02_DeepMagmaChamberUnused3:
- 169++8ADE 00 00        	DEFB 0, 0                             ; Riserva (2 byte)
- 170++8AE0
- 171++8AE0              ; 736..767: Grafica Extra (32 byte)
- 172++8AE0              Lost02_DeepMagmaChamberGraphicElement:
- 173++8AE0 18 3C 7E FF  	DEFB 24,60,126,255,255,126,60,24
- 173++8AE4 FF 7E 3C 18
- 174++8AE8 18 3C 7E FF  	DEFB 24,60,126,255,255,126,60,24
- 174++8AEC FF 7E 3C 18
- 175++8AF0 00 18 3C 7E  	DEFB 0,24,60,126,126,60,24,0
- 175++8AF4 7E 3C 18 00
- 176++8AF8 00 00 18 3C  	DEFB 0,0,24,60,60,24,0,0
- 176++8AFC 3C 18 00 00
- 177++8B00
- 178++8B00              ; 768..1023: Sprite del Guardiano (256 byte: 8 frame da 16x16 pixel)
- 179++8B00              Lost02_DeepMagmaChamberGraphicGuardian:
- 180++8B00 00 00 01 C0  	DEFB 0,0,1,192,3,224,7,240
- 180++8B04 03 E0 07 F0
- 181++8B08 0E 70 1E 78  	DEFB 14,112,30,120,63,252,127,254
- 181++8B0C 3F FC 7F FE
- 182++8B10 7F FE 3F FC  	DEFB 127,254,63,252,31,248,14,112
- 182++8B14 1F F8 0E 70
- 183++8B18 1A 58 22 44  	DEFB 26,88,34,68,66,66,64,2
- 183++8B1C 42 42 40 02
- 184++8B20 00 00 01 C0  	DEFB 0,0,1,192,3,224,7,240
- 184++8B24 03 E0 07 F0
- 185++8B28 0E 70 1E 78  	DEFB 14,112,30,120,63,252,127,254
- 185++8B2C 3F FC 7F FE
- 186++8B30 7F FE 3F FC  	DEFB 127,254,63,252,31,248,14,112
- 186++8B34 1F F8 0E 70
- 187++8B38 1A 58 22 44  	DEFB 26,88,34,68,34,68,2,64
- 187++8B3C 22 44 02 40
- 188++8B40 00 00 01 C0  	DEFB 0,0,1,192,3,224,7,240
- 188++8B44 03 E0 07 F0
- 189++8B48 0E 70 1E 78  	DEFB 14,112,30,120,63,252,127,254
- 189++8B4C 3F FC 7F FE
- 190++8B50 7F FE 3F FC  	DEFB 127,254,63,252,31,248,14,112
- 190++8B54 1F F8 0E 70
- 191++8B58 1A 58 42 42  	DEFB 26,88,66,66,66,66,32,4
- 191++8B5C 42 42 20 04
- 192++8B60 00 00 01 C0  	DEFB 0,0,1,192,3,224,7,240
- 192++8B64 03 E0 07 F0
- 193++8B68 0E 70 1E 78  	DEFB 14,112,30,120,63,252,127,254
- 193++8B6C 3F FC 7F FE
- 194++8B70 7F FE 3F FC  	DEFB 127,254,63,252,31,248,14,112
- 194++8B74 1F F8 0E 70
- 195++8B78 1A 58 22 44  	DEFB 26,88,34,68,34,68,2,64
- 195++8B7C 22 44 02 40
- 196++8B80 00 00 03 80  	DEFB 0,0,3,128,7,192,15,224
- 196++8B84 07 C0 0F E0
- 197++8B88 0E 70 1E 78  	DEFB 14,112,30,120,63,252,127,254
- 197++8B8C 3F FC 7F FE
- 198++8B90 7F FE 3F FC  	DEFB 127,254,63,252,31,248,14,112
- 198++8B94 1F F8 0E 70
- 199++8B98 1A 58 22 44  	DEFB 26,88,34,68,66,66,64,2
- 199++8B9C 42 42 40 02
- 200++8BA0 00 00 03 80  	DEFB 0,0,3,128,7,192,15,224
- 200++8BA4 07 C0 0F E0
- 201++8BA8 0E 70 1E 78  	DEFB 14,112,30,120,63,252,127,254
- 201++8BAC 3F FC 7F FE
- 202++8BB0 7F FE 3F FC  	DEFB 127,254,63,252,31,248,14,112
- 202++8BB4 1F F8 0E 70
- 203++8BB8 1A 58 22 44  	DEFB 26,88,34,68,34,68,2,64
- 203++8BBC 22 44 02 40
- 204++8BC0 00 00 03 80  	DEFB 0,0,3,128,7,192,15,224
- 204++8BC4 07 C0 0F E0
- 205++8BC8 0E 70 1E 78  	DEFB 14,112,30,120,63,252,127,254
- 205++8BCC 3F FC 7F FE
- 206++8BD0 7F FE 3F FC  	DEFB 127,254,63,252,31,248,14,112
- 206++8BD4 1F F8 0E 70
- 207++8BD8 1A 58 42 42  	DEFB 26,88,66,66,66,66,32,4
- 207++8BDC 42 42 20 04
- 208++8BE0 00 00 03 80  	DEFB 0,0,3,128,7,192,15,224
- 208++8BE4 07 C0 0F E0
- 209++8BE8 0E 70 1E 78  	DEFB 14,112,30,120,63,252,127,254
- 209++8BEC 3F FC 7F FE
- 210++8BF0 7F FE 3F FC  	DEFB 127,254,63,252,31,248,14,112
- 210++8BF4 1F F8 0E 70
- 211++8BF8 1A 58 22 44  	DEFB 26,88,34,68,34,68,2,64
- 211++8BFC 22 44 02 40
- 212++8C00
+ 130++8AB0              	;DEFW 23996                            ; AttrAddr
+ 131++8AB0              	;DEFW 27932                            ; ScrAddr
+ 132++8AB0 BD 5D        	DEFW 23997								;Location in the attribute buffer at 23552: (13,29)
+ 133++8AB2 BD 68        	DEFW 26813								;Location in the screen buffer at 24576: (13,29)
+ 134++8AB4
+ 135++8AB4              ; 692..699: Bitmap 8x8 grafica dell'Item
+ 136++8AB4              Lost02_DeepMagmaChamberItemGraphic:
+ 137++8AB4              	;DEFB 24, 60, 126, 255, 255, 126, 60, 24
+ 138++8AB4 30 48 88 90  	DEFB 48,72,136,144,104,4,10,4	;Item graphic data
+ 138++8AB8 68 04 0A 04
+ 139++8ABC
+ 140++8ABC              ; 700..701: Riserva Aria e Game Clock (2 byte)
+ 141++8ABC              Lost02_DeepMagmaChamberInitialAir:
+ 142++8ABC 3C           	DEFB 60                               ; Riserva aria
+ 143++8ABD
+ 144++8ABD              Lost02_DeepMagmaChamberGameClock:
+ 145++8ABD FC           	DEFB 252                              ; Clock divisore standard
+ 146++8ABE
+ 147++8ABE              ; 702..730: Guardiani Orizzontali (29 byte: 4 slot da 7 byte + terminatore $FF)
+ 148++8ABE              Lost02_DeepMagmaChamberHorizontalGuardians:
+ 149++8ABE 42           	DEFB 66							; Guardiano 1: Attr
+ 150++8ABF E8 5C        	DEFW 23784							; Start AttrAddr: Row 7, Col 8
+ 151++8AC1 60           	DEFB 96								; Anim mask
+ 152++8AC2 00           	DEFB 0								; Frame iniziale
+ 153++8AC3 05           	DEFB 5								; Min Col limit
+ 154++8AC4 18           	DEFB 24								; Max Col limit
+ 155++8AC5 FF 00 00 00  	DEFB 255, 0, 0, 0, 0, 0, 0			; Guardiano 2 (inutilizzato)
+ 155++8AC9 00 00 00
+ 156++8ACC 00 00 00 00  	DEFB 0, 0, 0, 0, 0, 0, 0				; Guardiano 3 (inutilizzato)
+ 156++8AD0 00 00 00
+ 157++8AD3 00 00 00 00  	DEFB 0, 0, 0, 0, 0, 0, 0				; Guardiano 4 (inutilizzato)
+ 157++8AD7 00 00 00
+ 158++8ADA FF           	DEFB 255								; Terminatore lista guardiani orizzontali
+ 159++8ADB
+ 160++8ADB              ; 731..735: Parametri Speciali di Volo e Guardiani Verticali (5 byte)
+ 161++8ADB              Lost02_DeepMagmaChamberAirSpeed:
+ 162++8ADB 00           	DEFB 0                                ; Air speed preset standard
+ 163++8ADC
+ 164++8ADC              Lost02_DeepMagmaChamberUnused2:
+ 165++8ADC 00           	DEFB 0                                ; Riserva
+ 166++8ADD
+ 167++8ADD              Lost02_DeepMagmaChamberVGuardians:
+ 168++8ADD FF           	DEFB 255                              ; Terminatore: nessun guardiano verticale
+ 169++8ADE
+ 170++8ADE              Lost02_DeepMagmaChamberUnused3:
+ 171++8ADE 00 00        	DEFB 0, 0                             ; Riserva (2 byte)
+ 172++8AE0
+ 173++8AE0              ; 736..767: Grafica Extra (32 byte)
+ 174++8AE0              Lost02_DeepMagmaChamberGraphicElement:
+ 175++8AE0 18 3C 7E FF  	DEFB 24,60,126,255,255,126,60,24
+ 175++8AE4 FF 7E 3C 18
+ 176++8AE8 18 3C 7E FF  	DEFB 24,60,126,255,255,126,60,24
+ 176++8AEC FF 7E 3C 18
+ 177++8AF0 00 18 3C 7E  	DEFB 0,24,60,126,126,60,24,0
+ 177++8AF4 7E 3C 18 00
+ 178++8AF8 00 00 18 3C  	DEFB 0,0,24,60,60,24,0,0
+ 178++8AFC 3C 18 00 00
+ 179++8B00
+ 180++8B00              ; 768..1023: Sprite del Guardiano (256 byte: 8 frame da 16x16 pixel)
+ 181++8B00              Lost02_DeepMagmaChamberGraphicGuardian:
+ 182++8B00 00 00 01 C0  	DEFB 0,0,1,192,3,224,7,240
+ 182++8B04 03 E0 07 F0
+ 183++8B08 0E 70 1E 78  	DEFB 14,112,30,120,63,252,127,254
+ 183++8B0C 3F FC 7F FE
+ 184++8B10 7F FE 3F FC  	DEFB 127,254,63,252,31,248,14,112
+ 184++8B14 1F F8 0E 70
+ 185++8B18 1A 58 22 44  	DEFB 26,88,34,68,66,66,64,2
+ 185++8B1C 42 42 40 02
+ 186++8B20 00 00 01 C0  	DEFB 0,0,1,192,3,224,7,240
+ 186++8B24 03 E0 07 F0
+ 187++8B28 0E 70 1E 78  	DEFB 14,112,30,120,63,252,127,254
+ 187++8B2C 3F FC 7F FE
+ 188++8B30 7F FE 3F FC  	DEFB 127,254,63,252,31,248,14,112
+ 188++8B34 1F F8 0E 70
+ 189++8B38 1A 58 22 44  	DEFB 26,88,34,68,34,68,2,64
+ 189++8B3C 22 44 02 40
+ 190++8B40 00 00 01 C0  	DEFB 0,0,1,192,3,224,7,240
+ 190++8B44 03 E0 07 F0
+ 191++8B48 0E 70 1E 78  	DEFB 14,112,30,120,63,252,127,254
+ 191++8B4C 3F FC 7F FE
+ 192++8B50 7F FE 3F FC  	DEFB 127,254,63,252,31,248,14,112
+ 192++8B54 1F F8 0E 70
+ 193++8B58 1A 58 42 42  	DEFB 26,88,66,66,66,66,32,4
+ 193++8B5C 42 42 20 04
+ 194++8B60 00 00 01 C0  	DEFB 0,0,1,192,3,224,7,240
+ 194++8B64 03 E0 07 F0
+ 195++8B68 0E 70 1E 78  	DEFB 14,112,30,120,63,252,127,254
+ 195++8B6C 3F FC 7F FE
+ 196++8B70 7F FE 3F FC  	DEFB 127,254,63,252,31,248,14,112
+ 196++8B74 1F F8 0E 70
+ 197++8B78 1A 58 22 44  	DEFB 26,88,34,68,34,68,2,64
+ 197++8B7C 22 44 02 40
+ 198++8B80 00 00 03 80  	DEFB 0,0,3,128,7,192,15,224
+ 198++8B84 07 C0 0F E0
+ 199++8B88 0E 70 1E 78  	DEFB 14,112,30,120,63,252,127,254
+ 199++8B8C 3F FC 7F FE
+ 200++8B90 7F FE 3F FC  	DEFB 127,254,63,252,31,248,14,112
+ 200++8B94 1F F8 0E 70
+ 201++8B98 1A 58 22 44  	DEFB 26,88,34,68,66,66,64,2
+ 201++8B9C 42 42 40 02
+ 202++8BA0 00 00 03 80  	DEFB 0,0,3,128,7,192,15,224
+ 202++8BA4 07 C0 0F E0
+ 203++8BA8 0E 70 1E 78  	DEFB 14,112,30,120,63,252,127,254
+ 203++8BAC 3F FC 7F FE
+ 204++8BB0 7F FE 3F FC  	DEFB 127,254,63,252,31,248,14,112
+ 204++8BB4 1F F8 0E 70
+ 205++8BB8 1A 58 22 44  	DEFB 26,88,34,68,34,68,2,64
+ 205++8BBC 22 44 02 40
+ 206++8BC0 00 00 03 80  	DEFB 0,0,3,128,7,192,15,224
+ 206++8BC4 07 C0 0F E0
+ 207++8BC8 0E 70 1E 78  	DEFB 14,112,30,120,63,252,127,254
+ 207++8BCC 3F FC 7F FE
+ 208++8BD0 7F FE 3F FC  	DEFB 127,254,63,252,31,248,14,112
+ 208++8BD4 1F F8 0E 70
+ 209++8BD8 1A 58 42 42  	DEFB 26,88,66,66,66,66,32,4
+ 209++8BDC 42 42 20 04
+ 210++8BE0 00 00 03 80  	DEFB 0,0,3,128,7,192,15,224
+ 210++8BE4 07 C0 0F E0
+ 211++8BE8 0E 70 1E 78  	DEFB 14,112,30,120,63,252,127,254
+ 211++8BEC 3F FC 7F FE
+ 212++8BF0 7F FE 3F FC  	DEFB 127,254,63,252,31,248,14,112
+ 212++8BF4 1F F8 0E 70
+ 213++8BF8 1A 58 22 44  	DEFB 26,88,34,68,34,68,2,64
+ 213++8BFC 22 44 02 40
+ 214++8C00
 # file closed: rooms_lost/Lost02_DeepMagmaChamber.asm
   10+ 8C00                  include "../rooms_lost/Lost03_TheFloodedGallery.asm" ; ID 03 ($8C00)
 # file opened: rooms_lost/Lost03_TheFloodedGallery.asm

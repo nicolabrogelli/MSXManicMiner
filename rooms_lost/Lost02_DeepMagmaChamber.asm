@@ -127,8 +127,10 @@ Lost02_DeepMagmaChamberPortal:
 	DEFB 146,73,182,219,255,255,146,73
 	DEFB 182,219,255,255,146,73,182,219
 	DEFB 255,255,146,73,182,219,255,255
-	DEFW 23996                            ; AttrAddr
-	DEFW 27932                            ; ScrAddr
+	;DEFW 23996                            ; AttrAddr
+	;DEFW 27932                            ; ScrAddr
+	DEFW 23997								;Location in the attribute buffer at 23552: (13,29)
+	DEFW 26813								;Location in the screen buffer at 24576: (13,29)
 
 ; 692..699: Bitmap 8x8 grafica dell'Item
 Lost02_DeepMagmaChamberItemGraphic:
