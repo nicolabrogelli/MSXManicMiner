@@ -80,7 +80,8 @@ willy_needs_redraw:     EQU willy_safety_timer + 1
 willy_on_ramp:          EQU willy_needs_redraw + 1
 kong_switch_left:       EQU willy_on_ramp + 1
 kong_switch_right:      EQU kong_switch_left + 1
-game_over_active:       EQU kong_switch_right + 1
+lost04_switch:          EQU kong_switch_right + 1
+game_over_active:       EQU lost04_switch + 1
 
 ; --- Modalità di Gioco ---
 selected_game_mode:     EQU game_over_active + 1 ; 0 = Lost in the Mine, 1 = Manic Miner

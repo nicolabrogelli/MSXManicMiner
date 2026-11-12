@@ -220,6 +220,10 @@ Enemy_LoadRoom:
     djnz .load_v_loop
 
 .done_v_guardians:
+    ; Resetta lo stato degli interruttori di Lost04
+    xor  a
+    ld   (lost04_switch), a
+
     ; Se siamo in modalità Lost in the Mine, non applicare le logiche dei boss di Manic Miner
     ld   a, (selected_game_mode)
     cp   GAME_MODE_MANIC_MINER
@@ -1226,10 +1230,10 @@ Kong_CheckSwitches:
     push bc
     push ix
 
-    ; In modalità Lost in the Mine non ci sono switch Kong
+    ; In modalità Lost in the Mine controlla gli interruttori dedicati
     ld   a, (selected_game_mode)
     cp   GAME_MODE_MANIC_MINER
-    jp   nz, .done_switches
+    jp   nz, .check_lost_switches
 
     ; 1. Controlla se la stanza corrente è una stanza Kong
     ld   hl, (room_ptr)
@@ -1312,14 +1316,14 @@ Kong_CheckSwitches:
     ; ---------------------------------------------------------------
     ld   a, (kong_switch_right)
     or   a
-    jr   nz, .done_switches
+    jp   nz, .done_switches
 
     ; Willy X range [136 .. 152]
     ld   a, c
     cp   136
-    jr   c, .done_switches
+    jp   c, .done_switches
     cp   153
-    jr   nc, .done_switches
+    jp   nc, .done_switches
 
     ; --- Willy tocca l'interruttore destro! ---
     ld   a, 1
@@ -1363,6 +1367,83 @@ Kong_CheckSwitches:
     ld   (ix+6), 1                 ; Status = 1 (falling)
     ld   (ix+3), 0                 ; Y = 0
     call Score_AddItemPoints
+    jp   .done_switches
+
+.check_lost_switches:
+    ; ---------------------------------------------------------------
+    ; CONTROLLO INTERRUTTORE STANZA 04: Ancient Dwarven Forge
+    ; ---------------------------------------------------------------
+    ld   hl, (room_ptr)
+    ld   de, Lost04_AncientDwarvenForgeLayout
+    or   a
+    sbc  hl, de
+    jr   nz, .done_switches
+
+    ; Se lo switch è già stato azionato, esci
+    ld   a, (lost04_switch)
+    or   a
+    jr   nz, .done_switches
+
+    ; Leggi coordinate di Willy (C = WillyX, B = WillyY)
+    ld   bc, (PlayerPos)
+    ld   a, b
+    cp   16                        ; Willy deve trovarsi nella parte alta (Row 0 o 1)
+    jr   nc, .done_switches
+
+    ; Willy X range [0 .. 19] (tocca Col 1 a X = 8..15)
+    ld   a, c
+    cp   20
+    jr   nc, .done_switches
+
+    ; --- Willy tocca l'interruttore Extra di Lost04! ---
+    ld   a, 1
+    ld   (lost04_switch), a
+
+    ; A) Mostra l'interruttore azionato a schermo (Row 0, Col 1 -> X = 8)
+    ld   e, 8
+    ld   d, 5
+    ld   a, 8
+    call VDP_WritePixelByte
+    ld   d, 6
+    ld   a, 6
+    call VDP_WritePixelByte
+    ld   d, 7
+    ld   a, 6
+    call VDP_WritePixelByte
+
+    ; B) Rimuovi il muro a destra del portale (Row 10, 11, 12, Col 17) da unpacked_layout
+    ld   hl, unpacked_layout + (10 * 32 + 17)
+    ld   (hl), 0
+    ld   hl, unpacked_layout + (11 * 32 + 17)
+    ld   (hl), 0
+    ld   hl, unpacked_layout + (12 * 32 + 17)
+    ld   (hl), 0
+
+    ; C) Ridisegna le celle (Row 10, Col 17), (Row 11, Col 17) e (Row 12, Col 17) come sfondo
+    ld   b, 10
+    ld   c, 17
+    ld   ix, (room_ptr)
+    ld   de, OFFSET_TILES
+    add  ix, de
+    call VDP_DrawTile
+
+    ld   b, 11
+    ld   c, 17
+    ld   ix, (room_ptr)
+    ld   de, OFFSET_TILES
+    add  ix, de
+    call VDP_DrawTile
+
+    ld   b, 12
+    ld   c, 17
+    ld   ix, (room_ptr)
+    ld   de, OFFSET_TILES
+    add  ix, de
+    call VDP_DrawTile
+
+    ; D) Effetto sonoro e punteggio (+100 punti)
+    call Score_AddItemPoints
+    call Audio_PlayCollectSound
 
 .done_switches:
     pop  ix
