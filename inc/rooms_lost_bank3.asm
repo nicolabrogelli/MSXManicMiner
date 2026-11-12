@@ -5,7 +5,7 @@
 ;===========================================================================
 
     include "../rooms_lost/Lost00_TheForgottenOutpost.asm" ; ID 00 ($8000)
-    include "../rooms_lost/Lost01_CrystalGrotto.asm" ; ID 01 ($8400)
+    include "../rooms_lost/Lost01_MagmaGrotto.asm" ; ID 01 ($8400)
     include "../rooms_lost/Lost02_DeepMagmaChamber.asm" ; ID 02 ($8800)
     include "../rooms_lost/Lost03_TheFloodedGallery.asm" ; ID 03 ($8C00)
     include "../rooms_lost/Lost04_AncientDwarvenForge.asm" ; ID 04 ($9000)

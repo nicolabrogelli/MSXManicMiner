@@ -18892,43 +18892,43 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  238++8400
  239++8400
 # file closed: rooms_lost/Lost00_TheForgottenOutpost.asm
-   8+ 8400                  include "../rooms_lost/Lost01_CrystalGrotto.asm" ; ID 01 ($8400)
-# file opened: rooms_lost/Lost01_CrystalGrotto.asm
+   8+ 8400                  include "../rooms_lost/Lost01_MagmaGrotto.asm" ; ID 01 ($8400)
+# file opened: rooms_lost/Lost01_MagmaGrotto.asm
    1++8400              ;===========================================================================
-   2++8400              ; Lost01_CrystalGrotto.asm
+   2++8400              ; Lost01_MagmaGrotto.asm
    3++8400              ;
    4++8400              ; Lost in the Mine - Stanza 01: Crystal Grotto (1024 Bytes totali esatti)
    5++8400              ;
-   6++8400              ; Lost01_CrystalGrottoLayout            Size 512 Byte, Offset   0
-   7++8400              ; Lost01_CrystalGrottoTile              Size  32 Byte, Offset 512
-   8++8400              ; Lost01_CrystalGrottoBackground        Size   9 Byte, Offset 544
-   9++8400              ; Lost01_CrystalGrottoFloor             Size   9 Byte, Offset 553
-  10++8400              ; Lost01_CrystalGrottoCrumblingFloor    Size   9 Byte, Offset 562
-  11++8400              ; Lost01_CrystalGrottoWall              Size   9 Byte, Offset 571
-  12++8400              ; Lost01_CrystalGrottoConveyor          Size   9 Byte, Offset 580
-  13++8400              ; Lost01_CrystalGrottoNasty1            Size   9 Byte, Offset 589
-  14++8400              ; Lost01_CrystalGrottoNasty2            Size   9 Byte, Offset 598
-  15++8400              ; Lost01_CrystalGrottoExtra             Size   9 Byte, Offset 607
-  16++8400              ; Lost01_CrystalGrottoWillyAppearanceAndPosition Size 7 Byte, Offset 616
-  17++8400              ; Lost01_CrystalGrottoConveyorData      Size   4 Byte, Offset 623
-  18++8400              ; Lost01_CrystalGrottoBorderColor       Size   1 Byte, Offset 627
-  19++8400              ; Lost01_CrystalGrottoApexPause         Size   1 Byte, Offset 628
-  20++8400              ; Lost01_CrystalGrottoLocationColorItems Size 26 Byte, Offset 629
-  21++8400              ; Lost01_CrystalGrottoPortal            Size  37 Byte, Offset 655
-  22++8400              ; Lost01_CrystalGrottoItemGraphic       Size   8 Byte, Offset 692
-  23++8400              ; Lost01_CrystalGrottoInitialAir        Size   1 Byte, Offset 700
-  24++8400              ; Lost01_CrystalGrottoGameClock         Size   1 Byte, Offset 701
-  25++8400              ; Lost01_CrystalGrottoHorizontalGuardians Size 29 Byte, Offset 702
-  26++8400              ; Lost01_CrystalGrottoAirSpeed          Size   1 Byte, Offset 731
-  27++8400              ; Lost01_CrystalGrottoUnused2           Size   1 Byte, Offset 732
-  28++8400              ; Lost01_CrystalGrottoVGuardians        Size   1 Byte, Offset 733
-  29++8400              ; Lost01_CrystalGrottoUnused3           Size   2 Byte, Offset 734
-  30++8400              ; Lost01_CrystalGrottoGraphicElement    Size  32 Byte, Offset 736
-  31++8400              ; Lost01_CrystalGrottoGraphicGuardian   Size 256 Byte, Offset 768
+   6++8400              ; Lost01_MagmaGrottoLayout            Size 512 Byte, Offset   0
+   7++8400              ; Lost01_MagmaGrottoTile              Size  32 Byte, Offset 512
+   8++8400              ; Lost01_MagmaGrottoBackground        Size   9 Byte, Offset 544
+   9++8400              ; Lost01_MagmaGrottoFloor             Size   9 Byte, Offset 553
+  10++8400              ; Lost01_MagmaGrottoCrumblingFloor    Size   9 Byte, Offset 562
+  11++8400              ; Lost01_MagmaGrottoWall              Size   9 Byte, Offset 571
+  12++8400              ; Lost01_MagmaGrottoConveyor          Size   9 Byte, Offset 580
+  13++8400              ; Lost01_MagmaGrottoNasty1            Size   9 Byte, Offset 589
+  14++8400              ; Lost01_MagmaGrottoNasty2            Size   9 Byte, Offset 598
+  15++8400              ; Lost01_MagmaGrottoExtra             Size   9 Byte, Offset 607
+  16++8400              ; Lost01_MagmaGrottoWillyAppearanceAndPosition Size 7 Byte, Offset 616
+  17++8400              ; Lost01_MagmaGrottoConveyorData      Size   4 Byte, Offset 623
+  18++8400              ; Lost01_MagmaGrottoBorderColor       Size   1 Byte, Offset 627
+  19++8400              ; Lost01_MagmaGrottoApexPause         Size   1 Byte, Offset 628
+  20++8400              ; Lost01_MagmaGrottoLocationColorItems Size 26 Byte, Offset 629
+  21++8400              ; Lost01_MagmaGrottoPortal            Size  37 Byte, Offset 655
+  22++8400              ; Lost01_MagmaGrottoItemGraphic       Size   8 Byte, Offset 692
+  23++8400              ; Lost01_MagmaGrottoInitialAir        Size   1 Byte, Offset 700
+  24++8400              ; Lost01_MagmaGrottoGameClock         Size   1 Byte, Offset 701
+  25++8400              ; Lost01_MagmaGrottoHorizontalGuardians Size 29 Byte, Offset 702
+  26++8400              ; Lost01_MagmaGrottoAirSpeed          Size   1 Byte, Offset 731
+  27++8400              ; Lost01_MagmaGrottoUnused2           Size   1 Byte, Offset 732
+  28++8400              ; Lost01_MagmaGrottoVGuardians        Size   1 Byte, Offset 733
+  29++8400              ; Lost01_MagmaGrottoUnused3           Size   2 Byte, Offset 734
+  30++8400              ; Lost01_MagmaGrottoGraphicElement    Size  32 Byte, Offset 736
+  31++8400              ; Lost01_MagmaGrottoGraphicGuardian   Size 256 Byte, Offset 768
   32++8400              ;===========================================================================
   33++8400
   34++8400              	; Matrice di Layout 16x32 (512 Byte)
-  35++8400              Lost01_CrystalGrottoLayout:
+  35++8400              Lost01_MagmaGrottoLayout:
   36++8400 16 00 00 00  	DEFB 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22	; Riga 0
   36++8404 00 00 00 00
   36++8408 00 00 00 00
@@ -19061,7 +19061,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   53++8600
   54++8600
   55++8600              ; 512..543: Nome della stanza (32 caratteri ASCII)
-  56++8600              Lost01_CrystalGrottoTile:
+  56++8600              Lost01_MagmaGrottoTile:
   57++8600 20 20 20 20  	DEFM "         Crystal Grotto         "
   57++8604 20 20 20 20
   57++8608 20 43 72 79
@@ -19072,48 +19072,48 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   57++861C 20 20 20 20
   58++8620
   59++8620              ; 544..615: Definizione delle 8 Tile (9 byte ciascuna: 1 attributo + 8 byte bitmap)
-  60++8620              Lost01_CrystalGrottoBackground:
+  60++8620              Lost01_MagmaGrottoBackground:
   61++8620 00 00 00 00  	DEFB 0, 0,0,0,0,0,0,0,0
   61++8624 00 00 00 00
   61++8628 00
   62++8629
-  63++8629              Lost01_CrystalGrottoFloor:
+  63++8629              Lost01_MagmaGrottoFloor:
   64++8629 42 FF FF DB  	DEFB 66,255,255,219,110,197,64,0,0		;DEFB 69, 255,189,219,231,219,189,255,0
   64++862D 6E C5 40 00
   64++8631 00
   65++8632
-  66++8632              Lost01_CrystalGrottoCrumblingFloor:
+  66++8632              Lost01_MagmaGrottoCrumblingFloor:
   67++8632 02 FF DB A5  	DEFB 2,255,219,165,36,82,32,8,0			;DEFB 67, 255,219,165,90,165,66,36,0
   67++8636 24 52 20 08
   67++863A 00
   68++863B
-  69++863B              Lost01_CrystalGrottoWall:
+  69++863B              Lost01_MagmaGrottoWall:
   70++863B 16 22 FF 88  	DEFB 22,34,255,136,255,34,255,136,255	;DEFB 79, 170,213,186,237,186,87,170,213
   70++863F FF 22 FF 88
   70++8643 FF
   71++8644
-  72++8644              Lost01_CrystalGrottoConveyor:
+  72++8644              Lost01_MagmaGrottoConveyor:
   73++8644 04 F0 66 F0  	DEFB 4,240,102,240,102,0,153,255,0		;DEFB 68, 231,126,60,24,24,60,126,231
   73++8648 66 00 99 FF
   73++864C 00
   74++864D
-  75++864D              Lost01_CrystalGrottoNasty1:
+  75++864D              Lost01_MagmaGrottoNasty1:
   76++864D 44 44 28 94  	DEFB 68,68,40,148,81,53,214,88,16		;DEFB 70, 24,24,60,60,126,126,255,255
   76++8651 51 35 D6 58
   76++8655 10
   77++8656
-  78++8656              Lost01_CrystalGrottoNasty2:
+  78++8656              Lost01_MagmaGrottoNasty2:
   79++8656 05 FF FE 7E  	DEFB 5,255,254,126,124,76,76,8,8		;DEFB 71, 255,255,126,126,60,60,24,24
   79++865A 7C 4C 4C 08
   79++865E 08
   80++865F
-  81++865F              Lost01_CrystalGrottoExtra:
+  81++865F              Lost01_MagmaGrottoExtra:
   82++865F 00 00 00 00  	DEFB 0, 0,0,0,0,0,0,0,0
   82++8663 00 00 00 00
   82++8667 00
   83++8668
   84++8668              ; 616..622: Posizione iniziale e aspetto di Willy (7 byte)
-  85++8668              Lost01_CrystalGrottoWillyAppearanceAndPosition:
+  85++8668              Lost01_MagmaGrottoWillyAppearanceAndPosition:
   86++8668 D0           	DEFB 208                              ; Y pixel * 2
   87++8669 00           	DEFB 0                                ; Animation frame (0)
   88++866A 00           	DEFB 0                                ; Direction: 0 = Destra, 1 = Sinistra
@@ -19122,20 +19122,20 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
   91++866E 00           	DEFB 0                                ; Jumping animation counter
   92++866F
   93++866F              ; 623..626: Configurazione Nastro Trasportatore (4 byte)
-  94++866F              Lost01_CrystalGrottoConveyorData:
+  94++866F              Lost01_MagmaGrottoConveyorData:
   95++866F 00           	DEFB 0                                ; Direzione: 0 = Sinistra, 1 = Destra
   96++8670 E7 79        	DEFW 31207;28872                            ; Locazione VRAM Spectrum
   97++8672 12           	DEFB 18                               ; Lunghezza blocchi
   98++8673
   99++8673              ; 627..628: Colore Bordo e Salto Apex (2 byte)
- 100++8673              Lost01_CrystalGrottoBorderColor:
+ 100++8673              Lost01_MagmaGrottoBorderColor:
  101++8673 04           	DEFB 4                                ; Colore bordo MSX
  102++8674
- 103++8674              Lost01_CrystalGrottoApexPause:
+ 103++8674              Lost01_MagmaGrottoApexPause:
  104++8674 00           	DEFB 0                                ; Apex Pause standard
  105++8675
  106++8675              ; 629..654: Items Collezionabili (26 byte: fino a 5 item da 5 byte + terminatore $FF)
- 107++8675              Lost01_CrystalGrottoLocationColorItems:
+ 107++8675              Lost01_MagmaGrottoLocationColorItems:
  108++8675 45           	DEFB 69								; Item 1 Attr (Row 1, Col 4)
  109++8676 24 5C        	DEFW 23588							; AttrAddr
  110++8678 60 FF        	DEFB 96, 255
@@ -19154,7 +19154,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  123++868E FF           	DEFB 255								; Terminatore lista item
  124++868F
  125++868F              ; 655..691: Portale di uscita (37 byte: 1B attr + 32B grafica + 2B attrAddr + 2B scrAddr)
- 126++868F              Lost01_CrystalGrottoPortal:
+ 126++868F              Lost01_MagmaGrottoPortal:
  127++868F 47           	DEFB 71                               ; Attributo colore
  128++8690 FF FF 92 49  	DEFB 255,255,146,73,182,219,255,255
  128++8694 B6 DB FF FF
@@ -19168,20 +19168,20 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  133++86B2 1C 6D        	DEFW 27932                            ; ScrAddr
  134++86B4
  135++86B4              ; 692..699: Bitmap 8x8 grafica dell'Item
- 136++86B4              Lost01_CrystalGrottoItemGraphic:
+ 136++86B4              Lost01_MagmaGrottoItemGraphic:
  137++86B4              	;DEFB 60, 126, 255, 255, 126, 60, 24, 0
  138++86B4 30 48 88 90  	DEFB 48,72,136,144,104,4,10,4	;Item graphic data
  138++86B8 68 04 0A 04
  139++86BC
  140++86BC              ; 700..701: Riserva Aria e Game Clock (2 byte)
- 141++86BC              Lost01_CrystalGrottoInitialAir:
+ 141++86BC              Lost01_MagmaGrottoInitialAir:
  142++86BC 3C           	DEFB 60                               ; Riserva aria
  143++86BD
- 144++86BD              Lost01_CrystalGrottoGameClock:
+ 144++86BD              Lost01_MagmaGrottoGameClock:
  145++86BD FC           	DEFB 252                              ; Clock divisore standard
  146++86BE
  147++86BE              ; 702..730: Guardiani Orizzontali (29 byte: 4 slot da 7 byte + terminatore $FF)
- 148++86BE              Lost01_CrystalGrottoHorizontalGuardians:
+ 148++86BE              Lost01_MagmaGrottoHorizontalGuardians:
  149++86BE 46           	DEFB 70							; Guardiano 1: Attr
  150++86BF EA 5C        	DEFW 23786							; Start AttrAddr: Row 7, Col 10
  151++86C1 60           	DEFB 96								; Anim mask
@@ -19197,20 +19197,20 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  158++86DA FF           	DEFB 255								; Terminatore lista guardiani orizzontali
  159++86DB
  160++86DB              ; 731..735: Parametri Speciali di Volo e Guardiani Verticali (5 byte)
- 161++86DB              Lost01_CrystalGrottoAirSpeed:
+ 161++86DB              Lost01_MagmaGrottoAirSpeed:
  162++86DB 00           	DEFB 0                                ; Air speed preset standard
  163++86DC
- 164++86DC              Lost01_CrystalGrottoUnused2:
+ 164++86DC              Lost01_MagmaGrottoUnused2:
  165++86DC 00           	DEFB 0                                ; Riserva
  166++86DD
- 167++86DD              Lost01_CrystalGrottoVGuardians:
+ 167++86DD              Lost01_MagmaGrottoVGuardians:
  168++86DD FF           	DEFB 255                              ; Terminatore: nessun guardiano verticale
  169++86DE
- 170++86DE              Lost01_CrystalGrottoUnused3:
+ 170++86DE              Lost01_MagmaGrottoUnused3:
  171++86DE 00 00        	DEFB 0, 0                             ; Riserva (2 byte)
  172++86E0
  173++86E0              ; 736..767: Grafica Extra (32 byte)
- 174++86E0              Lost01_CrystalGrottoGraphicElement:
+ 174++86E0              Lost01_MagmaGrottoGraphicElement:
  175++86E0 18 3C 7E FF  	DEFB 24,60,126,255,255,126,60,24
  175++86E4 FF 7E 3C 18
  176++86E8 18 3C 7E FF  	DEFB 24,60,126,255,255,126,60,24
@@ -19222,7 +19222,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  179++8700
  180++8700
  181++8700              ; 768..1023: Sprite del Guardiano (256 byte: 8 frame da 16x16 pixel)
- 182++8700              Lost01_CrystalGrottoGraphicGuardian:
+ 182++8700              Lost01_MagmaGrottoGraphicGuardian:
  183++8700 07 E0 0F F0  	DEFB 7,224,15,240,31,248,63,252
  183++8704 1F F8 3F FC
  184++8708 7E 7E 7D BE  	DEFB 126,126,125,190,251,223,255,255
@@ -19288,7 +19288,7 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
  214++87F8 42 42 42 81  	DEFB 66,66,66,129,36,129,24,0
  214++87FC 24 81 18 00
  215++8800
-# file closed: rooms_lost/Lost01_CrystalGrotto.asm
+# file closed: rooms_lost/Lost01_MagmaGrotto.asm
    9+ 8800                  include "../rooms_lost/Lost02_DeepMagmaChamber.asm" ; ID 02 ($8800)
 # file opened: rooms_lost/Lost02_DeepMagmaChamber.asm
    1++8800              ;===========================================================================
