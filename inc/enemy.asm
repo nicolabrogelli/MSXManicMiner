@@ -226,8 +226,8 @@ Enemy_LoadRoom:
 
     ; Se siamo in modalità Lost in the Mine, non applicare le logiche dei boss di Manic Miner
     ld   a, (selected_game_mode)
-    cp   GAME_MODE_MANIC_MINER
-    jp   nz, .not_kong
+    cp   GAME_MODE_LOST_IN_THE_MINE
+    jp   z, .not_kong
 
     ; 4. Controlla se la stanza corrente è Eugene's Lair (Caverna 04)
     ld   hl, (room_ptr)
@@ -1232,8 +1232,8 @@ Kong_CheckSwitches:
 
     ; In modalità Lost in the Mine controlla gli interruttori dedicati
     ld   a, (selected_game_mode)
-    cp   GAME_MODE_MANIC_MINER
-    jp   nz, .check_lost_switches
+    cp   GAME_MODE_LOST_IN_THE_MINE
+    jp   z, .check_lost_switches
 
     ; 1. Controlla se la stanza corrente è una stanza Kong
     ld   hl, (room_ptr)

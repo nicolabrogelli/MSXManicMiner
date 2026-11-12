@@ -8,6 +8,7 @@ title_str_sep:      db "----------------------------"
 title_str_goal:     db "COLLECT ALL KEYS IN CAVERNS "
 title_str_mode_lost:  db "  MODE: < LOST IN THE MINE >"
 title_str_mode_manic: db "  MODE: <   MANIC MINER    >"
+title_str_mode_bw:    db "  MODE: < MANIC MINER B/N  >"
 title_str_start:    db "> > PRESS ENTER TO START < <"
 title_str_ctrl_hdr: db "         CONTROLS:          "
 title_str_ctrl_1:   db " ARROWS: MOVE   SPACE: JUMP "
@@ -28,6 +29,7 @@ ShowTitleScreen:
 
     ; Bordo a nero
     xor  a
+    ld   (title_mode_debounce), a
     call VDP_SetBorderColor
 
     ; Stampa banner titolo
@@ -196,10 +198,15 @@ Title_DrawGameMode:
     ld   a, (selected_game_mode)
     cp   GAME_MODE_MANIC_MINER
     jr   z, .draw_manic
+    cp   GAME_MODE_MANIC_MINER_BW
+    jr   z, .draw_bw
     ld   hl, title_str_mode_lost
     jr   .do_print
 .draw_manic:
     ld   hl, title_str_mode_manic
+    jr   .do_print
+.draw_bw:
+    ld   hl, title_str_mode_bw
 .do_print:
     ld   b, 12
     ld   c, 2
@@ -214,9 +221,10 @@ Title_DrawGameMode:
 ;---------------------------------------------------------------------------
 ; Title_CheckGameModeInput
 ; Controlla le frecce Sinistra e Destra (e Joy 1 / tasti O, P) per selezionare
-; la modalità di gioco:
-;   Sinistra -> Lost in the Mine (GAME_MODE_LOST_IN_THE_MINE = 0)
-;   Destra   -> Manic Miner      (GAME_MODE_MANIC_MINER = 1)
+; la modalità di gioco ciclicamente tra:
+;   - Lost in the Mine (GAME_MODE_LOST_IN_THE_MINE = 0)
+;   - Manic Miner      (GAME_MODE_MANIC_MINER = 1)
+;   - Manic Miner B/N  (GAME_MODE_MANIC_MINER_BW = 2)
 ;---------------------------------------------------------------------------
 Title_CheckGameModeInput:
     push bc
@@ -233,19 +241,19 @@ Title_CheckGameModeInput:
     jr   nz, .chk_right_key
     bit  7, b
     jr   z, .no_input          ; Entrambi premuti -> ignora per evitare conflitti
-    jr   .select_lost
+    jr   .select_prev
 
 .chk_right_key:
     bit  7, b
-    jr   z, .select_manic
+    jr   z, .select_next
 
     ; 2. Controlla tasti O e P (Row 4: Bit 4 = O, Bit 5 = P)
     ld   a, 4
     call SNSMAT
     bit  4, a
-    jr   z, .select_lost
+    jr   z, .select_prev
     bit  5, a
-    jr   z, .select_manic
+    jr   z, .select_next
 
     ; 3. Controlla Joystick Porta 1
     ld   a, 1
@@ -254,33 +262,51 @@ Title_CheckGameModeInput:
     cp   6
     jr   c, .chk_joy_r
     cp   9
-    jr   c, .select_lost
+    jr   c, .select_prev
 .chk_joy_r:
     ; Destra: 2 <= A <= 4
     cp   2
     jr   c, .no_input
     cp   5
-    jr   c, .select_manic
+    jr   c, .select_next
     jr   .no_input
 
-.select_lost:
+.select_next:
+    ld   a, (title_mode_debounce)
+    or   a
+    jr   nz, .done
+    ld   a, 1
+    ld   (title_mode_debounce), a
+
     ld   a, (selected_game_mode)
-    cp   GAME_MODE_LOST_IN_THE_MINE
-    jr   z, .done              ; Già selezionato, nessun ridisegno
-    ld   a, GAME_MODE_LOST_IN_THE_MINE
+    inc  a
+    cp   3
+    jr   c, .set_mode
+    xor  a
+    jr   .set_mode
+
+.select_prev:
+    ld   a, (title_mode_debounce)
+    or   a
+    jr   nz, .done
+    ld   a, 1
+    ld   (title_mode_debounce), a
+
+    ld   a, (selected_game_mode)
+    dec  a
+    cp   $FF
+    jr   nz, .set_mode
+    ld   a, 2
+
+.set_mode:
     ld   (selected_game_mode), a
     call Title_DrawGameMode
     jr   .done
 
-.select_manic:
-    ld   a, (selected_game_mode)
-    cp   GAME_MODE_MANIC_MINER
-    jr   z, .done              ; Già selezionato, nessun ridisegno
-    ld   a, GAME_MODE_MANIC_MINER
-    ld   (selected_game_mode), a
-    call Title_DrawGameMode
-
 .no_input:
+    xor  a
+    ld   (title_mode_debounce), a
+
 .done:
     pop  hl
     pop  de
@@ -555,6 +581,7 @@ TriggerGameOver:
 
     ; Bordo a nero
     xor  a
+    ld   (title_mode_debounce), a
     call VDP_SetBorderColor
 
     ; 2. Pulisci solo l'area di gioco superiore (righe 0..15, $1000 = 4096 byte)
@@ -987,6 +1014,7 @@ TriggerVictory:
 
     ; Bordo a nero
     xor  a
+    ld   (title_mode_debounce), a
     call VDP_SetBorderColor
 
     ld   hl, victory_str_1

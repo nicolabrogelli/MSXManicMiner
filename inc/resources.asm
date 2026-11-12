@@ -29,3 +29,8 @@ RoomsBankTable:
     db 1, 1, 1, 1, 1, 1, 1, 1           ; Stanze 00..07 in Banco 1
     db 1, 1, 1, 1, 1, 1, 1, 1           ; Stanze 08..15 in Banco 1
     db 2, 2, 2, 2                       ; Stanze 16..19 in Banco 2
+
+RoomsBankTableBW:
+    db 4, 4, 4, 4, 4, 4, 4, 4           ; Stanze 00..07 in Banco 4 (B/N)
+    db 4, 4, 4, 4, 4, 4, 4, 4           ; Stanze 08..15 in Banco 4 (B/N)
+    db 5, 5, 5, 5                       ; Stanze 16..19 in Banco 5 (B/N)

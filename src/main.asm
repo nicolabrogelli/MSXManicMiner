@@ -136,5 +136,38 @@ Bank3_Start:
     ENT
 Bank3_End:
 
+; ===========================================================================
+; BANCO 4 (16 KB, mappabile in Pagina 2: $8000..$BFFF)
+; Contiene le Stanze 00..15 di Manic Miner B/N ($8000..$BFFF)
+; ===========================================================================
+Bank4_Start:
+    DISP $8000
+    include "rooms_bw_bank4.asm"
+    ds   $C000 - $
+    ENT
+Bank4_End:
+
+; ===========================================================================
+; BANCO 5 (16 KB, mappabile in Pagina 2: $8000..$BFFF)
+; Contiene le Stanze 16..19 di Manic Miner B/N + Landscape Graphic Data
+; ===========================================================================
+Bank5_Start:
+    DISP $8000
+    include "rooms_bw_bank5.asm"
+    ds   $C000 - $
+    ENT
+Bank5_End:
+
+; ===========================================================================
+; BANCHI 6 & 7 (Padding per allineamento a 128 KB MegaROM Cartridge standard)
+; ===========================================================================
+Bank6_Start:
+    ds   $4000, $FF
+Bank6_End:
+
+Bank7_Start:
+    ds   $4000, $FF
+Bank7_End:
+
 ; --- Allocazione Variabili in RAM ($C000+) ---
     include "vars.asm"

@@ -113,6 +113,14 @@ VDP_ClearScreenBlack:
 ; Input: A = colore Spectrum (0..7)
 ;---------------------------------------------------------------------------
 VDP_SetBorderColor:
+    ld   b, a
+    ld   a, (selected_game_mode)
+    cp   GAME_MODE_MANIC_MINER_BW
+    jr   nz, .not_bw_bdr
+    xor  a
+    ld   b, a
+.not_bw_bdr:
+    ld   a, b
     and  7
     ld   e, a
     ld   d, 0
@@ -138,6 +146,10 @@ VDP_SpectrumAttrToMSXColor:
     push hl
     
     ld   c, a                  ; C = attributo Spectrum originale
+    ld   a, (selected_game_mode)
+    cp   GAME_MODE_MANIC_MINER_BW
+    jr   z, .bw_color_convert
+
     bit  6, c
     ld   b, 0
     jr   z, .no_bright
@@ -174,6 +186,33 @@ VDP_SpectrumAttrToMSXColor:
     pop  de
     or   d                     ; Combina Ink e Paper
     
+    pop  hl
+    pop  de
+    pop  bc
+    ret
+
+.bw_color_convert:
+    ; Modalità Bianco e Nero (MSX SCREEN 2):
+    ; Se l'attributo è 0 (Black on Black) -> Sfondo nero ($11)
+    ld   a, c
+    and  $3F
+    jr   nz, .bw_not_zero
+    ld   a, $11
+    jr   .bw_ret
+
+.bw_not_zero:
+    ld   a, c
+    and  7                     ; Ink
+    jr   z, .bw_ink_is_zero
+    ; Ink è colorato -> Bianco ($F), Paper nero ($1)
+    ld   a, $F1
+    jr   .bw_ret
+
+.bw_ink_is_zero:
+    ; Ink è zero ma Paper è colorato -> Nero su Bianco ($1F)
+    ld   a, $1F
+
+.bw_ret:
     pop  hl
     pop  de
     pop  bc
@@ -267,6 +306,12 @@ VDP_DrawTile:
     jr   nz, .not_crumble_tile
 
     ; È Crumbling Floor (Tile 2):
+    ld   a, (selected_game_mode)
+    cp   GAME_MODE_MANIC_MINER_BW
+    jr   nz, .not_bw_crumble
+    ld   d, $E1                ; Grigio su Nero MSX per Crumbling Floor in B/N
+    jr   .have_tile_color
+.not_bw_crumble:
     ; Nelle stanze dove non è presente lo sfondo nero, Paper deve avere lo sfondo della stanza
     push bc
     ld   b, a                  ; B = colore MSX base di Tile 2
@@ -1960,6 +2005,11 @@ Gfx_InitAirBar:
     ld   a, (hl)
     ld   b, 17
     ld   d, $F6                ; Bianco brillante su Rosso
+    ld   a, (selected_game_mode)
+    cp   GAME_MODE_MANIC_MINER_BW
+    jr   nz, .label_col_ok
+    ld   d, $F1                ; Bianco su Nero in B/N
+.label_col_ok:
     call VDP_PrintChar
     inc  hl
     inc  c
@@ -1991,6 +2041,16 @@ Gfx_InitAirBar:
     or   $40
     out  (VDP_CMD), a
 
+    ld   a, (selected_game_mode)
+    cp   GAME_MODE_MANIC_MINER_BW
+    jr   nz, .not_bw_bar
+    ld   a, c
+    cp   14
+    ld   a, $E1                ; Grigio su Nero per livello basso
+    jr   c, .write_col
+    ld   a, $F1                ; Bianco su Nero per livello normale
+    jr   .write_col
+.not_bw_bar:
     ld   a, c
     cp   14
     ld   a, $F6                ; Bianco su Rosso
@@ -2641,6 +2701,11 @@ Gfx_DrawWillyLifeIcon:
     push hl
 
     ld   d, a                  ; D = Colore MSX
+    ld   a, (selected_game_mode)
+    cp   GAME_MODE_MANIC_MINER_BW
+    jr   nz, .not_bw_life
+    ld   d, $F1                ; Bianco su Nero MSX in B/N
+.not_bw_life:
     push de
 
     ; 1. Testa a Row 21, Col C (HEAD_GRAPH_RIGHT)

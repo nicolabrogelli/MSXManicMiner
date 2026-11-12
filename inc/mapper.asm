@@ -70,19 +70,33 @@ Mapper_SelectRoomBankA:
     push bc
     ld   c, a
 
-    ; Se siamo in modalità Lost in the Mine, tutte le 16 stanze risiedono in Banco 3
+    ; 1. Se siamo in modalità Lost in the Mine, tutte le 16 stanze risiedono in Banco 3
     ld   a, (selected_game_mode)
     cp   GAME_MODE_LOST_IN_THE_MINE
-    jr   nz, .use_classic_bank
-    ld   a, 3                          ; Banco 3 per Lost in the Mine
-    call Mapper_SetBankPage2
-    jr   .done
+    jr   z, .is_lost_bank
 
-.use_classic_bank:
+    ; 2. Se siamo in modalità Manic Miner B/N, usa i Banchi 4 e 5
+    cp   GAME_MODE_MANIC_MINER_BW
+    jr   z, .is_bw_bank
+
+    ; 3. Modalità classica Manic Miner (Banchi 1 e 2)
     ld   b, 0
     ld   hl, RoomsBankTable
     add  hl, bc
     ld   a, (hl)                       ; A = Banco associato (1 o 2)
+    call Mapper_SetBankPage2
+    jr   .done
+
+.is_lost_bank:
+    ld   a, 3                          ; Banco 3 per Lost in the Mine
+    call Mapper_SetBankPage2
+    jr   .done
+
+.is_bw_bank:
+    ld   b, 0
+    ld   hl, RoomsBankTableBW
+    add  hl, bc
+    ld   a, (hl)                       ; A = Banco associato (4 o 5)
     call Mapper_SetBankPage2
 
 .done:

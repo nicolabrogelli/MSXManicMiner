@@ -40,6 +40,11 @@ Gfx_PrintRoomName:
     ld   c, 0                  ; Col 0
     ld   e, 32                 ; 32 caratteri
     ld   d, $71                ; Cyan brillante su Nero MSX
+    ld   a, (selected_game_mode)
+    cp   GAME_MODE_MANIC_MINER_BW
+    jr   nz, .name_col_ok
+    ld   d, $F1                ; Bianco su Nero in B/N
+.name_col_ok:
     call VDP_PrintString
 
     ; Aggiorna anche punteggio e vite
@@ -84,6 +89,11 @@ Gfx_UpdateScoreDisplay:
     ld   c, 0
     ld   e, 32
     ld   d, $B1
+    ld   a, (selected_game_mode)
+    cp   GAME_MODE_MANIC_MINER_BW
+    jr   nz, .score_col_ok
+    ld   d, $F1                ; Bianco su Nero in B/N
+.score_col_ok:
     call VDP_PrintString
 
     pop  ix
