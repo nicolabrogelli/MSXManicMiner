@@ -187,43 +187,46 @@ Lost04_AncientDwarvenForgeGraphicElement:
 	DEFB 0,0,0,0,0,0,0,0
 
 ; 768..1023: Sprite del Guardiano (256 byte: 8 frame da 16x16 pixel)
+; I frame 0..3 (movimento verso destra) e 4..7 (movimento verso sinistra)
+; contengono le 4 fasi di rotazione del telefono rotante (rolling telephone),
+; garantendo coerenza di sprite in entrambe le direzioni di marcia.
 Lost04_AncientDwarvenForgeGraphicGuardian:
-	; Frame 0
-	DEFB 0,0,0,0,63,252,99,198
-	DEFB 235,215,232,23,15,240,7,224
-	DEFB 12,48,11,208,27,216,28,56
-	DEFB 63,252,63,252,63,252,63,252
-	; Frame 1
-	DEFB 60,0,127,192,127,248,99,198
-	DEFB 8,87,8,23,15,247,7,224
-	DEFB 12,48,11,208,27,216,28,56
-	DEFB 63,252,63,252,63,252,63,252
-	; Frame 2
-	DEFB 0,0,0,0,63,252,99,198
-	DEFB 235,215,232,23,15,240,7,224
-	DEFB 12,48,11,208,27,216,28,56
-	DEFB 63,252,63,252,63,252,63,252
-	; Frame 3
-	DEFB 0,60,3,254,31,254,99,198
-	DEFB 234,16,232,16,239,240,7,224
-	DEFB 12,48,11,208,27,216,28,56
-	DEFB 63,252,63,252,63,252,63,252
-	; Frame 4
+	; Frame 0 (Movimento verso destra - fase 0)
 	DEFB 8,0,5,0,8,128,37,0
 	DEFB 72,128,33,0,76,0,51,0
 	DEFB 68,128,68,128,136,64,132,64
 	DEFB 72,128,72,128,51,0,12,0
-	; Frame 5
+	; Frame 1 (Movimento verso destra - fase 1)
 	DEFB 2,0,17,32,10,64,17,32
 	DEFB 10,64,16,32,3,0,12,192
 	DEFB 16,32,16,96,34,144,37,16
 	DEFB 24,32,16,32,12,192,3,0
-	; Frame 6
+	; Frame 2 (Movimento verso destra - fase 2)
 	DEFB 0,64,2,32,4,72,2,36
 	DEFB 4,72,2,4,0,200,3,48
 	DEFB 4,8,4,8,11,68,8,180
 	DEFB 4,8,4,8,3,48,0,192
-	; Frame 7
+	; Frame 3 (Movimento verso destra - fase 3)
+	DEFB 0,68,1,34,2,68,1,34
+	DEFB 2,68,1,2,2,48,0,204
+	DEFB 1,66,1,34,2,17,2,33
+	DEFB 1,18,1,10,0,204,0,48
+	; Frame 4 (Movimento verso sinistra - fase 0)
+	DEFB 8,0,5,0,8,128,37,0
+	DEFB 72,128,33,0,76,0,51,0
+	DEFB 68,128,68,128,136,64,132,64
+	DEFB 72,128,72,128,51,0,12,0
+	; Frame 5 (Movimento verso sinistra - fase 1)
+	DEFB 2,0,17,32,10,64,17,32
+	DEFB 10,64,16,32,3,0,12,192
+	DEFB 16,32,16,96,34,144,37,16
+	DEFB 24,32,16,32,12,192,3,0
+	; Frame 6 (Movimento verso sinistra - fase 2)
+	DEFB 0,64,2,32,4,72,2,36
+	DEFB 4,72,2,4,0,200,3,48
+	DEFB 4,8,4,8,11,68,8,180
+	DEFB 4,8,4,8,3,48,0,192
+	; Frame 7 (Movimento verso sinistra - fase 3)
 	DEFB 0,68,1,34,2,68,1,34
 	DEFB 2,68,1,2,2,48,0,204
 	DEFB 1,66,1,34,2,17,2,33
