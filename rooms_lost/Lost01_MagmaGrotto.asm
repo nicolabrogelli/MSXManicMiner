@@ -54,7 +54,7 @@ Lost01_MagmaGrottoLayout:
 
 ; 512..543: Nome della stanza (32 caratteri ASCII)
 Lost01_MagmaGrottoTile:
-	DEFM "         Crystal Grotto         "
+	DEFM "          Magma Grotto          "
 
 ; 544..615: Definizione delle 8 Tile (9 byte ciascuna: 1 attributo + 8 byte bitmap)
 Lost01_MagmaGrottoBackground:
