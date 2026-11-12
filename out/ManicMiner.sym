@@ -1302,7 +1302,7 @@ Gfx_InitAirBar.write_col: EQU 0x00004C12
 Gfx_InitAirBar.not_bw_bar: EQU 0x00004C09
 VDP_WriteAirColPattern: EQU 0x00004C29
 Gfx_InitAirBar.bar_init: EQU 0x00004BDE
-Gfx_InitAirBar.label_col_ok: EQU 0x00004BD2
+Gfx_InitAirBar.label_col_ok: EQU 0x00004BD1
 Gfx_InitAirBar.label_loop: EQU 0x00004BC4
 air_label_text: EQU 0x00004CAC
 air_timer: EQU 0x0000C063

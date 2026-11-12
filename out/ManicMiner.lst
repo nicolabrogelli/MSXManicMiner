@@ -3195,14 +3195,14 @@ warning[backslash]: File name contains \, use / instead (\ fails on most of the 
 2002+ 4BBF 21 AC 4C         ld   hl, air_label_text
 2003+ 4BC2 0E 00            ld   c, 0
 2004+ 4BC4              .label_loop:
-2005+ 4BC4 7E               ld   a, (hl)
-2006+ 4BC5 06 11            ld   b, 17
-2007+ 4BC7 16 F6            ld   d, $F6                ; Bianco brillante su Rosso
-2008+ 4BC9 3A 4B C0         ld   a, (selected_game_mode)
-2009+ 4BCC FE 02            cp   GAME_MODE_MANIC_MINER_BW
-2010+ 4BCE 20 02            jr   nz, .label_col_ok
-2011+ 4BD0 16 F1            ld   d, $F1                ; Bianco su Nero in B/N
-2012+ 4BD2              .label_col_ok:
+2005+ 4BC4 06 11            ld   b, 17
+2006+ 4BC6 16 F6            ld   d, $F6                ; Bianco brillante su Rosso
+2007+ 4BC8 3A 4B C0         ld   a, (selected_game_mode)
+2008+ 4BCB FE 02            cp   GAME_MODE_MANIC_MINER_BW
+2009+ 4BCD 20 02            jr   nz, .label_col_ok
+2010+ 4BCF 16 F1            ld   d, $F1                ; Bianco su Nero in B/N
+2011+ 4BD1              .label_col_ok:
+2012+ 4BD1 7E               ld   a, (hl)
 2013+ 4BD2 CD 2A 45         call VDP_PrintChar
 2014+ 4BD5 23               inc  hl
 2015+ 4BD6 0C               inc  c

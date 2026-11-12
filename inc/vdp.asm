@@ -2002,7 +2002,6 @@ Gfx_InitAirBar:
     ld   hl, air_label_text
     ld   c, 0
 .label_loop:
-    ld   a, (hl)
     ld   b, 17
     ld   d, $F6                ; Bianco brillante su Rosso
     ld   a, (selected_game_mode)
@@ -2010,6 +2009,7 @@ Gfx_InitAirBar:
     jr   nz, .label_col_ok
     ld   d, $F1                ; Bianco su Nero in B/N
 .label_col_ok:
+    ld   a, (hl)
     call VDP_PrintChar
     inc  hl
     inc  c
