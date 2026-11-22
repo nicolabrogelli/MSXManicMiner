@@ -18,7 +18,7 @@ class PDFBuilder {
         return this.objects.length;
     }
 
-    addPage() { console.log(Page  added, last cursorY: \);
+    addPage() { if (this.currentPage) console.log(Page  ending cursorY: \);
         if (this.currentPage) {
             this.endPage();
         }
@@ -45,7 +45,7 @@ BT
 /F1 7.2 Tf
 0.32 0.38 0.48 rg
 40 816 Td
-(MANIC MINER MSX - ARCHITETTURA DELLA MAPPA, LAYOUT E ASSOCIAZIONE TILE) Tj
+(MANIC MINER MSX - CONFIGURAZIONE DEI NEMICI ED ITEMS DA RACCOGLIERE) Tj
 ET
 `;
         }
@@ -113,32 +113,32 @@ ET
     }
 
     addTitle(text) {
-        this.checkSpace(46);
-        this.drawRect(40, this.cursorY - 21, 515, 23, [0.06, 0.13, 0.26], null);
-        this.drawRect(40, this.cursorY - 23, 515, 2.2, [0.08, 0.58, 0.86], null);
-        this.drawText(text, 50, this.cursorY - 14, '/F2', 10, [1, 1, 1]);
-        this.cursorY -= 32;
+        this.checkSpace(44);
+        this.drawRect(40, this.cursorY - 20, 515, 22, [0.06, 0.13, 0.26], null);
+        this.drawRect(40, this.cursorY - 22, 515, 2.0, [0.08, 0.58, 0.86], null);
+        this.drawText(text, 50, this.cursorY - 13.5, '/F2', 9.8, [1, 1, 1]);
+        this.cursorY -= 30;
     }
 
     addHeading2(text) {
-        this.checkSpace(30);
-        this.drawRect(40, this.cursorY - 14, 515, 17, [0.92, 0.95, 0.98], [0.78, 0.84, 0.92], 0.8);
-        this.drawRect(40, this.cursorY - 14, 3.8, 17, [0.08, 0.48, 0.80], null);
-        this.drawText(text, 50, this.cursorY - 10.5, '/F2', 8.5, [0.07, 0.16, 0.34]);
-        this.cursorY -= 21;
+        this.checkSpace(28);
+        this.drawRect(40, this.cursorY - 13, 515, 16, [0.92, 0.95, 0.98], [0.78, 0.84, 0.92], 0.8);
+        this.drawRect(40, this.cursorY - 13, 3.8, 16, [0.08, 0.48, 0.80], null);
+        this.drawText(text, 50, this.cursorY - 9.8, '/F2', 8.2, [0.07, 0.16, 0.34]);
+        this.cursorY -= 19.5;
     }
 
     addHeading3(text) {
-        this.checkSpace(20);
-        this.drawText(text, 40, this.cursorY, '/F2', 8.2, [0.12, 0.25, 0.50]);
-        this.cursorY -= 12;
+        this.checkSpace(18);
+        this.drawText(text, 40, this.cursorY, '/F2', 8.0, [0.12, 0.25, 0.50]);
+        this.cursorY -= 11.5;
     }
 
-    addParagraph(text, fontSize = 8.0, color = [0.14, 0.14, 0.17], indent = 0) {
+    addParagraph(text, fontSize = 7.8, color = [0.14, 0.14, 0.17], indent = 0) {
         const maxWidth = 515 - indent;
         const words = text.split(' ');
         let currentLine = '';
-        const lineHeight = fontSize * 1.30;
+        const lineHeight = fontSize * 1.28;
 
         for (const word of words) {
             const testLine = currentLine ? currentLine + ' ' + word : word;
@@ -155,16 +155,16 @@ ET
         if (currentLine) {
             this.checkSpace(lineHeight);
             this.drawText(currentLine, 40 + indent, this.cursorY, '/F1', fontSize, color);
-            this.cursorY -= lineHeight + 2.2;
+            this.cursorY -= lineHeight + 2.0;
         }
     }
 
     addBullet(text, level = 0) {
         const indent = 12 + level * 12;
-        this.checkSpace(11);
+        this.checkSpace(10.5);
         const bulletChar = level === 0 ? ">" : "-";
-        this.drawText(bulletChar, 40 + indent - 8, this.cursorY, '/F2', 7.5, [0.08, 0.48, 0.78]);
-        this.addParagraph(text, 7.6, [0.18, 0.18, 0.22], indent);
+        this.drawText(bulletChar, 40 + indent - 8, this.cursorY, '/F2', 7.4, [0.08, 0.48, 0.78]);
+        this.addParagraph(text, 7.5, [0.18, 0.18, 0.22], indent);
     }
 
     addCallout(title, text, type = 'info') {
@@ -182,26 +182,26 @@ ET
         }
 
         const approxLines = Math.ceil(text.length / 98) + 1;
-        const h = approxLines * 9.8 + 17;
-        this.checkSpace(h + 6);
+        const h = approxLines * 9.5 + 16;
+        this.checkSpace(h + 5);
 
         this.drawRect(40, this.cursorY - h, 515, h, boxColor, borderColor, 0.8);
         this.drawRect(40, this.cursorY - h, 3.8, h, borderColor, null);
-        this.drawText(title, 49, this.cursorY - 10.5, '/F2', 7.8, titleColor);
+        this.drawText(title, 49, this.cursorY - 10.0, '/F2', 7.6, titleColor);
 
         const oldY = this.cursorY;
-        this.cursorY -= 19;
-        this.addParagraph(text, 7.3, [0.16, 0.16, 0.20], 9);
-        this.cursorY = oldY - h - 4.5;
+        this.cursorY -= 18;
+        this.addParagraph(text, 7.2, [0.16, 0.16, 0.20], 9);
+        this.cursorY = oldY - h - 4.0;
     }
 
     addCodeBlock(lines) {
-        const lineHeight = 8.8;
-        const blockHeight = lines.length * lineHeight + 8;
-        this.checkSpace(blockHeight + 6);
+        const lineHeight = 8.5;
+        const blockHeight = lines.length * lineHeight + 7;
+        this.checkSpace(blockHeight + 5);
 
         this.drawRect(40, this.cursorY - blockHeight, 515, blockHeight, [0.10, 0.12, 0.16], [0.22, 0.26, 0.33], 0.8);
-        let curY = this.cursorY - 7.5;
+        let curY = this.cursorY - 7.0;
         for (const line of lines) {
             let textColor = [0.84, 0.89, 0.94];
             const trimmed = line.trim();
@@ -212,23 +212,23 @@ ET
             } else if (trimmed.startsWith('call') || trimmed.startsWith('ld') || trimmed.startsWith('cp') || trimmed.startsWith('jr') || trimmed.startsWith('jp') || trimmed.startsWith('ret') || trimmed.startsWith('out')) {
                 textColor = [0.55, 0.80, 0.98]; // Azzurro istruzioni
             }
-            this.drawText(line, 48, curY, '/F3', 6.6, textColor);
+            this.drawText(line, 48, curY, '/F3', 6.4, textColor);
             curY -= lineHeight;
         }
-        this.cursorY -= blockHeight + 4.5;
+        this.cursorY -= blockHeight + 4.0;
     }
 
     addTable(headers, rows, colWidths) {
-        const rowHeight = 12.2;
+        const rowHeight = 11.8;
         const tableHeight = (rows.length + 1) * rowHeight;
-        this.checkSpace(tableHeight + 7);
+        this.checkSpace(tableHeight + 6);
 
         // Header riga
         this.drawRect(40, this.cursorY - rowHeight, 515, rowHeight, [0.12, 0.20, 0.36], null);
 
         let curX = 40;
         for (let i = 0; i < headers.length; i++) {
-            this.drawText(headers[i], curX + 4, this.cursorY - 9.0, '/F2', 6.9, [1, 1, 1]);
+            this.drawText(headers[i], curX + 4, this.cursorY - 8.6, '/F2', 6.7, [1, 1, 1]);
             curX += colWidths[i];
         }
         this.cursorY -= rowHeight;
@@ -242,12 +242,12 @@ ET
             for (let c = 0; c < rows[r].length; c++) {
                 const cellText = String(rows[r][c]);
                 const font = c === 0 ? '/F2' : '/F1';
-                this.drawText(cellText, curX + 4, this.cursorY - 9.0, font, 6.7, [0.14, 0.14, 0.18]);
+                this.drawText(cellText, curX + 4, this.cursorY - 8.6, font, 6.5, [0.14, 0.14, 0.18]);
                 curX += colWidths[c];
             }
             this.cursorY -= rowHeight;
         }
-        this.cursorY -= 4.5;
+        this.cursorY -= 4.0;
     }
 
     buildPDF(outputPath) {
@@ -322,7 +322,7 @@ ET
 const doc = new PDFBuilder();
 
 // =========================================================================
-// PAGINA 1: FRONTESPIZIO & ARCHITETTURA DELLA MAPPA E DELLO SCHERMO MSX
+// PAGINA 1: FRONTESPIZIO & ARCHITETTURA DI MEMORIA
 // =========================================================================
 doc.addPage();
 
@@ -330,293 +330,317 @@ doc.addPage();
 doc.drawRect(40, 696, 515, 104, [0.06, 0.13, 0.26], [0.08, 0.58, 0.86], 1.8);
 doc.drawRect(40, 696, 515, 4.5, [0.08, 0.65, 0.92], null);
 doc.drawText("MANIC MINER MSX - ARCHITETTURA TECNICA", 58, 772, '/F2', 17, [1, 1, 1]);
-doc.drawText("Guida Dettagliata alla Creazione della Mappa, Matrice Layout e Associazione Tile", 58, 751, '/F2', 10.5, [0.2, 0.82, 1.0]);
-doc.drawText("Struttura Dati a 1024 Byte, Decodifica Attributi, Rendering TMS9918A e Gestione VRAM Screen 2", 58, 733, '/F1', 7.8, [0.85, 0.90, 0.96]);
-doc.drawText("Piattaforma target: MSX1 (Z80 @ 3.58 MHz, VDP TMS9918A / V9938, MegaROM ASCII-16)", 58, 717, '/F1', 7.2, [0.65, 0.78, 0.92]);
+doc.drawText("Guida alla Configurazione dei Nemici (Guardiani) e Posizionamento degli Items", 58, 751, '/F2', 10.5, [0.2, 0.82, 1.0]);
+doc.drawText("Case Study Operativo: Analisi e Personalizzazione di 'Lost01_CrystalGrotto.asm'", 58, 733, '/F1', 7.8, [0.85, 0.90, 0.96]);
+doc.drawText("Piattaforma target: MSX1 (Z80 @ 3.58 MHz, VDP TMS9918A Screen 2, Struttura Stanza a 1024 Byte)", 58, 717, '/F1', 7.2, [0.65, 0.78, 0.92]);
 
 doc.cursorY = 682;
 
-doc.addTitle("1. Architettura Globale della Mappa di Gioco su MSX");
-doc.addParagraph("Nel porting MSX di Manic Miner, la mappa di gioco rappresenta lo spazio bidimensionale in cui si muovono il protagonista Miner Willy, i guardiani nemici e gli elementi interattivi. Il mondo e' composto da 20 Caverne storiche, ciascuna memorizzata in una struttura dati rigidamente immutabile e deterministica di esattamente 1024 byte (1 KB). Le caverne risiedono nei banchi MegaROM ASCII-16 (Bank 1: caverne 00..15, Bank 2: caverne 16..19) e vengono mappate nello spazio indirizzi dello Z80 a $8000..$BFFF.");
+doc.addTitle("1. Architettura della Memoria Stanza a 1024 Byte");
+doc.addParagraph("Nel motore di Manic Miner per MSX, ogni caverna e' descritta da un blocco di memoria rigorosamente deterministico di esattamente 1024 byte (1 KB). Questa struttura conserva la compatibilita' binaria diretta con il formato del gioco originale di Matthew Smith per ZX Spectrum, consentendo al motore Z80 su MSX di caricare, interpretare e renderizzare la stanza nel processore video TMS9918A (SCREEN 2).");
 
-doc.addHeading2("1.1 Partizionamento dello Schermo MSX TMS9918A (SCREEN 2)");
-doc.addParagraph("Il chip video TMS9918A opera in SCREEN 2 (Graphic Mode 2) con una risoluzione complessiva di 256x192 pixel, organizzata in una griglia di 32 colonne orizzontali per 24 righe verticali di blocchi (caratteri) da 8x8 pixel, per un totale di 768 celle a schermo. Lo schermo e' funzionalmente diviso in due macro-aree distinte:");
+doc.addParagraph("All'interno di questo blocco di 1024 byte, i nemici (denominati 'Guardiani') e gli oggetti collezionabili (gli 'Items', ovvero le chiavi/gioielli necessari ad aprire il portale d'uscita) occupano aree di memoria ad offset fissi. Conoscere l'esatta collocazione di questi byte e' indispensabile per creare nuove stanze o modificare quelle esistenti senza alterare la dimensione complessiva del file.");
 
-const screenHeaders = ["Regione Video", "Coordinate Griglia", "Risoluzione Pixel", "Contenuto e Ruolo Funzionale nel Motore"];
-const screenWidths = [95, 95, 85, 240];
-const screenRows = [
-    ["Area Gioco (Mappa)", "Righe 0..15, Col 0..31", "256 x 128 pixel", "La Caverna attiva (512 celle 8x8). Qui avvengono tutte le collisioni, salti, nemici, nastri e oggetti."],
-    ["HUD - Nome Stanza", "Riga 16, Col 0..31", "256 x 8 pixel", "Visualizzazione del nome della caverna (stringa ASCII a 32 caratteri da OFFSET_ROOM_NAME)."],
-    ["HUD - Barra Aria", "Riga 17, Col 0..31", "256 x 8 pixel", "Indicatore dinamico dell'ossigeno residuo (Air Bar), aggiornato a ogni ciclo del timer di gioco."],
-    ["HUD - Punteggio/Vite", "Righe 18..23, Col 0..31", "256 x 48 pixel", "Punteggio High Score e Score attuale, icone delle vite di Willy e banner con messaggio scorrevole."]
+const memHeaders = ["Sezione / Etichetta Room", "Offset", "Dimensione", "Ruolo Funzionale e Descrizione nel Motore"];
+const memWidths = [150, 55, 60, 250];
+const memRows = [
+    ["OFFSET_ITEMS", "629..654", "26 Byte", "Tabella degli Items (fino a 5 item da 5B ciascuno + terminatore $FF)."],
+    ["OFFSET_PORTAL", "655..691", "37 Byte", "Definizione del portale di uscita (colore, grafica animata, indirizzi)."],
+    ["OFFSET_ITEM_GRAPHIC", "692..699", "8 Byte", "Bitmap monocromatica 8x8 dell'oggetto collezionabile della caverna."],
+    ["OFFSET_INITIAL_AIR / CLOCK", "700..701", "2 Byte", "Riserva d'aria iniziale e divisore di clock del timer."],
+    ["OFFSET_H_GUARDIANS", "702..730", "29 Byte", "Guardiani Orizzontali: fino a 4 nemici da 7B ciascuno + terminatore $FF."],
+    ["OFFSET_AIR_SPEED / UNUSED", "731..732", "2 Byte", "Preset traiettoria del salto e riserva."],
+    ["OFFSET_V_GUARDIANS", "733..735", "3 Byte (min)", "Guardiani Verticali ($FF terminatore se assenti, o record da 7B)."],
+    ["OFFSET_EXTRA_GRAPHIC", "736..767", "32 Byte", "Grafica decorativa extra o elementi speciali di caverna."],
+    ["OFFSET_GUARDIAN_GRAPHICS", "768..1023", "256 Byte", "Sprite 16x16 dei Guardiani (8 frame di animazione da 32 byte ciascuno)."]
 ];
-doc.addTable(screenHeaders, screenRows, screenWidths);
+doc.addTable(memHeaders, memRows, memWidths);
 
-doc.addHeading2("1.2 La Struttura Dati di una Caverna a 1024 Byte");
-doc.addParagraph("Ogni caverna possiede all'inizio della propria tabella i 512 byte che ne formano il Layout geometrico e a offset 544 le definizioni delle 8 Tile usate per costruirla:");
-
-const structHeaders = ["Offset (Dec)", "Dimensione", "Etichetta Simbolica", "Descrizione Funzionale"];
-const structWidths = [65, 55, 135, 260];
-const structRows = [
-    ["0..511", "512 Byte", "OFFSET_LAYOUT", "Matrice 16x32 delle celle di gioco (contiene byte attributo Spectrum)"],
-    ["512..543", "32 Byte", "OFFSET_ROOM_NAME", "Nome della stanza per la riga 16 dell'HUD (testo ASCII 32 byte)"],
-    ["544..615", "72 Byte", "OFFSET_TILES", "8 definizioni di tile (9 byte cad.: 1 attr + 8 byte bitmap)"],
-    ["616..622", "7 Byte", "OFFSET_POS_WILLY", "Spawn iniziale Willy: coordinata Y*2, frame, direzione, puntatore buffer"],
-    ["623..626", "4 Byte", "OFFSET_CONVEYOR_DATA", "Direzione (0=sx, 1=dx), locazione video e lunghezza nastro trasportatore"],
-    ["627", "1 Byte", "OFFSET_BORDER_COLOR", "Colore hardware del bordo MSX (registro VDP 7, 0..15)"],
-    ["628", "1 Byte", "OFFSET_APEX_PAUSE", "Pausa in frame all'apice del salto verticale (default 3 frame)"],
-    ["629..654", "26 Byte", "OFFSET_ITEMS", "Fino a 5 oggetti raccoglibili (5 byte ciascuno + terminatore 255)"],
-    ["655..691", "37 Byte", "OFFSET_PORTAL", "Attributo colore, 32 byte bitmap (4 frame animati) e coordinate portale"],
-    ["692..699", "8 Byte", "OFFSET_ITEM_GRAPHIC", "Bitmap 8x8 dell'oggetto raccoglibile (chiave) specifico della caverna"],
-    ["700..735", "36 Byte", "Air, Clock & Nemici", "Riserva aria, velocita timer, guardiani orizzontali e verticali"],
-    ["736..1023", "288 Byte", "Grafiche Extra/Boss", "Bitmap decorativi, elementi extra del boss e sprite guardiani (256B)"]
-];
-doc.addTable(structHeaders, structRows, structWidths);
-
-doc.addCallout("ALLINEAMENTO RIGOROSO DEI 1024 BYTE",
-    "La dimensione di ciascun file di stanza (rooms/*.asm) e' tassativamente fissata a 1024 byte ($0400). Questa geometria fissa consente al motore Z80 di calcolare istantaneamente l'indirizzo di qualsiasi stanza con un semplice shift aritmetico (Room_Address = Base + Room_ID * 1024) e garantisce che gli offset interni rimangano identici per tutte le 20 caverne.",
+doc.addCallout("Regola Aurea della Dimensione (1024 Byte Esatti)", 
+    "Qualsiasi modifica a una stanza deve preservare rigidamente la dimensione complessiva di 1024 byte. Se si aggiunge o rimuove un nemico o un item, non si deve mai aggiungere o togliere byte dal file: si devono compilare gli slot gia' predisposti (29 byte per i guardiani orizzontali, 26 byte per gli item) regolando opportunamente i byte terminatori ($FF).", 
     "warn"
 );
 
 // =========================================================================
-// PAGINA 2: COME VIENE CREATO IL LAYOUT (OFFSET 0..511)
+// PAGINA 2: CONFIGURAZIONE DEI NEMICI (GUARDIANI ORIZZONTALI)
 // =========================================================================
 doc.addPage();
 
-doc.addTitle("2. Creazione e Struttura del Layout (Offset 0..511 - 512 Byte)");
-doc.addParagraph("Il Layout e' la matrice bidimensionale che descrive l'intera planimetria della caverna. Occupa i primi 512 byte di ciascun file di stanza e copre esattamente le 16 righe per 32 colonne dell'area giocabile (16 * 32 = 512 blocchi).");
+doc.addTitle("2. I Byte del Nemico: Guardiani Orizzontali (OFFSET_H_GUARDIANS)");
+doc.addParagraph("I guardiani orizzontali sono le creature mobili che pattugliano avanti e indietro una specifica piattaforma o riga della stanza. L'area dei guardiani orizzontali (offset 702..730) e' ampia esattamente 29 byte ed e' strutturata per ospitare fino a 4 record da 7 byte ciascuno, seguiti da un byte terminatore 255 ($FF).");
 
-doc.addHeading2("2.1 Coordinate della Griglia e Mappatura Spaziale");
-doc.addBullet("Indice Cella nel Buffer (Row-Major): Offset = (Row * 32) + Col, con Row da 0 a 15 e Col da 0 a 31.");
-doc.addBullet("Coordinate Pixel nello Schermo: Posizione X = Col * 8 (da 0 a 248), Posizione Y = Row * 8 (da 0 a 120).");
-doc.addBullet("Celle Perimetrali: Di norma la Colonna 0 e la Colonna 31 sono interamente composte da blocchi Muro (Tile 3) per creare i confini fisici laterali, mentre la Riga 15 ospita il pavimento inferiore.");
+doc.addHeading2("2.1 Anatomia Dettagliata dei 7 Byte di un Guardiano Orizzontale");
+doc.addParagraph("Ogni singolo guardiano e' configurato da una sequenza immutabile di 7 byte consecutivi:");
 
-doc.addHeading2("2.2 Il 'Segreto' della Codifica Storica di Matthew Smith");
-doc.addParagraph("Nei moderni motori a griglia (tilemap), ogni cella memorizza direttamente l'indice del blocco (ad esempio 0 per sfondo, 1 per pavimento, 3 per muro). In Manic Miner per ZX Spectrum, tuttavia, Matthew Smith adotto' una soluzione geniale dettata dall'architettura video ULA:");
-doc.addParagraph("Ciascun byte della matrice di 512 byte NON CONTIENE UN INDICE (0..7), MA IL BYTE DI ATTRIBUTO DI COLORE SPECTRUM DEL TILE CORRISPONDENTE! Sullo Spectrum, la memoria video conteneva una mappa di attributi a 22528 ($5800). Scrivendo direttamente i colori nella matrice di livello, il gioco poteva copiare l'intero blocco di 512 byte direttamente nella memoria colore con una velocissima istruzione LDIR dello Z80!");
-
-doc.addHeading2("2.3 Esempio Reale: Central Cavern Layout");
-doc.addParagraph("Osservando le prime righe di CentralCavernLayout in rooms/CentralCavern.asm si notano i seguenti valori numerici:");
-doc.addCodeBlock([
-    "; Da rooms/CentralCavern.asm - Primi byte di CentralCavernLayout:",
-    "CentralCavernLayout:",
-    "    DEFB 22, 0, 0, 0, 0, 0, 0, 0    ; Riga 0: Col 0 = Muro (22), Col 1..7 = Sfondo (0)",
-    "    DEFB 0,  0, 0, 5, 0, 0, 0, 0    ; Riga 0: Col 11 = Nasty 2 (5)",
-    "    ...",
-    "    DEFB 22, 66, 66, 66, 66, 66, 2, 2 ; Riga 5: Muro (22), Pavimento solido (66), Crumble (2)",
-    "    ...",
-    "    DEFB 22, 66, 66, 66, 66, 0, 0, 0",
-    "    DEFB 4,  4,  4,  4,  4,  4,  4, 4 ; Riga 9: Nastro trasportatore Conveyor (4)"
-]);
-doc.addParagraph("Ciascuno di questi numeri (22, 66, 2, 4, 68, 5, 0) corrisponde ESATTAMENTE al primo byte (byte attributo) dichiarato nelle definizioni delle 8 tile all'offset 544 della stanza!");
-
-doc.addHeading2("2.4 La Routine di Decodifica: UnpackRoomLayout");
-doc.addParagraph("Poiche' l'MSX non possiede una memoria attributi a byte unico in stile Spectrum ma gestisce SCREEN 2 con pattern e colori separati per scanline, il motore MSX Manic Miner all'ingresso nella caverna decodifica la matrice grezza in un buffer RAM ad accesso rapido chiamato unpacked_layout (512 byte), trasformando ciascun attributo in un indice logico pulito da 0 a 7:");
-
-doc.addCodeBlock([
-    "; Da inc/vdp.asm - Decodifica dei 512 byte attributo in unpacked_layout (0..7):",
-    "UnpackRoomLayout:",
-    "    ld   ix, (room_ptr) : ld de, OFFSET_TILES : add ix, de ; IX = puntatore alle 8 tile",
-    "    ld   hl, (room_ptr) : ld de, unpacked_layout : ld bc, 512",
-    ".byte_loop:",
-    "    ld   a, (hl)               ; Legge il byte attributo dal layout della caverna",
-    "    inc  hl",
-    "    cp   (ix + 0*9) : jr z, .is_bg        ; Match con Tile 0 (Background)?",
-    "    cp   (ix + 3*9) : jr z, .is_wall      ; Match con Tile 3 (Wall)?",
-    "    cp   (ix + 1*9) : jr z, .is_floor     ; Match con Tile 1 (Floor)?",
-    "    cp   (ix + 2*9) : jr z, .is_crumbling ; Match con Tile 2 (Crumbling Floor)?",
-    "    cp   (ix + 4*9) : jr z, .is_conveyor  ; Match con Tile 4 (Conveyor)?",
-    "    cp   (ix + 5*9) : jr z, .is_nasty1    ; Match con Tile 5 (Nasty 1)?",
-    "    cp   (ix + 6*9) : jr z, .is_nasty2    ; Match con Tile 6 (Nasty 2)?",
-    "    cp   (ix + 7*9) : jr z, .is_extra     ; Match con Tile 7 (Extra)?",
-    ".is_bg:        xor a : jr .store_cell     ; A = 0 (Background)",
-    ".is_floor:     ld a, 1 : jr .store_cell   ; A = 1 (Floor)",
-    ".is_crumbling: ld a, 2 : jr .store_cell   ; A = 2 (Crumbling)",
-    ".is_wall:      ld a, 3 : jr .store_cell   ; A = 3 (Wall)",
-    ".is_conveyor:  ld a, 4 : jr .store_cell   ; A = 4 (Conveyor)",
-    ".is_nasty1:    ld a, 5 : jr .store_cell   ; A = 5 (Nasty 1)",
-    ".is_nasty2:    ld a, 6 : jr .store_cell   ; A = 6 (Nasty 2)",
-    ".is_extra:     ld a, 7                   ; A = 7 (Extra)",
-    ".store_cell:   ld (de), a : inc de : dec bc : ld a, b : or c : jr nz, .byte_loop : ret"
-]);
-
-doc.addCallout("IL BUFFER UNPACKED_LAYOUT: IL CUORE DELLA FISICA",
-    "Il buffer RAM unpacked_layout (512 byte) generato da UnpackRoomLayout e' la matrice interrogata costantemente dal motore fisico: GetCellFromUnpacked legge istantaneamente la tipologia della cella sotto i piedi o ai lati di Willy per verificare salti, cadute, collisioni contro muri, trascinamento su nastri o morte istantanea contro i pericoli.",
-    "tip"
-);
-
-// =========================================================================
-// PAGINA 3: COME LE TILES VENGONO ASSOCIATE (OFFSET 544..615)
-// =========================================================================
-doc.addPage();
-
-doc.addTitle("3. Definizione e Associazione delle Tile (Offset 544..615 - 72 Byte)");
-doc.addParagraph("Ciascuna caverna possiede all'offset 544 una tabella compatta di esattamente 72 byte composta da 8 definizioni di tile. Ogni singola tile occupa esattamente 9 byte consecutivi ed e' strutturata in due parti indivisibili:");
-doc.addBullet("Byte 0: Byte di Attributo Colore (formato ZX Spectrum: Flash, Bright, Paper 0..7, Ink 0..7).");
-doc.addBullet("Byte 1..8: Bitmap Monocromatico 8x8 (8 byte, 1 byte per riga di scansione: 1 = Ink, 0 = Paper).");
-
-doc.addHeading2("3.1 Le 8 Categorie Standard di Tile (ID 0..7)");
-doc.addParagraph("Il motore Manic Miner associa univocamente ciascuno degli 8 slot a un comportamento comportamentale fisso:");
-
-const tileTypeHeaders = ["ID", "Nome Tile", "Offset", "Comportamento Fisico, Collisioni e Interazione"];
-const tileTypeWidths = [24, 88, 58, 345];
-const tileTypeRows = [
-    ["0", "Background", "+0 (544)", "Spazio vuoto/Aria: completamente privo di solidita'. Willy e nemici lo attraversano liberamente."],
-    ["1", "Floor", "+9 (553)", "Pavimento solido calpestabile: arresta la caduta di Willy; consente la camminata e la rincorsa per i salti."],
-    ["2", "Crumbling Floor", "+18 (562)", "Pavimento sgretolabile: solido finche' calpestato; si erode riga per riga (8 stadi) fino a scomparire."],
-    ["3", "Wall", "+27 (571)", "Muro solido perimetrale o interno: blocca la camminata orizzontale e respinge Willy nei salti verso l'alto."],
-    ["4", "Conveyor", "+36 (580)", "Nastro trasportatore: piattaforma solida che spinge attivamente Willy a sinistra o a destra ed e' animata."],
-    ["5", "Nasty 1", "+45 (589)", "Pericolo statico letale di tipo 1 (es. spine, fuoco, stalagmiti): contatto letale immediato per Willy."],
-    ["6", "Nasty 2", "+54 (598)", "Pericolo statico letale di tipo 2 (es. gocce acide, stalattiti a soffitto, punte capovolte): letale al contatto."],
-    ["7", "Extra / Special", "+63 (607)", "Tile speciale polimorfo: funge da interruttore/leva (Kong Beast), o da pavimento solido aggiuntivo."]
+const gByteHeaders = ["Byte", "Tipo Dato", "Nome Parametro", "Descrizione Funzionale e Codifica dei Bit"];
+const gByteWidths = [45, 55, 115, 300];
+const gByteRows = [
+    ["Byte 0", "DEFB", "Attr / Flags", "Bit 7 = Velocita' (0 = normale 1px/frame; 1 = lenta, muove a frame alterni).\nBit 6 = Bright (+64). Bits 5..3 = Paper (sfondo). Bits 2..0 = Ink (colore dello sprite).\nValori speciali: 0 = slot disattivato/saltato; $FF (255) = fine lista guardiani."],
+    ["Byte 1", "DEFW (Low)", "AttrAddr Low", "Byte basso dell'indirizzo base Spectrum di spawn (23552 + Row*32 + Col)."],
+    ["Byte 2", "DEFW (High)", "AttrAddr High", "Byte alto dell'indirizzo base Spectrum di spawn."],
+    ["Byte 3", "DEFB", "Anim Mask", "Maschera/fase del ciclo d'animazione (convenzionalmente 96 o 104 in Manic Miner)."],
+    ["Byte 4", "DEFB", "Initial Frame / Dir", "Frame iniziale e direzione: 0..3 = muove a DESTRA (0=primo frame dx).\n4..7 = muove a SINISTRA (7=primo frame sx, 4=ultimo frame sx prima dell'inversione)."],
+    ["Byte 5", "DEFB", "Min Col Limit", "Colonna minima di pattugliamento (0..31). Moltiplicata per 8 dal motore.\nQuando il nemico moving-left raggiunge Min Col con frame 4, inverte la marcia."],
+    ["Byte 6", "DEFB", "Max Col Limit", "Colonna massima di pattugliamento (0..31). Moltiplicata per 8 dal motore.\nQuando il nemico moving-right raggiunge Max Col con frame 3, inverte la marcia."]
 ];
-doc.addTable(tileTypeHeaders, tileTypeRows, tileTypeWidths);
+doc.addTable(gByteHeaders, gByteRows, gByteWidths);
 
-doc.addHeading2("3.2 Esempi Comparativi di Definizione Tile in Assembly Z80");
-doc.addParagraph("Confrontiamo le definizioni dei blocchi in due caverne dalle caratteristiche cromatiche e ambientali opposte:");
+doc.addHeading2("2.2 Calcolo dell'Indirizzo di Spawn (AttrAddr)");
+doc.addParagraph("Lo Z80 calcola la posizione iniziale a schermo (StartX e StartY in pixel) a partire dalla Word a 16 bit AttrAddr (Byte 1 e 2). L'indirizzo simula il buffer attributi dello ZX Spectrum collocato all'indirizzo base 23552 ($5C00):");
 
-doc.addCodeBlock([
-    "; --- Caverna 00: Central Cavern (Sfondo Nero, Pavimenti Gialli, Pareti Rosse) ---",
-    "CentralCavernBackground:     DEFB 0,  0,0,0,0,0,0,0,0                     ; Attr 0 (Nero)",
-    "CentralCavernFloor:          DEFB 66, 255,255,219,110,197,64,0,0         ; Attr 66 (Bright 1, Ink 2)",
-    "CentralCavernCrumblingFloor: DEFB 2,  255,219,165,36,82,32,8,0            ; Attr 2 (Ink 2 Rosso)",
-    "CentralCavernWall:           DEFB 22, 34,255,136,255,34,255,136,255      ; Attr 22 (Paper 2, Ink 6)",
-    "CentralCavernConveyor:       DEFB 4,  240,102,240,102,0,153,255,0         ; Attr 4 (Ink 4 Verde)",
-    "CentralCavernNasty1:         DEFB 68, 68,40,148,81,53,214,88,16          ; Attr 68 (Bright 1, Ink 4)",
-    "CentralCavernNasty2:         DEFB 5,  255,254,126,124,76,76,8,8           ; Attr 5 (Ink 5 Ciano)",
-    "CentralCavernExtra:          DEFB 0,  0,0,0,0,0,0,0,0                     ; Non utilizzato (Attr 0)",
+doc.addBullet("Formula Diretta (da Coordinate a Word): AttrAddr = 23552 + (Row * 32) + Col");
+doc.addBullet("Row (0..15): Riga verticale della stanza (blocco 8x8). Poiche' lo sprite e' alto 16 pixel (2 blocchi), Row rappresenta la riga superiore dello sprite. Pixel Y = Row * 8.");
+doc.addBullet("Col (0..31): Colonna orizzontale della stanza (blocco 8x8). Pixel X = Col * 8.");
+doc.addBullet("Formula Inversa: Offset = AttrAddr - 23552; Row = Math.floor(Offset / 32); Col = Offset % 32.");
+
+doc.addHeading2("2.3 Analisi del Nemico in 'Lost01_CrystalGrotto.asm'");
+doc.addParagraph("Esaminiamo il codice effettivo della stanza 01 (Crystal Grotto):");
+
+const gCodeLines = [
+    "; 702..730: Guardiani Orizzontali (29 byte totali)",
+    "Lost01_CrystalGrottoHorizontalGuardians:",
+    "    DEFB 70               ; Byte 0: Giallo Brillante (64+6), velocita' normale (Bit 7 = 0)",
+    "    DEFW 23818            ; Byte 1-2: AttrAddr -> 23552 + 8*32 + 10 = 23818 (Row 8, Col 10)",
+    "    DEFB 96               ; Byte 3: Anim mask standard",
+    "    DEFB 0                ; Byte 4: Frame iniziale 0 (direzione DESTRA)",
+    "    DEFB 7                ; Byte 5: Limite sinistro = Colonna 7 (56 pixel)",
+    "    DEFB 23               ; Byte 6: Limite destro   = Colonna 23 (184 pixel)",
     "",
-    "; --- Caverna 04: Eugene's Lair (Sfondo Rosso Paper 2, Pavimenti Ciano, Pareti Gialle) ---",
-    "EugeneLairBackground:        DEFB 16, 0,0,0,0,0,0,0,0                     ; Attr 16 (Paper 2 Rosso, Ink 0)",
-    "EugeneLairFloor:             DEFB 21, 255,255,219,110,197,64,0,0         ; Attr 21 (Paper 2, Ink 5 Ciano)",
-    "EugeneLairCrumblingFloor:    DEFB 20, 255,219,165,36,82,32,8,0            ; Attr 20 (Paper 2, Ink 4 Verde)",
-    "EugeneLairWall:              DEFB 46, 34,255,136,255,34,255,136,255      ; Attr 46 (Paper 5, Ink 6 Giallo)",
-    "EugeneLairConveyor:          DEFB 86, 252,102,252,102,0,0,0,0            ; Attr 86 (Bright 1, Paper 2, Ink 6)",
-    "EugeneLairNasty1:            DEFB 22, 68,40,148,81,53,214,88,16          ; Attr 22 (Paper 2, Ink 6)",
-    "EugeneLairNasty2:            DEFB 19, 126,60,28,24,24,8,8,8               ; Attr 19 (Stalattite letale)",
-    "EugeneLairExtra:             DEFB 0,  0,0,0,0,0,0,0,0                     ; Non utilizzato"
-]);
+    "    DEFB 255, 0, 0, 0, 0, 0, 0  ; Slot 2 (inutilizzato: $FF iniziale blocca il parsing)",
+    "    DEFB 0, 0, 0, 0, 0, 0, 0    ; Slot 3 (inutilizzato)",
+    "    DEFB 0, 0, 0, 0, 0, 0, 0    ; Slot 4 (inutilizzato)",
+    "    DEFB 255                    ; Terminatore finale lista (Offset 730)"
+];
+doc.addCodeBlock(gCodeLines);
 
-doc.addHeading2("3.3 Il Principio di Associazione Biunivoca Layout <-> Tile");
-doc.addParagraph("L'associazione tra la cella del layout e la sua rappresentazione a video e' RIGIDAMENTE BIUNIVOCA ed e' legata dal byte di attributo. Se un designer desidera inserire un muro a coordinate (Row 10, Col 15), deve scrivere nella corrispondente posizione del layout il valore dell'attributo dichiarato nel Wall di quella caverna (es. 22 per Central Cavern o 46 per Eugene's Lair).");
-
-doc.addCallout("REGOLA CRITICA DI COERENZA DEI COLORI",
-    "Se si cambia il colore di una tile modificandone il byte 0 a OFFSET_TILES senza aggiornare TUTTE le occorrenze di quel valore nella matrice di layout a 512 byte, UnpackRoomLayout non trovera' alcuna corrispondenza, interpretando le celle orfane come Tile 0 (Sfondo vuoto). Di conseguenza, muri e pavimenti risulteranno invisibili e non solidi, facendo precipitare Willy nel vuoto!",
-    "warn"
-);
+doc.addParagraph("In questa caverna, il guardiano spawna a X=80 (Col 10*8) e Y=64 (Row 8*8). I suoi piedi poggiano esattamente sul pavimento di cristallo a Row 10. Si muove verso destra fino alla colonna 23 (pixel 184), dove rimbalza tornando indietro verso la colonna 7 (pixel 56).");
 
 // =========================================================================
-// PAGINA 4: RENDERING SU MSX SCREEN 2 E VRAM MAPPING
+// PAGINA 3: GESTIONE DI PIU' NEMICI NELLA STANZA
 // =========================================================================
 doc.addPage();
 
-doc.addTitle("4. Rendering su MSX SCREEN 2 e Gestione VRAM (TMS9918A)");
-doc.addParagraph("Il chip video TMS9918A presenta differenze architetturali profonde rispetto allo Spectrum ULA. Comprendere come il motore converte l'attributo unico in memoria video MSX e' indispensabile per padroneggiare la creazione della mappa.");
+doc.addTitle("3. Gestione di Piu' Nemici nella Stessa Stanza (Multi-Guardian)");
+doc.addParagraph("Una delle domande piu' frequenti nella progettazione dei livelli e': 'Come possiamo inserire piu' di un nemico nella stessa caverna?'. Il motore di Manic Miner gestisce nativamente fino a 4 guardiani orizzontali per stanza, memorizzati in sequenza nei 4 slot dell'array da 29 byte.");
 
-doc.addHeading2("4.1 Confronto Architetturale: ZX Spectrum ULA vs MSX TMS9918A");
-doc.addBullet("ZX Spectrum: La memoria colore e' una griglia di attributi 32x24 a 1 byte per cella. Tutti gli 8 pixel orizzontali e verticali della cella condividono lo stesso Ink e Paper.");
-doc.addBullet("MSX TMS9918A (SCREEN 2): La VRAM e' divisa in tre banchi di 8 righe (0..7, 8..15, 16..23). In SCREEN 2, OGNI SINGOLA SCANLINE ORIZZONTALE possiede il proprio byte di colore (Ink alto nibble, Paper basso nibble). Ogni blocco 8x8 richiede quindi 8 byte di dati bitmap nella PGT e 8 byte di attributi colore nella PCT!");
+doc.addHeading2("3.1 Meccanismo di Caricamento nel Motore (inc/enemy.asm)");
+doc.addParagraph("All'ingresso nella stanza, la routine Enemy_LoadRoom esegue un ciclo da 1 a 4 leggendo i record di 7 byte. Il controllo chiave sul Byte 0 stabilisce lo stato dello slot:");
+doc.addBullet("Se Byte 0 == $FF (255): il parser interrompe immediatamente la scansione dei guardiani orizzontali.");
+doc.addBullet("Se Byte 0 == 0: lo slot viene considerato inattivo e saltato, avanzando di 7 byte al prossimo slot.");
+doc.addBullet("Se Byte 0 != 0 e != $FF: il guardiano viene attivato e caricato nella tabella RAM ActiveEnemies (che dispone di 8 slot totali, 4 per orizzontali e 4 per verticali).");
 
-doc.addHeading2("4.2 Mappa di Allocazione VRAM in SCREEN 2");
-const vramHeaders = ["Tabella VRAM", "Indirizzo Inizio", "Dimensione", "Funzione nel Rendering della Mappa"];
-const vramWidths = [125, 80, 65, 245];
-const vramRows = [
-    ["PGT (Pattern Generator)", "$0000..$17FF", "6144 Byte", "Memorizza i bitmap monocromatici 8x8 di ciascuna cella (1 bit per pixel)."],
-    ["PNT (Pattern Name Table)", "$1800..$1AFF", "768 Byte", "Puntatori ai pattern. Pre-inizializzata a 0..255 ciclico per ciascuno dei 3 terzi."],
-    ["PCT (Pattern Color Table)", "$2000..$37FF", "6144 Byte", "Memorizza 8 byte di colore (Ink/Paper per ciascuna scanline) per ogni cella."],
-    ["SAT (Sprite Attribute)", "$1B00..$1B7F", "128 Byte", "Coordinate Y, X, pattern e colore dei 32 sprite hardware (Willy e nemici)."],
-    ["SPT (Sprite Pattern)", "$3800..$3FFF", "2048 Byte", "Generatori dei pattern 16x16 per gli sprite di Miner Willy e dei guardiani."]
+doc.addHeading2("3.2 Regole Fondamentali per Stanze con Piu' Nemici");
+doc.addBullet("Grafica Condivisa: Tutti i guardiani orizzontali della stessa caverna condividono lo stesso set di 8 frame di animazione 16x16 (256 byte situati a OFFSET_GUARDIAN_GRAPHICS, offset 768..1023). Hanno percio' la stessa silhouette grafica.");
+doc.addBullet("Colori Indipendenti: Ciascun guardiano ha il proprio Byte 0, quindi il Nemico 1 puo' essere Giallo (70), il Nemico 2 Verde (68) e il Nemico 3 Cyan (69).");
+doc.addBullet("Velocita' Indipendenti: Impostando il bit 7 di Byte 0 (+128), un nemico puo' muoversi a velocita' dimezzata mentre un altro viaggia a velocita' normale.");
+doc.addBullet("Altezze e Percorsi Indipendenti: Ciascun nemico ha la sua riga (Row) e le sue colonne Min Col e Max Col.");
+
+doc.addHeading2("3.3 Esempio Pratico: Due Nemici in 'Lost01_CrystalGrotto.asm'");
+doc.addParagraph("Supponiamo di voler aggiungere un secondo nemico: un guardiano Cyan brillante (69), lento (bit 7 attivo: 69+128=197), posizionato sulla piattaforma inferiore a Row 12, che pattuglia tra la colonna 2 e la colonna 18, muovendosi inizialmente verso sinistra (Frame 7). Modificheremo la sezione come segue:");
+
+const gMultiCodeLines = [
+    "; Esempio di configurazione con 2 Guardiani Orizzontali (29 byte esatti)",
+    "Lost01_CrystalGrottoHorizontalGuardians:",
+    "    ; --- GUARDIANO 1: Giallo brillante, veloce, riga 8, pattuglia Col 7..23 ---",
+    "    DEFB 70               ; Colore Giallo brillante (70), velocita' normale",
+    "    DEFW 23818            ; Spawn: Row 8, Col 10 (23552 + 8*32 + 10 = 23818)",
+    "    DEFB 96               ; Anim mask",
+    "    DEFB 0                ; Frame 0 (parte verso DESTRA)",
+    "    DEFB 7                ; Min Col: 7",
+    "    DEFB 23               ; Max Col: 23",
+    "",
+    "    ; --- GUARDIANO 2: Cyan brillante, LENTO (+128), riga 12, pattuglia Col 2..18 ---",
+    "    DEFB 197              ; Colore Cyan brillante (69) + Lento (128) = 197",
+    "    DEFW 23938            ; Spawn: Row 12, Col 2 (23552 + 12*32 + 2 = 23938)",
+    "    DEFB 96               ; Anim mask",
+    "    DEFB 7                ; Frame 7 (parte verso SINISTRA)",
+    "    DEFB 2                ; Min Col: 2",
+    "    DEFB 18               ; Max Col: 18",
+    "",
+    "    ; --- SLOT 3: Inutilizzato ($FF blocca la scansione) ---",
+    "    DEFB 255, 0, 0, 0, 0, 0, 0",
+    "    ; --- SLOT 4: Inutilizzato ---",
+    "    DEFB 0, 0, 0, 0, 0, 0, 0",
+    "    ; --- TERMINATORE FINALE (Byte 29 a offset 730) ---",
+    "    DEFB 255"
 ];
-doc.addTable(vramHeaders, vramRows, vramWidths);
+doc.addCodeBlock(gMultiCodeLines);
 
-doc.addHeading2("4.3 Algoritmo di Rendering Completo: VDP_DrawRoom e VDP_DrawTile");
-doc.addParagraph("All'apertura della caverna, VDP_DrawRoom scansiona l'intera matrice e disegna blocco per blocco l'area di gioco:");
-
-doc.addCodeBlock([
-    "; Da inc/vdp.asm - Loop di rendering delle 16 righe x 32 colonne:",
-    "VDP_DrawRoom:",
-    "    call UnpackRoomLayout              ; 1. Genera unpacked_layout (valori 0..7)",
-    "    ld   hl, unpacked_layout",
-    "    ld   b, 0                          ; B = Row (0..15)",
-    ".row_loop:",
-    "    ld   c, 0                          ; C = Col (0..31)",
-    ".col_loop:",
-    "    ld   a, (hl)                       ; Legge indice tile (0..7)",
-    "    inc  hl",
-    "    push hl",
-    "    ; Calcola IX = room_ptr + OFFSET_TILES + (tile_index * 9):",
-    "    ld   l, a : ld h, 0 : ld e, a : ld d, 0",
-    "    add  hl, hl : add hl, hl : add hl, hl : add hl, de ; HL = tile_index * 9",
-    "    ld   de, OFFSET_TILES : add hl, de",
-    "    ld   de, (room_ptr)   : add hl, de : push hl : pop ix",
-    "    call VDP_DrawTile                  ; 2. Disegna la tile nella cella (Row B, Col C)",
-    "    pop  hl",
-    "    inc  c : ld a, c : cp 32 : jr c, .col_loop",
-    "    inc  b : ld a, b : cp 16 : jr c, .row_loop",
-    "    call VDP_DrawPortal                ; 3. Disegna il portale della caverna",
-    "    ret"
-]);
-
-doc.addHeading2("4.4 Come VDP_DrawTile Invia i Dati alla VRAM");
-doc.addParagraph("La routine VDP_DrawTile (in inc/vdp.asm) esegue i seguenti passi deterministici per ciascun blocco:");
-doc.addBullet("1. Calcolo Indirizzo PGT: Imposta l'indirizzo VRAM PGT come H = Row (0..15) e L = Col * 8. Invia il comando al VDP Registro Indirizzi (Porta $99).");
-doc.addBullet("2. Conversione Colore Spectrum -> MSX: Chiama VDP_SpectrumAttrToMSXColor che consulta la tabella SpectrumToMSXColorTable (gestendo anche il bit Bright) e genera un byte MSX con Ink nel nibble alto e Paper nel nibble basso.");
-doc.addBullet("3. Scrittura Bitmap in PGT: Invia sequenzialmente gli 8 byte di bitmap monocromatico alla porta dati VDP ($98).");
-doc.addBullet("4. Calcolo Indirizzo PCT: Applica l'istruzione 'set 5, h' aggiungendo istantaneamente $2000 all'indirizzo video, commutando sulla Pattern Color Table.");
-doc.addBullet("5. Scrittura Colore in PCT: Invia 8 copie identiche del byte colore MSX alla porta $98, colorando tutte le 8 linee di scansione del blocco.");
-doc.addBullet("6. Cache Colori in RAM: Salva il byte colore nel buffer room_cell_colors (512 byte), fondamentale per ripristinare lo sfondo quando Willy o un oggetto si muovono.");
-
-doc.addCallout("EFFICIENZA DELLA SCRITTURA VRAM",
-    "In Screen 2 l'indirizzo PGT per una cella (Row B, Col C) e' (B * 256) + (C * 8). Settando il bit 5 del byte alto (H), l'indirizzo diventa esattamente (B * 256) + (C * 8) + $2000, che corrisponde all'identica cella nella tabella dei colori PCT. Questa perfetta corrispondenza a 8 KB di offset consente un calcolo a costo zero per lo Z80!",
+doc.addCallout("Attenzione al Terminatore dello Slot Successivo",
+    "Se si definiscono 2 guardiani, lo Slot 3 DEVE iniziare con 255 ($FF). Se lasciaste 0, 0, 0, 0, 0, 0, 0 lo Z80 salterebbe lo slot senza errori, ma se vi fossero valori casuali diversi da 0 e 255 il motore tenterebbe di spawnare un guardiano fantasma in posizioni corrotte!",
     "tip"
 );
 
 // =========================================================================
-// PAGINA 5: COMPORTAMENTI DINAMICI, CASI SPECIALI E SINTESI
+// PAGINA 4: GUARDIANI VERTICALI & POSIZIONAMENTO DEGLI ITEMS
 // =========================================================================
 doc.addPage();
 
-doc.addTitle("5. Comportamenti Dinamici, Casi Speciali e Sintesi");
-doc.addParagraph("La mappa di gioco di Manic Miner non e' una semplice schermata statica: diverse categorie di tile reagiscono attivamente durante la partita, alterando il layout in RAM e la memoria video in tempo reale.");
+doc.addTitle("4. Guardiani Verticali (OFFSET_V_GUARDIANS)");
+doc.addParagraph("A differenza dei nemici orizzontali, i guardiani verticali (come le gocce d'acido, i ragni o i pistoni) si muovono dall'alto verso il basso e viceversa. Risiedono a partire da OFFSET_V_GUARDIANS (offset 733). Se una stanza non contiene guardiani verticali (come in Crystal Grotto), il primo byte e' impostato a 255 ($FF).");
 
-doc.addHeading2("5.1 Tile 0 (Sfondo) e Colore Dinamico della Stanza");
-doc.addParagraph("Il colore di sfondo della stanza viene determinato estraendo l'attributo di Tile 0 (OFFSET_BG) e memorizzato nella variabile di sistema room_bg_color. Durante il rendering, l'Ink di Tile 0 viene forzato a MSX_WHITE (Bianco Brillante) preservando Paper e Bright, assicurando che lo spazio vuoto mantenga contrasto perfetto e funga da maschera corretta.");
+doc.addParagraph("Se presenti, ciascun guardiano verticale occupa 7 byte con una struttura differente:");
+doc.addBullet("Byte 0: Colore/Attributo Spectrum.");
+doc.addBullet("Byte 1: Graphic index (frame 0..3 tra le sprite caricate).");
+doc.addBullet("Byte 2: Y iniziale espressa in PIXEL (0..127).");
+doc.addBullet("Byte 3: X colonna (0..31). Pixel X = Col * 8.");
+doc.addBullet("Byte 4: Velocita' di passo in pixel per frame (1 o 2 pixel).");
+doc.addBullet("Byte 5: Min Limit Y (limite superiore in pixel).");
+doc.addBullet("Byte 6: Max Limit Y (limite inferiore in pixel).");
 
-doc.addHeading2("5.2 Tile 2: I Pavimenti Sgretolabili (Crumbling Floor)");
-doc.addParagraph("Quando Miner Willy cammina sopra una cella Crumbling Floor (Tile 2), la routine Phys_CheckCrumblingTrigger in inc/physics.asm rileva l'appoggio e fa avanzare lo stadio di sgretolamento memorizzato nel buffer RAM crumbling_grid (512 byte):");
-doc.addBullet("Avanzamento a 8 Stadi: A ogni frame di contatto, lo stadio della cella (0..8) viene incrementato. La routine Gfx_DrawCrumblingTile fa scivolare il bitmap verso il basso di 1 scanline, riempiendo la sommita' con pixel vuoti.");
-doc.addBullet("Rimozione Fisica Finale: Al raggiungimento dello stadio 8, la cella viene definitivamente cancellata sia da unpacked_layout (impostata a 0 = Background) sia da VRAM tramite RestoreBackgroundCell. Da quel momento la piattaforma cessa di essere solida e Willy vi precipita attraverso!");
-doc.addBullet("Correzione Cromatica Paper: Nelle caverne con sfondo colorato (non nero), il motore MSX sostituisce automaticamente il colore Paper del crumble tile con quello di room_bg_color, evitando la comparsa di fastidiosi riquadri neri durante la dissolvenza.");
+doc.addTitle("5. Posizionamento degli Items da Raccogliere (OFFSET_ITEMS)");
+doc.addParagraph("Gli Items sono i collezionabili luminosi (chiavi, gemme o oggetti) che Willy deve raccogliere per fare lampeggiare il portale d'uscita. Sono collocati ad OFFSET_ITEMS (offset 629..654). L'intera area e' di 26 byte esatti, consentendo di posizionare fino a 5 item (5 byte per ciascun item) piu' 1 byte terminatore ($FF).");
 
-doc.addHeading2("5.3 Tile 4: Nastri Trasportatori Mobili (Conveyor)");
-doc.addParagraph("Il nastro trasportatore presenta un'animazione grafica ciclica continua gestita da Gfx_AnimateConveyor (in inc/vdp.asm):");
-doc.addBullet("Rotazione dei Bit: In base a conveyor_dir (0=Sinistra, 1=Destra), la scanline 0 del bitmap ruota di 2 bit in una direzione, mentre la scanline 2 ruota di 2 bit nella direzione opposta.");
-doc.addBullet("Aggiornamento VRAM in Tempo Reale: I nuovi byte vengono riscritti istantaneamente nella memoria PGT per tutte le celle del nastro (da conveyor_col a conveyor_col + conveyor_len - 1), creando l'illusione fluida dei rulli in movimento.");
-
-doc.addHeading2("5.4 Il Caso Speciale di Stanza 19: The Final Barrier");
-doc.addParagraph("L'ultima caverna, The Final Barrier (Stanza 19), possiede una struttura unica al mondo:");
-doc.addBullet("Paesaggio Montano Superiore: Le prime 8 righe (0..7) contengono una gigantesca grafica precalcolata di 2048 byte (LandscapeGraphicData) caricata direttamente in VRAM PGT ($0000..$07FF) e colorata tramite TheFinalBarrierLayout (256 byte attributi individuali).");
-doc.addBullet("Salto di Tile 0: Nel loop di rendering di Stanza 19, VDP_DrawRoom salta esplicitamente il disegno di Tile 0 nelle prime 8 righe, consentendo alle montagne, alle stelle e alla luna di rimanere visibili come sfondo naturale della caverna!");
-
-doc.addHeading2("5.5 Diagramma di Flusso: Ciclo di Vita della Mappa");
-const flowHeaders = ["Fase del Motore", "Routines Z80 Coinvolte", "Strutture Dati e Registri", "Risultato a Video / Effetto Fisico"];
-const flowWidths = [95, 115, 135, 170];
-const flowRows = [
-    ["1. Selezione Stanza", "LoadRoomAndRestart, Mapper", "current_room, room_ptr, Bank 1/2", "Attivazione del banco MegaROM e sincronizzazione puntatore stanza a 1024B."],
-    ["2. Unpack Layout", "UnpackRoomLayout", "Layout (512B) -> unpacked_layout", "Conversione attributi colore Spectrum in ID logici standardizzati (0..7)."],
-    ["3. Disegno Mappa", "VDP_DrawRoom, VDP_DrawTile", "unpacked_layout -> VRAM (PGT, PCT)", "Generazione grafica completa a schermo in SCREEN 2 e popolamento cache."],
-    ["4. Elementi Dinamici", "Gfx_DrawConveyors, Items, Enemy", "conveyor_tile_ram, items_grid", "Inizializzazione nastro, posizionamento chiavi collezionabili e guardiani."],
-    ["5. Ciclo di Gioco", "Phys_CheckCollision, AnimateConv", "unpacked_layout, crumbling_grid", "Interrogazione fisica collisioni, sgretolamento dinamico e rotazione rulli."]
+doc.addHeading2("5.1 Struttura a 5 Byte di Ciascun Item");
+const itemByteHeaders = ["Offset Relativo", "Tipo Dato", "Nome Parametro", "Descrizione Funzionale nel Motore MSX"];
+const itemByteWidths = [70, 55, 110, 280];
+const itemByteRows = [
+    ["Byte 0", "DEFB", "Color Attribute", "Attributo colore Spectrum/MSX (es. 69 Cyan, 70 Giallo, 67 Magenta, 71 Bianco)."],
+    ["Byte 1", "DEFW (Low)", "AttrAddr Low", "Byte basso indirizzo Spectrum (23552 + Row*32 + Col)."],
+    ["Byte 2", "DEFW (High)", "AttrAddr High", "Byte alto indirizzo Spectrum."],
+    ["Byte 3", "DEFB", "Anim Mask", "Maschera d'animazione (convenzionalmente sempre 96 = %01100000)."],
+    ["Byte 4", "DEFB", "Initial State", "Byte di stato (convenzionalmente sempre 255 = $FF)."]
 ];
-doc.addTable(flowHeaders, flowRows, flowWidths);
+doc.addTable(itemByteHeaders, itemByteRows, itemByteWidths);
 
-doc.addCallout("CONCLUSIONI PER LO SVILUPPATORE",
-    "La combinazione tra la matrice di layout a 512 byte (ispirata allo ZX Spectrum) e il motore di rasterizzazione avanzato per TMS9918A rende Manic Miner MSX un capolavoro di ingegneria retrocomputing: offre massima fedelta' all'originale di Matthew Smith sfruttando al contempo la superiore ricchezza cromatica per scanline dello standard MSX1.",
-    "info"
+doc.addHeading2("5.2 Formula Matematica per il Posizionamento di un Item");
+doc.addParagraph("Per posizionare un oggetto nella cella desiderata della griglia 32x16:");
+doc.addBullet("Calcolo Indirizzo: AttrAddr = 23552 + (Row * 32) + Col");
+doc.addBullet("Dove Row e' la riga da 0 a 15, e Col e' la colonna da 0 a 31.");
+doc.addBullet("Coordinate Pixel a Schermo: X = Col * 8, Y = Row * 8. L'oggetto occupa esattamente una cella 8x8 pixel.");
+
+doc.addHeading2("5.3 Grafica Condivisa dell'Item (OFFSET_ITEM_GRAPHIC)");
+doc.addParagraph("Tutti gli item di una stessa stanza condividono la medesima matrice grafica monocromatica 8x8 definita a OFFSET_ITEM_GRAPHIC (offset 692..699, 8 byte). In Crystal Grotto, questo definisce un cristallo sfaccettato brillante:");
+
+const itemGfxLines = [
+    "; 692..699: Bitmap 8x8 grafica dell'Item (Diamante sfaccettato di cristallo)",
+    "Lost01_CrystalGrottoItemGraphic:",
+    "    DEFB  60, 126, 255, 255, 126,  60,  24,   0",
+    "    ; %00111100 (60)  - Bordo superiore",
+    "    ; %01111110 (126) - Sfaccettatura",
+    "    ; %11111111 (255) - Centro brillante",
+    "    ; %11111111 (255) - Centro brillante",
+    "    ; %01111110 (126) - Base triangolare",
+    "    ; %00111100 (60)  - Punta inferiore",
+    "    ; %00011000 (24)  - Bagliore",
+    "    ; %00000000 (0)   - Spazio vuoto"
+];
+doc.addCodeBlock(itemGfxLines);
+
+// =========================================================================
+// PAGINA 5: DECODIFICA COMPLETA DEGLI ITEMS IN LOST01
+// =========================================================================
+doc.addPage();
+
+doc.addTitle("6. Decodifica Completa degli Items in 'Lost01_CrystalGrotto.asm'");
+doc.addParagraph("In Crystal Grotto sono presenti esattamente 5 item collezionabili, distribuiti strategicamente attraverso la caverna per imporre al giocatore un percorso di esplorazione che include salti di precisione, nastri trasportatori e piattaforme friabili.");
+
+doc.addHeading2("6.1 Tabella Sinottica dei 5 Items di Crystal Grotto");
+const itemDecHeaders = ["Item #", "Colore Spectrum", "AttrAddr", "Riga (Row)", "Colonna (Col)", "Pixel (X, Y)", "Collocazione nel Livello"];
+const itemDecWidths = [45, 75, 55, 50, 60, 60, 170];
+const itemDecRows = [
+    ["Item 1", "Cyan (69)", "23588", "Row 1", "Col 4", "X:32, Y:8", "Gemma in alto a sinistra sopra la prima piattaforma"],
+    ["Item 2", "Giallo (70)", "23612", "Row 1", "Col 28", "X:224, Y:8", "Gemma in alto a destra, sopra il corridoio d'uscita"],
+    ["Item 3", "Magenta (67)", "23728", "Row 5", "Col 16", "X:128, Y:40", "Sospesa a mezz'aria sopra il nastro trasportatore"],
+    ["Item 4", "Bianco (71)", "23782", "Row 7", "Col 6", "X:48, Y:56", "Sul ponte friabile sopra le stalagmiti aguzze"],
+    ["Item 5", "Cyan (69)", "23929", "Row 11", "Col 25", "X:200, Y:88", "In basso a destra, prima del salto sul portale"]
+];
+doc.addTable(itemDecHeaders, itemDecRows, itemDecWidths);
+
+doc.addHeading2("6.2 Il Codice Assembly Originale di Crystal Grotto");
+const itemsOrigCode = [
+    "; 629..654: Items Collezionabili (26 byte totali esatti)",
+    "Lost01_CrystalGrottoLocationColorItems:",
+    "    DEFB 69           ; Item 1: Cyan brillante",
+    "    DEFW 23588        ; AttrAddr: 23552 + 1*32 + 4 = 23588",
+    "    DEFB 96, 255      ; Anim mask & Initial state",
+    "",
+    "    DEFB 70           ; Item 2: Giallo brillante",
+    "    DEFW 23612        ; AttrAddr: 23552 + 1*32 + 28 = 23612",
+    "    DEFB 96, 255",
+    "",
+    "    DEFB 67           ; Item 3: Magenta brillante",
+    "    DEFW 23728        ; AttrAddr: 23552 + 5*32 + 16 = 23728",
+    "    DEFB 96, 255",
+    "",
+    "    DEFB 71           ; Item 4: Bianco brillante",
+    "    DEFW 23782        ; AttrAddr: 23552 + 7*32 + 6 = 23782",
+    "    DEFB 96, 255",
+    "",
+    "    DEFB 69           ; Item 5: Cyan brillante",
+    "    DEFW 23929        ; AttrAddr: 23552 + 11*32 + 25 = 23929",
+    "    DEFB 96, 255",
+    "",
+    "    DEFB 255          ; Terminatore lista item (Byte 26 a offset 654)"
+];
+doc.addCodeBlock(itemsOrigCode);
+
+doc.addHeading2("6.3 Come Ridurre o Modificare il Numero di Items");
+doc.addParagraph("Se desiderate configurare un numero inferiore di item (ad esempio 3 item anziche' 5):");
+doc.addBullet("Inserite i 5 byte per ciascuno dei 3 item desiderati (15 byte totali).");
+doc.addBullet("Inserite subito il byte terminatore 255 ($FF) al 16-esimo byte.");
+doc.addBullet("Riempite i rimanenti 10 byte con zeri (DEFB 0,0,0,0,0, 0,0,0,0,0) per mantenere la dimensione complessiva della sezione rigorosamente a 26 byte!");
+
+doc.addCallout("Apertura Automatica del Portale",
+    "Il motore di Manic Miner conta dinamicamente gli item attivi all'inizio del livello (variabile num_room_items). Quando Willy raccoglie l'ultimo item e num_room_items raggiunge zero, il portale (OFFSET_PORTAL) inizia automaticamente la sequenza di lampeggio animato, consentendo di completare il livello calpestandone l'area.",
+    "tip"
 );
 
 // =========================================================================
-// SALVATAGGIO PDF SUL DISCO
+// PAGINA 6: CHEAT SHEET, FORMULARIO E CHECKLIST DI VERIFICA
 // =========================================================================
-const outputPath = path.join(__dirname, 'Guida_Creazione_Mappa_Layout_e_Tile_Manic_Miner.pdf');
+doc.addPage();
+
+doc.addTitle("7. Cheat Sheet e Formulario Rapido di Calcolo");
+
+doc.addHeading2("7.1 Tabella Indirizzi Base AttrAddr per Ciascuna Riga (0..15)");
+doc.addParagraph("Per calcolare istantaneamente l'indirizzo AttrAddr di un nemico o di un item, sommate la colonna (Col 0..31) all'indirizzo base della riga corrispondente:");
+
+const rowHeaders = ["Riga (Row)", "Y Pixel", "Indirizzo Base (Col 0)", "Colonna 8", "Colonna 16", "Colonna 24", "Colonna 31 (Bordo Dx)"];
+const rowWidths = [60, 50, 100, 75, 75, 75, 80];
+const rowData = [
+    ["Row 0", "Y = 0", "23552 ($5C00)", "23560", "23568", "23576", "23583"],
+    ["Row 1", "Y = 8", "23584 ($5C20)", "23592", "23600", "23608", "23615"],
+    ["Row 2", "Y = 16", "23616 ($5C40)", "23624", "23632", "23640", "23647"],
+    ["Row 3", "Y = 24", "23648 ($5C60)", "23656", "23664", "23672", "23679"],
+    ["Row 4", "Y = 32", "23680 ($5C80)", "23688", "23696", "23704", "23711"],
+    ["Row 5", "Y = 40", "23712 ($5CA0)", "23720", "23728", "23736", "23743"],
+    ["Row 6", "Y = 48", "23744 ($5CC0)", "23752", "23760", "23768", "23775"],
+    ["Row 7", "Y = 56", "23776 ($5CE0)", "23784", "23792", "23800", "23807"],
+    ["Row 8", "Y = 64", "23808 ($5D00)", "23816", "23824", "23832", "23839"],
+    ["Row 9", "Y = 72", "23840 ($5D20)", "23848", "23856", "23864", "23871"],
+    ["Row 10", "Y = 80", "23872 ($5D40)", "23880", "23888", "23896", "23903"],
+    ["Row 11", "Y = 88", "23904 ($5D60)", "23912", "23920", "23928", "23935"],
+    ["Row 12", "Y = 96", "23936 ($5D80)", "23944", "23952", "23960", "23967"],
+    ["Row 13", "Y = 104", "23968 ($5DA0)", "23976", "23984", "23992", "23999"],
+    ["Row 14", "Y = 112", "24000 ($5DC0)", "24008", "24016", "24024", "24031"],
+    ["Row 15", "Y = 120", "24032 ($5DE0)", "24040", "24048", "24056", "24063"]
+];
+doc.addTable(rowHeaders, rowData, rowWidths);
+
+doc.addHeading2("7.2 Tabella Codici Colore Spectrum / MSX (Byte 0)");
+const colHeaders = ["Colore Base", "Normale (Bright 0)", "Brillante (Bright 1)", "Lento Veloce (Bit 7 + Bright 1)", "Resa Video MSX TMS9918A"];
+const colWidths = [85, 95, 95, 120, 120];
+const colRows = [
+    ["Blu (Ink 1)", "1  ($01)", "65 ($41)", "193 ($C1)", "Medium Blue (TMS Color 4)"],
+    ["Rosso (Ink 2)", "2  ($02)", "66 ($42)", "194 ($C2)", "Medium Red (TMS Color 6)"],
+    ["Magenta (Ink 3)", "3  ($03)", "67 ($43)", "195 ($C3)", "Magenta (TMS Color 13)"],
+    ["Verde (Ink 4)", "4  ($04)", "68 ($44)", "196 ($C4)", "Medium Green (TMS Color 2)"],
+    ["Cyan (Ink 5)", "5  ($05)", "69 ($45)", "197 ($C5)", "Cyan (TMS Color 7)"],
+    ["Giallo (Ink 6)", "6  ($06)", "70 ($46)", "198 ($C6)", "Light Yellow (TMS Color 10)"],
+    ["Bianco (Ink 7)", "7  ($07)", "71 ($47)", "199 ($C7)", "White (TMS Color 15)"]
+];
+doc.addTable(colHeaders, colRows, colWidths);
+
+doc.addHeading2("7.3 Checklist Operativa di Verifica per il Level Designer");
+doc.addBullet("1. Integrita' dei 1024 Byte: Il file assemblato (.bin o .asm) deve risultare esattamente lungo 1024 byte.");
+doc.addBullet("2. Limiti Guardiano Coerenti: Assicurarsi che Min Col <= Start Col <= Max Col. Se Start Col fosse esterna ai limiti, il nemico rimbalzerebbe in modo anomalo o uscirebbe dallo schermo.");
+doc.addBullet("3. Allineamento Piattaforma: Ricordarsi che per i Guardiani 16x16, Row e' la riga superiore dello sprite. I piedi camminano sulle tile a riga Row + 2.");
+doc.addBullet("4. Terminatori Corretti: Verificare sempre la presenza di $FF (255) a chiusura della lista item (offset 629..654) e guardiani (offset 702..730).");
+doc.addBullet("5. Raggiungibilita' degli Items: Verificare che ogni item sia raggiungibile con la parabola di salto di Miner Willy (altezza massima 3 blocchi da 8 pixel, estensione orizzontale di 4 blocchi).");
+
+// =========================================================================
+// SALVATAGGIO PDF
+// =========================================================================
+const outputPath = path.join(__dirname, 'Guida_Configurazione_Nemici_e_Items_Manic_Miner.pdf');
 doc.buildPDF(outputPath);
